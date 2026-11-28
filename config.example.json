@@ -1,0 +1,13 @@
+{
+  "apiUrl": "https://<api-id>.execute-api.us-west-2.amazonaws.com",
+  "auth": {
+    "domain": "https://<prefix>.auth.us-west-2.amazoncognito.com",
+    "clientId": "<the helios-console app client ID>",
+    "resource": "https://helios-control.services.kenley.tv",
+    "scopes": [
+      "openid",
+      "https://helios-control.services.kenley.tv/read",
+      "https://helios-control.services.kenley.tv/write"
+    ]
+  }
+}

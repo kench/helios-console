@@ -1,0 +1,3168 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Helios Control API",
+        "version": "2026-11-21",
+        "description": "Control API for operators and agents: see devices and their streams, and start, stop and\nadjust the streams (HLD section 7.3). Served by the bootstrap service's REST API under\n/v1/control. Authenticated with AWS IAM (SigV4, API Gateway): callers assume helios-operator.\n\nChanges are commands to the device (HeliosDeviceCommands; the page \"Helios - State\nManagement: Tenets and Practices\"): the device must be online, applies a change whole or not\nat all, and answers within seconds, so a change's response shows the stream as it is after\nit. A device that doesn't answer gives DeviceUnreachable; a refusal gives StreamChangeRefused\nwith every reason. Nothing is queued for later. Devices whose Helios predates the stream\ncommands still get changes as the `stream` shadow's desired state, applied when they can,\nwith `pending` until they report them. The device is the final judge of every value. The\ncloud never sends ffmpeg arguments or pipelines; profiles and the streams themselves are\ndefined on the device."
+    },
+    "paths": {
+        "/v1/control/devices": {
+            "get": {
+                "description": "Lists the devices in the bootstrap service, with whether each is connected now.",
+                "operationId": "ListDevices",
+                "parameters": [
+                    {
+                        "name": "nextToken",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "maxResults",
+                        "in": "query",
+                        "schema": {
+                            "type": "number",
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ListDevices 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListDevicesResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}": {
+            "get": {
+                "description": "Gets one device: its record, connection, Helios version and modules.",
+                "operationId": "GetDevice",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GetDevice 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetDeviceResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/inputs": {
+            "get": {
+                "description": "Lists what a device can stream from, as it last reported: attached cameras and audio\ndevices, its RTMP ingest keys and the test pattern.",
+                "operationId": "ListInputs",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ListInputs 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListInputsResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "DeviceStateUnavailable 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceStateUnavailableResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/location": {
+            "get": {
+                "description": "The device's position, as its gps module last reported it (LLD 10): the current fix, or\nthe last one while there's no fix, with the receivers and satellites behind it.\n\n**This is the device's exact location.** The device reports the full fix by design (the\nowner's choice), so anyone allowed to call the Control API can read where the device is.\nKeep positions out of logs, tickets and anything shared.",
+                "operationId": "GetDeviceLocation",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GetDeviceLocation 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetDeviceLocationResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "DeviceStateUnavailable 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceStateUnavailableResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/profiles": {
+            "get": {
+                "description": "Lists the encoding profiles defined on the device, which a stream can be switched between.",
+                "operationId": "ListProfiles",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ListProfiles 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListProfilesResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "DeviceStateUnavailable 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceStateUnavailableResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/streams": {
+            "get": {
+                "description": "Lists a device's streams, desired and reported.",
+                "operationId": "ListStreams",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ListStreams 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListStreamsResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "DeviceStateUnavailable 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceStateUnavailableResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/streams/{streamId}": {
+            "get": {
+                "description": "Gets one stream, desired and reported.",
+                "operationId": "GetStream",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "streamId",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GetStream 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetStreamResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "StreamNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Changes a stream's source, profile, bitrate, ceiling or recording (helios-stream-update-v1).\nMembers left out are unchanged. The device applies them all or none: a refusal gives\nStreamChangeRefused with every reason. The destination has its own operation,\nSetStreamDestination.",
+                "operationId": "UpdateStream",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateStreamRequestContent"
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "streamId",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "UpdateStream 202 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UpdateStreamResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "StreamNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "StreamChangeRefused 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamChangeRefusedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/streams/{streamId}/destination": {
+            "put": {
+                "description": "Sets where a stream's video goes: an SRT or SRTLA URL (DestinationUrl). Its own operation\nbecause it decides where a device's video is sent; the response shows the previous\ndestination as well as the new one. The URL goes to the device sealed to its key (it can hold a\npassphrase, and AWS keeps a command's parameters); the cloud keeps it, encrypted at rest, so\nGetStream can show it to operators.",
+                "operationId": "SetStreamDestination",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SetStreamDestinationRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "streamId",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "SetStreamDestination 202 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SetStreamDestinationResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "StreamNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "StreamChangeRefused 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamChangeRefusedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/streams/{streamId}/start": {
+            "post": {
+                "description": "Sets a stream live: it runs whenever its source is there. Idempotent. The response comes once\nthe device has taken it (helios-stream-start-v1), with the stream `starting` or\n`waiting_for_input`; going on air takes a few seconds more.",
+                "operationId": "StartStream",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StartStreamRequestContent"
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "streamId",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "StartStream 202 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StartStreamResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "StreamNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/streams/{streamId}/status": {
+            "get": {
+                "description": "Asks the device for the stream's status now (a stream.status command), with its recent log\nlines. Fails with DeviceUnreachable if the device doesn't answer in time.",
+                "operationId": "GetStreamStatus",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "streamId",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GetStreamStatus 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetStreamStatusResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "StreamNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/streams/{streamId}/stop": {
+            "post": {
+                "description": "Sets a stream stopped (helios-stream-stop-v1). Idempotent.",
+                "operationId": "StopStream",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StopStreamRequestContent"
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "streamId",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "StopStream 202 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StopStreamResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "StreamNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StreamNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/uplinks": {
+            "get": {
+                "description": "The device's network interfaces, as its net module last reported them (LLD 3), and what each\nSRTLA bond does with them: bonded, or held in standby because a better uplink shares its\npublic address (LLD 3, section 3.5.1).\n\nPublic IPv4 addresses are personal data (they locate the connection, often a home), so the\naddress itself is returned only with `includePublicAddresses`. `sharesPublicAddressWith` is\nalways returned, so shared connections can be seen without the address. Implementations\nmustn't log public addresses.",
+                "operationId": "GetDeviceUplinks",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "includePublicAddresses",
+                        "in": "query",
+                        "description": "Also return each uplink's public IPv4 address. Off by default.",
+                        "schema": {
+                            "type": "boolean",
+                            "description": "Also return each uplink's public IPv4 address. Off by default."
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "GetDeviceUplinks 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetDeviceUplinksResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "DeviceStateUnavailable 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceStateUnavailableResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/control/devices/{deviceId}/wifi/networks": {
+            "delete": {
+                "description": "Removes a Wi-Fi network from the device (an AWS IoT command execution, helios-net-wifi-remove,\nHelios's net.wifi.remove). Removing one the device doesn't have succeeds. The device must be\nonline, as for SetWifiNetwork.",
+                "operationId": "DeleteWifiNetwork",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "ssid",
+                        "in": "query",
+                        "description": "A Wi-Fi network's name. At most 32 bytes in UTF-8: the device refuses a longer one.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 32,
+                            "minLength": 1,
+                            "description": "A Wi-Fi network's name. At most 32 bytes in UTF-8: the device refuses a longer one."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "DeleteWifiNetwork 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteWifiNetworkResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "WifiNetworkRefused 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WifiNetworkRefusedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "description": "Lists the Wi-Fi networks the device is set to join, as it last reported them (in its `net`\nshadow). Passphrases are never reported or returned.",
+                "operationId": "ListWifiNetworks",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ListWifiNetworks 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListWifiNetworksResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "DeviceStateUnavailable 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceStateUnavailableResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Adds a Wi-Fi network for the device to join, or replaces the one with the same SSID. An AWS\nIoT command execution (helios-net-wifi-set, Helios's net.wifi.set), not a shadow change,\nbecause the passphrase is a secret a shadow mustn't hold. AWS keeps command executions, so\nthe service first seals the passphrase to the device's key (HPKE, RFC 9180, to the\n`secrets_key` in its `helios` shadow, bound to the device and the SSID): AWS only ever holds\nciphertext, only that device can open it, and the service never stores or logs the\nplaintext. The device keeps it readable only by root. The device must be online: if it\ndoesn't answer in time, the call fails with DeviceUnreachable and nothing is changed. The\ndevice saves the network and applies it to its network configuration (netplan or\nNetworkManager); its `net` shadow then shows whether the Wi-Fi adapter joined. HLD 7.3,\nLLD 2 section 7.3, LLD 3 section 10.",
+                "operationId": "SetWifiNetwork",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SetWifiNetworkRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "SetWifiNetwork 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SetWifiNetworkResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "WifiNetworkRefused 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WifiNetworkRefusedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "504": {
+                        "description": "DeviceUnreachable 504 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceUnreachableResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AudioInput": {
+                "type": "object",
+                "description": "An audio-only capture device (a USB microphone), which a camera source can pair with.",
+                "properties": {
+                    "selector": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 5,
+                        "pattern": "^(usb:[0-9]+-[0-9]+(\\.[0-9]+)*|[0-9a-fA-F]{4}:[0-9a-fA-F]{4}:[^\\s]+)$",
+                        "description": "`usb:<port>` (for example usb:1-1.3) or `<vid>:<pid>:<serial>` (for example\n0bda:5830:CAM1), as in the device's configuration."
+                    },
+                    "port": {
+                        "type": "string",
+                        "pattern": "^[0-9]+-[0-9]+(\\.[0-9]+)*$",
+                        "description": "A USB port as the kernel names it: bus, then the port chain (for example 1-1.3)."
+                    },
+                    "product": {
+                        "type": "string"
+                    },
+                    "manufacturer": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "port",
+                    "selector"
+                ]
+            },
+            "BitrateMode": {
+                "type": "string",
+                "enum": [
+                    "fixed",
+                    "adaptive"
+                ]
+            },
+            "BitrateSetting": {
+                "description": "A bitrate override, within the profile's limits, or back to the profile's own bitrate.",
+                "oneOf": [
+                    {
+                        "type": "object",
+                        "title": "overrideKbps",
+                        "properties": {
+                            "overrideKbps": {
+                                "type": "number",
+                                "maximum": 100000,
+                                "minimum": 100
+                            }
+                        },
+                        "required": [
+                            "overrideKbps"
+                        ]
+                    },
+                    {
+                        "type": "object",
+                        "title": "profileDefault",
+                        "properties": {
+                            "profileDefault": {
+                                "$ref": "#/components/schemas/Unit"
+                            }
+                        },
+                        "required": [
+                            "profileDefault"
+                        ]
+                    }
+                ]
+            },
+            "CameraInput": {
+                "type": "object",
+                "description": "A USB camera (or HDMI capture device): a V4L2 capture node, and its own audio if it has one.",
+                "properties": {
+                    "selector": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 5,
+                        "pattern": "^(usb:[0-9]+-[0-9]+(\\.[0-9]+)*|[0-9a-fA-F]{4}:[0-9a-fA-F]{4}:[^\\s]+)$",
+                        "description": "How to select it as a source: its key (`<vid>:<pid>:<serial>`) if it has a serial\nnumber, else its port (`usb:<port>`), which changes if it's plugged in elsewhere."
+                    },
+                    "port": {
+                        "type": "string",
+                        "pattern": "^[0-9]+-[0-9]+(\\.[0-9]+)*$",
+                        "description": "Its USB port, for example 1-1.3."
+                    },
+                    "product": {
+                        "type": "string"
+                    },
+                    "manufacturer": {
+                        "type": "string"
+                    },
+                    "hasAudio": {
+                        "type": "boolean",
+                        "description": "Whether it has its own audio capture device."
+                    },
+                    "formats": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/VideoFormat"
+                        },
+                        "description": "What it can capture, if the device has read it (V4L2)."
+                    }
+                },
+                "required": [
+                    "hasAudio",
+                    "port",
+                    "selector"
+                ]
+            },
+            "CameraSource": {
+                "type": "object",
+                "properties": {
+                    "video": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 5,
+                        "pattern": "^(usb:[0-9]+-[0-9]+(\\.[0-9]+)*|[0-9a-fA-F]{4}:[0-9a-fA-F]{4}:[^\\s]+)$",
+                        "description": "`usb:<port>` (for example usb:1-1.3) or `<vid>:<pid>:<serial>` (for example\n0bda:5830:CAM1), as in the device's configuration."
+                    },
+                    "audio": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 5,
+                        "pattern": "^(usb:[0-9]+-[0-9]+(\\.[0-9]+)*|[0-9a-fA-F]{4}:[0-9a-fA-F]{4}:[^\\s]+)$",
+                        "description": "Its audio: the camera's own (the same selector) or a separate audio device. Absent: none."
+                    }
+                },
+                "required": [
+                    "video"
+                ]
+            },
+            "DeleteWifiNetworkResponseContent": {
+                "type": "object",
+                "properties": {
+                    "removed": {
+                        "type": "boolean",
+                        "description": "Whether the device had the network."
+                    }
+                },
+                "required": [
+                    "removed"
+                ]
+            },
+            "DesiredState": {
+                "type": "string",
+                "enum": [
+                    "live",
+                    "stopped"
+                ]
+            },
+            "DeviceNotFoundResponseContent": {
+                "type": "object",
+                "description": "No device record has this ID.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "DeviceRole": {
+                "type": "string",
+                "enum": [
+                    "scanner",
+                    "transcoder"
+                ]
+            },
+            "DeviceStateUnavailableResponseContent": {
+                "type": "object",
+                "description": "The device hasn't reported this yet (it may never have connected).",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "DeviceStatus": {
+                "type": "string",
+                "enum": [
+                    "active",
+                    "disabled"
+                ]
+            },
+            "DeviceSummary": {
+                "type": "object",
+                "properties": {
+                    "deviceId": {
+                        "type": "string",
+                        "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                    },
+                    "thingName": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "pattern": "^[a-zA-Z0-9:_-]+$",
+                        "description": "AWS IoT thing name. Also used as the MQTT client ID.\n\nAny valid AWS IoT thing name is accepted. The strongly recommended format is\n\"t-\" followed by a ULID (for example \"t-01JD5VY2K7M9Q4R6T8V0X2Z4B6\"),\nmatching device and challenge IDs. It is not enforced."
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/DeviceRole"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/DeviceStatus"
+                    },
+                    "connected": {
+                        "type": "boolean",
+                        "description": "Whether the device is connected to AWS IoT now, if known."
+                    },
+                    "connectionChangedAt": {
+                        "type": "string",
+                        "description": "When it last connected or disconnected.",
+                        "format": "date-time"
+                    },
+                    "heliosVersion": {
+                        "type": "string",
+                        "description": "The Helios version it last reported."
+                    }
+                },
+                "required": [
+                    "deviceId",
+                    "role",
+                    "status",
+                    "thingName"
+                ]
+            },
+            "DeviceUnreachableResponseContent": {
+                "type": "object",
+                "description": "The device didn't answer the command in time: it may be offline.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "EncoderFigures": {
+                "type": "object",
+                "properties": {
+                    "fps": {
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "bitrateKbps": {
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "dropFrames": {
+                        "type": "number"
+                    },
+                    "dupFrames": {
+                        "type": "number"
+                    },
+                    "speed": {
+                        "type": "number",
+                        "format": "float"
+                    }
+                }
+            },
+            "GetDeviceLocationResponseContent": {
+                "type": "object",
+                "properties": {
+                    "gpsd": {
+                        "$ref": "#/components/schemas/GpsdState"
+                    },
+                    "receivers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GpsReceiver"
+                        },
+                        "description": "The GPS receivers gpsd has open."
+                    },
+                    "fix": {
+                        "$ref": "#/components/schemas/GpsFix"
+                    },
+                    "lastFix": {
+                        "$ref": "#/components/schemas/GpsFix"
+                    },
+                    "satellites": {
+                        "$ref": "#/components/schemas/GpsSatellites"
+                    },
+                    "since": {
+                        "type": "string",
+                        "description": "When the fix's mode last changed (for example, when the fix was lost).",
+                        "format": "date-time"
+                    },
+                    "configuredReceiver": {
+                        "$ref": "#/components/schemas/GpsConfiguredReceiver"
+                    },
+                    "reportedAt": {
+                        "type": "string",
+                        "description": "When the device last reported its gps state.",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "fix",
+                    "gpsd",
+                    "receivers",
+                    "since"
+                ]
+            },
+            "GetDeviceResponseContent": {
+                "type": "object",
+                "properties": {
+                    "device": {
+                        "$ref": "#/components/schemas/DeviceSummary"
+                    },
+                    "modules": {
+                        "$ref": "#/components/schemas/ModuleStateMap"
+                    }
+                },
+                "required": [
+                    "device"
+                ]
+            },
+            "GetDeviceUplinksResponseContent": {
+                "type": "object",
+                "properties": {
+                    "uplinks": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Uplink"
+                        },
+                        "description": "Every interface the device reported, by name."
+                    },
+                    "reportedAt": {
+                        "type": "string",
+                        "description": "When the device last reported its interfaces.",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "uplinks"
+                ]
+            },
+            "GetStreamResponseContent": {
+                "type": "object",
+                "properties": {
+                    "stream": {
+                        "$ref": "#/components/schemas/StreamDescription"
+                    }
+                },
+                "required": [
+                    "stream"
+                ]
+            },
+            "GetStreamStatusResponseContent": {
+                "type": "object",
+                "properties": {
+                    "stream": {
+                        "$ref": "#/components/schemas/StreamReported"
+                    },
+                    "log": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The stream's most recent encoder log lines, oldest first."
+                    }
+                },
+                "required": [
+                    "stream"
+                ]
+            },
+            "GpsConfiguredReceiver": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "The path from the device's config (`[modules.gps] device`)."
+                    },
+                    "added": {
+                        "type": "boolean",
+                        "description": "Whether gpsd has it open."
+                    },
+                    "error": {
+                        "type": "string",
+                        "description": "Why gpsd didn't take it."
+                    }
+                },
+                "required": [
+                    "added",
+                    "path"
+                ]
+            },
+            "GpsFix": {
+                "type": "object",
+                "description": "A fix. Every member but `mode` is absent when the mode is none, and any the receiver didn't\nreport is absent too.",
+                "properties": {
+                    "mode": {
+                        "$ref": "#/components/schemas/GpsFixMode"
+                    },
+                    "time": {
+                        "type": "string",
+                        "description": "The fix's time, from the satellites (UTC).",
+                        "format": "date-time"
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "description": "Degrees north (WGS 84).",
+                        "format": "double"
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "description": "Degrees east (WGS 84).",
+                        "format": "double"
+                    },
+                    "altitudeM": {
+                        "type": "number",
+                        "description": "Altitude above mean sea level, metres (3d fixes).",
+                        "format": "double"
+                    },
+                    "speedMps": {
+                        "type": "number",
+                        "description": "Speed over ground, metres per second.",
+                        "format": "double"
+                    },
+                    "trackDeg": {
+                        "type": "number",
+                        "description": "Course over ground, degrees from true north.",
+                        "format": "double"
+                    },
+                    "climbMps": {
+                        "type": "number",
+                        "description": "Vertical speed, metres per second (up is positive).",
+                        "format": "double"
+                    },
+                    "horizontalErrorM": {
+                        "type": "number",
+                        "description": "Estimated horizontal error, metres (gpsd's eph, about 95% confidence).",
+                        "format": "double"
+                    },
+                    "verticalErrorM": {
+                        "type": "number",
+                        "description": "Estimated vertical error, metres (gpsd's epv).",
+                        "format": "double"
+                    }
+                },
+                "required": [
+                    "mode"
+                ]
+            },
+            "GpsFixMode": {
+                "type": "string",
+                "enum": [
+                    "none",
+                    "2d",
+                    "3d"
+                ]
+            },
+            "GpsReceiver": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "The receiver's device path on the device, for example /dev/ttyACM0."
+                    },
+                    "driver": {
+                        "type": "string",
+                        "description": "gpsd's driver for it, for example NMEA0183."
+                    },
+                    "bps": {
+                        "type": "number",
+                        "description": "Its serial speed, bits per second."
+                    },
+                    "usbPort": {
+                        "type": "string",
+                        "pattern": "^[0-9]+-[0-9]+(\\.[0-9]+)*$",
+                        "description": "Its USB port, for example 1-1.3, when it's on USB."
+                    }
+                },
+                "required": [
+                    "path"
+                ]
+            },
+            "GpsSatellites": {
+                "type": "object",
+                "properties": {
+                    "used": {
+                        "type": "number",
+                        "description": "Satellites used in the fix."
+                    },
+                    "visible": {
+                        "type": "number",
+                        "description": "Satellites the receiver can see."
+                    },
+                    "hdop": {
+                        "type": "number",
+                        "description": "Horizontal dilution of precision.",
+                        "format": "double"
+                    },
+                    "pdop": {
+                        "type": "number",
+                        "description": "Position dilution of precision.",
+                        "format": "double"
+                    }
+                }
+            },
+            "GpsdState": {
+                "type": "string",
+                "enum": [
+                    "connected",
+                    "unavailable"
+                ]
+            },
+            "Input": {
+                "description": "Something a device can stream from.",
+                "oneOf": [
+                    {
+                        "type": "object",
+                        "title": "camera",
+                        "properties": {
+                            "camera": {
+                                "$ref": "#/components/schemas/CameraInput"
+                            }
+                        },
+                        "required": [
+                            "camera"
+                        ]
+                    },
+                    {
+                        "type": "object",
+                        "title": "audio",
+                        "properties": {
+                            "audio": {
+                                "$ref": "#/components/schemas/AudioInput"
+                            }
+                        },
+                        "required": [
+                            "audio"
+                        ]
+                    },
+                    {
+                        "type": "object",
+                        "title": "rtmp",
+                        "properties": {
+                            "rtmp": {
+                                "$ref": "#/components/schemas/RtmpIngestInput"
+                            }
+                        },
+                        "required": [
+                            "rtmp"
+                        ]
+                    },
+                    {
+                        "type": "object",
+                        "title": "test",
+                        "properties": {
+                            "test": {
+                                "$ref": "#/components/schemas/TestPatternInput"
+                            }
+                        },
+                        "required": [
+                            "test"
+                        ]
+                    }
+                ]
+            },
+            "InternalErrorResponseContent": {
+                "type": "object",
+                "description": "Unexpected service error. Safe to retry with backoff.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ListDevicesResponseContent": {
+                "type": "object",
+                "properties": {
+                    "devices": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DeviceSummary"
+                        }
+                    },
+                    "nextToken": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "devices"
+                ]
+            },
+            "ListInputsResponseContent": {
+                "type": "object",
+                "properties": {
+                    "inputs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Input"
+                        }
+                    },
+                    "reportedAt": {
+                        "type": "string",
+                        "description": "When the device last reported them.",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "inputs"
+                ]
+            },
+            "ListProfilesResponseContent": {
+                "type": "object",
+                "properties": {
+                    "profiles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProfileDescription"
+                        }
+                    }
+                },
+                "required": [
+                    "profiles"
+                ]
+            },
+            "ListStreamsResponseContent": {
+                "type": "object",
+                "properties": {
+                    "streams": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/StreamDescription"
+                        }
+                    },
+                    "recording": {
+                        "$ref": "#/components/schemas/RecordingStorage"
+                    }
+                },
+                "required": [
+                    "streams"
+                ]
+            },
+            "ListWifiNetworksResponseContent": {
+                "type": "object",
+                "properties": {
+                    "networks": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/WifiNetwork"
+                        }
+                    },
+                    "reportedAt": {
+                        "type": "string",
+                        "description": "When the device last reported them.",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "networks"
+                ]
+            },
+            "ModuleStateMap": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "minLength": 1,
+                    "description": "A module's state, from the `helios` shadow: for example running, failed, disabled."
+                },
+                "propertyNames": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                }
+            },
+            "ProfileDescription": {
+                "type": "object",
+                "description": "An encoding profile defined on the device. Read-only here: profiles are defined in the\ndevice's configuration.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "A stream or profile name: letters, digits, - and _ (as on the device)."
+                    },
+                    "video": {
+                        "type": "string",
+                        "description": "The video encoder: copy, libx264, libx265, h264_rkmpp, hevc_rkmpp, h264_v4l2m2m."
+                    },
+                    "encoder": {
+                        "type": "string",
+                        "description": "What encodes: ffmpeg, belacoder or ceracoder."
+                    },
+                    "bitrateMode": {
+                        "$ref": "#/components/schemas/BitrateMode"
+                    },
+                    "bitrateKbps": {
+                        "type": "number"
+                    },
+                    "minBitrateKbps": {
+                        "type": "number"
+                    },
+                    "maxBitrateKbps": {
+                        "type": "number"
+                    },
+                    "scale": {
+                        "type": "string",
+                        "description": "WIDTHxHEIGHT, if the profile scales."
+                    },
+                    "audio": {
+                        "type": "string",
+                        "description": "aac, none or copy."
+                    }
+                },
+                "required": [
+                    "audio",
+                    "bitrateKbps",
+                    "bitrateMode",
+                    "encoder",
+                    "maxBitrateKbps",
+                    "minBitrateKbps",
+                    "name",
+                    "video"
+                ]
+            },
+            "PublicAddressCheck": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "description": "The public IPv4 address the latest successful check saw. Only with\n`includePublicAddresses`."
+                    },
+                    "sharesPublicAddressWith": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 15,
+                            "minLength": 1
+                        },
+                        "description": "The other interfaces whose latest checks saw the same public address: they leave\nthrough the same connection."
+                    },
+                    "checkedAt": {
+                        "type": "string",
+                        "description": "When the address was last checked and found (the device reports a check that found the\nsame address again at most hourly).",
+                        "format": "date-time"
+                    },
+                    "error": {
+                        "type": "string",
+                        "description": "Why the latest check failed (for example timeout, connect or http 403), if it did. The\nlast address found stays, and doesn't count for `sharesPublicAddressWith`."
+                    },
+                    "failedAt": {
+                        "type": "string",
+                        "description": "Timestamp serialized as an RFC 3339 string in UTC.",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "sharesPublicAddressWith"
+                ]
+            },
+            "RateLimitedResponseContent": {
+                "type": "object",
+                "description": "Too many requests. Wait at least retryAfterSeconds before retrying.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "RecordingState": {
+                "type": "string",
+                "enum": [
+                    "off",
+                    "idle",
+                    "recording",
+                    "unavailable",
+                    "disk_full",
+                    "error"
+                ]
+            },
+            "RecordingStorage": {
+                "type": "object",
+                "description": "Where the device keeps recordings. The oldest closed segments are deleted when it fills.",
+                "properties": {
+                    "dir": {
+                        "type": "string"
+                    },
+                    "mounted": {
+                        "type": "boolean",
+                        "description": "Whether `dir` is a mounted filesystem; recording needs it."
+                    },
+                    "full": {
+                        "type": "boolean",
+                        "description": "Above its limit with nothing left to delete."
+                    },
+                    "totalBytes": {
+                        "type": "number"
+                    },
+                    "freeBytes": {
+                        "type": "number"
+                    },
+                    "segments": {
+                        "type": "number"
+                    },
+                    "oldest": {
+                        "type": "string",
+                        "description": "Timestamp serialized as an RFC 3339 string in UTC.",
+                        "format": "date-time"
+                    },
+                    "lastError": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "dir",
+                    "full",
+                    "mounted"
+                ]
+            },
+            "RefusedSetting": {
+                "type": "object",
+                "properties": {
+                    "setting": {
+                        "type": "string",
+                        "description": "The input member refused: source, profile, destination, bitrate, sourceCeilingPercent or\nrecord."
+                    },
+                    "reason": {
+                        "type": "string",
+                        "description": "Why, for people."
+                    }
+                },
+                "required": [
+                    "reason",
+                    "setting"
+                ]
+            },
+            "RejectedSetting": {
+                "type": "object",
+                "properties": {
+                    "setting": {
+                        "type": "string",
+                        "description": "The desired member the device refused: source, profile, destination, bitrate,\nsourceCeilingPercent, record."
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "description": "Timestamp serialized as an RFC 3339 string in UTC.",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "at",
+                    "reason",
+                    "setting"
+                ]
+            },
+            "RtmpIngestInput": {
+                "type": "object",
+                "description": "An RTMP ingest key: a camera publishes to it (push), and a stream reads it.",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "pattern": "^ingest(-[1-9][0-9]{0,2})?$",
+                        "description": "An RTMP ingest key: `ingest`, or `ingest-<n>` for additional cameras (owner's convention)."
+                    },
+                    "publishUrl": {
+                        "type": "string",
+                        "description": "The URL to set on the camera, with the device's LAN address, for example\nrtmp://192.168.5.31:1935/live/ingest. Absent if the device has no LAN address now."
+                    },
+                    "publisher": {
+                        "$ref": "#/components/schemas/RtmpPublisher"
+                    }
+                },
+                "required": [
+                    "key"
+                ]
+            },
+            "RtmpPublisher": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "description": "The camera's IP address."
+                    },
+                    "since": {
+                        "type": "string",
+                        "description": "Timestamp serialized as an RFC 3339 string in UTC.",
+                        "format": "date-time"
+                    },
+                    "videoCodec": {
+                        "type": "string",
+                        "description": "The incoming video, from nginx's statistics: codec (for example H264), size and bitrate."
+                    },
+                    "width": {
+                        "type": "number"
+                    },
+                    "height": {
+                        "type": "number"
+                    },
+                    "videoKbps": {
+                        "type": "number"
+                    }
+                },
+                "required": [
+                    "address",
+                    "since"
+                ]
+            },
+            "RtmpSource": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "pattern": "^ingest(-[1-9][0-9]{0,2})?$",
+                        "description": "An RTMP ingest key: `ingest`, or `ingest-<n>` for additional cameras (owner's convention)."
+                    }
+                },
+                "required": [
+                    "key"
+                ]
+            },
+            "SetStreamDestinationRequestContent": {
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "minLength": 10,
+                        "pattern": "^srt(la)?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9._-]+):[0-9]{1,5}(\\?[^\\s#]*)?$",
+                        "description": "An SRT or SRTLA destination, and nothing else (owner, 2026-11-21):\n\n    srt://<host>:<port>?<parameters>      direct, over one uplink\n    srtla://<host>:<port>?<parameters>    bonded (srtla_rec), over the device's own uplinks\n\n- host: a host name or IP address (letters, digits, - . _; an IPv6 address in brackets).\n- port: 1 to 65535.\n- parameters, each at most once, percent-encoded, and no others:\n  - streamid: up to 512 characters of letters, digits and / _ . - : = ,\n  - latency: milliseconds, 20 to 30000 (default 2000). Milliseconds, as in SRT's own URIs\n    (not ffmpeg's microseconds).\n  - passphrase: 10 to 79 characters of letters, digits and - . _ ~ ! $ ' ( ) * + , ; : @\n    (SRT passphrases aren't secrets here, owner 2026-11-21).\n\nThe pattern below checks only the shape; the service and the device check every rule above\nand refuse anything else (InvalidDestination). The device builds its own SRT URL from the\nparts, so this text never reaches a child process as-is."
+                    },
+                    "clientToken": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "Makes a change safe to retry: the same token within an hour returns the first result."
+                    }
+                },
+                "required": [
+                    "url"
+                ]
+            },
+            "SetStreamDestinationResponseContent": {
+                "type": "object",
+                "properties": {
+                    "stream": {
+                        "$ref": "#/components/schemas/StreamDescription"
+                    },
+                    "previous": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "minLength": 10,
+                        "pattern": "^srt(la)?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9._-]+):[0-9]{1,5}(\\?[^\\s#]*)?$",
+                        "description": "The destination before this change (the one last set through this API if any, else the\nreported one)."
+                    },
+                    "shadowVersion": {
+                        "type": "number",
+                        "description": "The `stream` shadow's version: the one written for a device on desired state, the one\nread for a device on commands (deprecated, as `pending` is)."
+                    }
+                },
+                "required": [
+                    "shadowVersion",
+                    "stream"
+                ]
+            },
+            "SetWifiNetworkRequestContent": {
+                "type": "object",
+                "properties": {
+                    "ssid": {
+                        "type": "string",
+                        "maxLength": 32,
+                        "minLength": 1,
+                        "description": "A Wi-Fi network's name. At most 32 bytes in UTF-8: the device refuses a longer one."
+                    },
+                    "passphrase": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 8,
+                        "pattern": "^([ -~]{8,63}|[0-9A-Fa-f]{64})$",
+                        "description": "WPA2/WPA3-Personal. Left out for an open network.",
+                        "format": "password"
+                    },
+                    "hidden": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "The network doesn't broadcast its SSID, so the device probes for it."
+                    }
+                },
+                "required": [
+                    "ssid"
+                ]
+            },
+            "SetWifiNetworkResponseContent": {
+                "type": "object",
+                "properties": {
+                    "network": {
+                        "$ref": "#/components/schemas/WifiNetwork"
+                    }
+                },
+                "required": [
+                    "network"
+                ]
+            },
+            "Source": {
+                "description": "Where a stream's video comes from: one of the inputs the device reports (ListInputs).",
+                "oneOf": [
+                    {
+                        "type": "object",
+                        "title": "camera",
+                        "properties": {
+                            "camera": {
+                                "$ref": "#/components/schemas/CameraSource"
+                            }
+                        },
+                        "required": [
+                            "camera"
+                        ]
+                    },
+                    {
+                        "type": "object",
+                        "title": "rtmp",
+                        "properties": {
+                            "rtmp": {
+                                "$ref": "#/components/schemas/RtmpSource"
+                            }
+                        },
+                        "required": [
+                            "rtmp"
+                        ]
+                    },
+                    {
+                        "type": "object",
+                        "title": "test",
+                        "properties": {
+                            "test": {
+                                "$ref": "#/components/schemas/TestSource"
+                            }
+                        },
+                        "required": [
+                            "test"
+                        ]
+                    }
+                ]
+            },
+            "StartStreamRequestContent": {
+                "type": "object",
+                "properties": {
+                    "clientToken": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "Makes a change safe to retry: the same token within an hour returns the first result."
+                    }
+                }
+            },
+            "StartStreamResponseContent": {
+                "type": "object",
+                "description": "What a change returns: the stream as it is after the change. For a device on commands it has\napplied it already; for one on desired state, GetStream shows when reported has caught up.",
+                "properties": {
+                    "stream": {
+                        "$ref": "#/components/schemas/StreamDescription"
+                    },
+                    "shadowVersion": {
+                        "type": "number",
+                        "description": "The `stream` shadow's version: the one written for a device on desired state, the one\nread for a device on commands (deprecated, as `pending` is)."
+                    }
+                },
+                "required": [
+                    "shadowVersion",
+                    "stream"
+                ]
+            },
+            "StopStreamRequestContent": {
+                "type": "object",
+                "properties": {
+                    "clientToken": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "Makes a change safe to retry: the same token within an hour returns the first result."
+                    }
+                }
+            },
+            "StopStreamResponseContent": {
+                "type": "object",
+                "description": "What a change returns: the stream as it is after the change. For a device on commands it has\napplied it already; for one on desired state, GetStream shows when reported has caught up.",
+                "properties": {
+                    "stream": {
+                        "$ref": "#/components/schemas/StreamDescription"
+                    },
+                    "shadowVersion": {
+                        "type": "number",
+                        "description": "The `stream` shadow's version: the one written for a device on desired state, the one\nread for a device on commands (deprecated, as `pending` is)."
+                    }
+                },
+                "required": [
+                    "shadowVersion",
+                    "stream"
+                ]
+            },
+            "StreamChangeRefusedResponseContent": {
+                "type": "object",
+                "description": "The device refused a stream change and changed nothing. Every refused setting is listed.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "refused": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RefusedSetting"
+                        }
+                    }
+                },
+                "required": [
+                    "refused"
+                ]
+            },
+            "StreamDescription": {
+                "type": "object",
+                "description": "A stream: what's been asked of it through this API (desired) and what the device reports\n(reported).",
+                "properties": {
+                    "streamId": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$"
+                    },
+                    "desired": {
+                        "$ref": "#/components/schemas/StreamDesired"
+                    },
+                    "reported": {
+                        "$ref": "#/components/schemas/StreamReported"
+                    },
+                    "pending": {
+                        "type": "boolean",
+                        "deprecated": true,
+                        "description": "Whether the device hasn't caught up with the desired state yet. Always false for a device\non commands, which applies a change before the response; computed only for devices whose\nHelios predates the stream commands, and removed with them.\nThis shape is deprecated since 2026-11-26: Changes are commands now; a change's response shows the result."
+                    },
+                    "rejected": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RejectedSetting"
+                        },
+                        "description": "Desired values a device on desired state refused, and why. A device on commands refuses a\nchange in the response instead (StreamChangeRefused)."
+                    }
+                },
+                "required": [
+                    "desired",
+                    "pending",
+                    "streamId"
+                ]
+            },
+            "StreamDesired": {
+                "type": "object",
+                "description": "What's been asked of a stream through this API: for a device on commands, the cloud's record\nof the settings it last applied (stored encrypted at rest, so a destination's passphrase is\nshown to operators); for one on desired state, the shadow's desired state.",
+                "properties": {
+                    "state": {
+                        "$ref": "#/components/schemas/DesiredState"
+                    },
+                    "source": {
+                        "$ref": "#/components/schemas/Source"
+                    },
+                    "profile": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "A stream or profile name: letters, digits, - and _ (as on the device)."
+                    },
+                    "destination": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "minLength": 10,
+                        "pattern": "^srt(la)?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9._-]+):[0-9]{1,5}(\\?[^\\s#]*)?$",
+                        "description": "An SRT or SRTLA destination, and nothing else (owner, 2026-11-21):\n\n    srt://<host>:<port>?<parameters>      direct, over one uplink\n    srtla://<host>:<port>?<parameters>    bonded (srtla_rec), over the device's own uplinks\n\n- host: a host name or IP address (letters, digits, - . _; an IPv6 address in brackets).\n- port: 1 to 65535.\n- parameters, each at most once, percent-encoded, and no others:\n  - streamid: up to 512 characters of letters, digits and / _ . - : = ,\n  - latency: milliseconds, 20 to 30000 (default 2000). Milliseconds, as in SRT's own URIs\n    (not ffmpeg's microseconds).\n  - passphrase: 10 to 79 characters of letters, digits and - . _ ~ ! $ ' ( ) * + , ; : @\n    (SRT passphrases aren't secrets here, owner 2026-11-21).\n\nThe pattern below checks only the shape; the service and the device check every rule above\nand refuse anything else (InvalidDestination). The device builds its own SRT URL from the\nparts, so this text never reaches a child process as-is."
+                    },
+                    "bitrate": {
+                        "$ref": "#/components/schemas/BitrateSetting"
+                    },
+                    "sourceCeilingPercent": {
+                        "type": "number",
+                        "maximum": 400,
+                        "minimum": 0,
+                        "description": "Adaptive RTMP streams: the ceiling follows the camera's bitrate times this percentage; 0\nkeeps the stream's bitrate as the ceiling."
+                    },
+                    "record": {
+                        "type": "boolean",
+                        "description": "Set only if changed through this API; else the stream's configured `record` applies."
+                    }
+                },
+                "required": [
+                    "state"
+                ]
+            },
+            "StreamNotFoundResponseContent": {
+                "type": "object",
+                "description": "The device has no stream with this ID.",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "StreamRecording": {
+                "type": "object",
+                "description": "A stream's local recording (LLD 4, section 16): MPEG-TS segments at\n`<dir>/<stream>/<run start>-<n>.ts` on the device.",
+                "properties": {
+                    "state": {
+                        "$ref": "#/components/schemas/RecordingState"
+                    },
+                    "files": {
+                        "type": "string",
+                        "description": "This encoder run's files, relative to the storage's `dir`, such as\n`pocket/20261126T101500Z-*.ts`."
+                    },
+                    "segment": {
+                        "type": "string",
+                        "description": "The newest segment's file name, as of the device's last check (every minute)."
+                    },
+                    "since": {
+                        "type": "string",
+                        "description": "When this run's recording began.",
+                        "format": "date-time"
+                    },
+                    "lastError": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "state"
+                ]
+            },
+            "StreamReported": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "$ref": "#/components/schemas/StreamState"
+                    },
+                    "since": {
+                        "type": "string",
+                        "description": "Timestamp serialized as an RFC 3339 string in UTC.",
+                        "format": "date-time"
+                    },
+                    "source": {
+                        "$ref": "#/components/schemas/Source"
+                    },
+                    "profile": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "A stream or profile name: letters, digits, - and _ (as on the device)."
+                    },
+                    "destination": {
+                        "type": "string",
+                        "maxLength": 1024,
+                        "minLength": 10,
+                        "pattern": "^srt(la)?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9._-]+):[0-9]{1,5}(\\?[^\\s#]*)?$",
+                        "description": "An SRT or SRTLA destination, and nothing else (owner, 2026-11-21):\n\n    srt://<host>:<port>?<parameters>      direct, over one uplink\n    srtla://<host>:<port>?<parameters>    bonded (srtla_rec), over the device's own uplinks\n\n- host: a host name or IP address (letters, digits, - . _; an IPv6 address in brackets).\n- port: 1 to 65535.\n- parameters, each at most once, percent-encoded, and no others:\n  - streamid: up to 512 characters of letters, digits and / _ . - : = ,\n  - latency: milliseconds, 20 to 30000 (default 2000). Milliseconds, as in SRT's own URIs\n    (not ffmpeg's microseconds).\n  - passphrase: 10 to 79 characters of letters, digits and - . _ ~ ! $ ' ( ) * + , ; : @\n    (SRT passphrases aren't secrets here, owner 2026-11-21).\n\nThe pattern below checks only the shape; the service and the device check every rule above\nand refuse anything else (InvalidDestination). The device builds its own SRT URL from the\nparts, so this text never reaches a child process as-is."
+                    },
+                    "bitrateKbps": {
+                        "type": "number",
+                        "description": "The bitrate in use, kbps: the override if there is one, else the profile's."
+                    },
+                    "bitrateOverrideKbps": {
+                        "type": "number"
+                    },
+                    "bitrateCeilingKbps": {
+                        "type": "number",
+                        "description": "An adaptive RTMP stream's ceiling from its camera's bitrate."
+                    },
+                    "sourceKbps": {
+                        "type": "number",
+                        "description": "The camera's video bitrate (RTMP), kbps."
+                    },
+                    "encoder": {
+                        "$ref": "#/components/schemas/EncoderFigures"
+                    },
+                    "activeLinks": {
+                        "type": "number",
+                        "description": "Active links of an SRTLA destination."
+                    },
+                    "lastError": {
+                        "type": "string"
+                    },
+                    "recording": {
+                        "$ref": "#/components/schemas/StreamRecording"
+                    }
+                },
+                "required": [
+                    "bitrateKbps",
+                    "destination",
+                    "profile",
+                    "since",
+                    "source",
+                    "state"
+                ]
+            },
+            "StreamState": {
+                "type": "string",
+                "description": "Where a stream is in its life (LLD 4, section 6.4).",
+                "enum": [
+                    "stopped",
+                    "waiting_for_input",
+                    "starting",
+                    "live",
+                    "reconnecting",
+                    "failed"
+                ]
+            },
+            "TestPatternInput": {
+                "type": "object",
+                "description": "The generated test pattern (with a tone)."
+            },
+            "TestSource": {
+                "type": "object",
+                "properties": {
+                    "size": {
+                        "type": "string",
+                        "pattern": "^[0-9]{2,4}x[0-9]{2,4}$",
+                        "description": "WIDTHxHEIGHT, default 1280x720."
+                    },
+                    "fps": {
+                        "type": "number",
+                        "maximum": 120,
+                        "minimum": 1
+                    }
+                }
+            },
+            "Unit": {
+                "type": "object"
+            },
+            "UpdateStreamRequestContent": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "$ref": "#/components/schemas/Source"
+                    },
+                    "profile": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "A stream or profile name: letters, digits, - and _ (as on the device)."
+                    },
+                    "bitrate": {
+                        "$ref": "#/components/schemas/BitrateSetting"
+                    },
+                    "sourceCeilingPercent": {
+                        "type": "number",
+                        "maximum": 400,
+                        "minimum": 0,
+                        "description": "Adaptive RTMP streams: the ceiling follows the camera's bitrate times this percentage; 0\nkeeps the stream's bitrate as the ceiling."
+                    },
+                    "record": {
+                        "type": "boolean",
+                        "description": "Records the stream on the device as sent (LLD 4, section 16). Switching it restarts\nthe stream's encoder, a few seconds' gap."
+                    },
+                    "clientToken": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$",
+                        "description": "Makes a change safe to retry: the same token within an hour returns the first result."
+                    }
+                }
+            },
+            "UpdateStreamResponseContent": {
+                "type": "object",
+                "description": "What a change returns: the stream as it is after the change. For a device on commands it has\napplied it already; for one on desired state, GetStream shows when reported has caught up.",
+                "properties": {
+                    "stream": {
+                        "$ref": "#/components/schemas/StreamDescription"
+                    },
+                    "shadowVersion": {
+                        "type": "number",
+                        "description": "The `stream` shadow's version: the one written for a device on desired state, the one\nread for a device on commands (deprecated, as `pending` is)."
+                    }
+                },
+                "required": [
+                    "shadowVersion",
+                    "stream"
+                ]
+            },
+            "Uplink": {
+                "type": "object",
+                "properties": {
+                    "interface": {
+                        "type": "string",
+                        "maxLength": 15,
+                        "minLength": 1,
+                        "description": "The interface's name on the device, for example enP4p65s0 or wwan0."
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "What the device thinks it is: ethernet (built-in or USB), wifi, cellular, virtual or\nother. New kinds may be added."
+                    },
+                    "operState": {
+                        "type": "string",
+                        "description": "The kernel's operational state, for example up, down or dormant."
+                    },
+                    "carrier": {
+                        "type": "boolean",
+                        "description": "Whether the link has a carrier (a cable, an association, a modem connection)."
+                    },
+                    "ipv4": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Its IPv4 addresses, with prefix length (for example 192.168.5.31/24)."
+                    },
+                    "defaultRouteMetric": {
+                        "type": "number",
+                        "description": "The lowest metric of its IPv4 default routes in the main table; absent without one.\nLower is preferred."
+                    },
+                    "sourceRouted": {
+                        "type": "boolean",
+                        "description": "Whether it has its own routing table and rule, so traffic from its address leaves\nthrough it. SRTLA bonding and the public address check need this."
+                    },
+                    "wifi": {
+                        "$ref": "#/components/schemas/UplinkWifi"
+                    },
+                    "publicIpv4": {
+                        "$ref": "#/components/schemas/PublicAddressCheck"
+                    },
+                    "bonding": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/UplinkBonding"
+                        },
+                        "description": "What each SRTLA bond on the device does with it, while the bond is running."
+                    }
+                },
+                "required": [
+                    "bonding",
+                    "interface",
+                    "ipv4",
+                    "kind",
+                    "operState",
+                    "sourceRouted"
+                ]
+            },
+            "UplinkBonding": {
+                "type": "object",
+                "properties": {
+                    "output": {
+                        "type": "string",
+                        "description": "The device's output name, as a stream's output refers to it (for example bond)."
+                    },
+                    "state": {
+                        "$ref": "#/components/schemas/UplinkBondingState"
+                    },
+                    "sharesPublicAddressWith": {
+                        "type": "string",
+                        "maxLength": 15,
+                        "minLength": 1,
+                        "description": "For standby: the bonded interface it shares a public address with."
+                    }
+                },
+                "required": [
+                    "output",
+                    "state"
+                ]
+            },
+            "UplinkBondingState": {
+                "type": "string",
+                "enum": [
+                    "bonded",
+                    "standby"
+                ]
+            },
+            "UplinkWifi": {
+                "type": "object",
+                "properties": {
+                    "ssid": {
+                        "type": "string"
+                    },
+                    "signalDbm": {
+                        "type": "number",
+                        "description": "Signal strength, dBm."
+                    },
+                    "frequencyMhz": {
+                        "type": "number"
+                    }
+                }
+            },
+            "ValidationExceptionField": {
+                "type": "object",
+                "description": "Describes one specific validation failure for an input member.",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "A JSONPointer expression to the structure member whose value failed to satisfy the modeled constraints."
+                    },
+                    "message": {
+                        "type": "string",
+                        "description": "A detailed description of the validation failure."
+                    }
+                },
+                "required": [
+                    "message",
+                    "path"
+                ]
+            },
+            "ValidationExceptionResponseContent": {
+                "type": "object",
+                "description": "A standard error for input validation failures.\nThis should be thrown by services when a member of the input structure\nfalls outside of the modeled or documented constraints.",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "A summary of the validation failure."
+                    },
+                    "fieldList": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationExceptionField"
+                        },
+                        "description": "A list of specific failures encountered while validating the input.\nA member can appear in this list more than once if it failed to satisfy multiple constraints."
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "VideoFormat": {
+                "type": "object",
+                "properties": {
+                    "pixelFormat": {
+                        "type": "string",
+                        "description": "The V4L2 pixel format or codec: for example MJPG, YUYV, H264."
+                    },
+                    "width": {
+                        "type": "number"
+                    },
+                    "height": {
+                        "type": "number"
+                    },
+                    "fps": {
+                        "type": "array",
+                        "items": {
+                            "type": "number",
+                            "format": "float"
+                        },
+                        "description": "The frame rates offered at this size."
+                    }
+                },
+                "required": [
+                    "fps",
+                    "height",
+                    "pixelFormat",
+                    "width"
+                ]
+            },
+            "WifiNetwork": {
+                "type": "object",
+                "description": "A network the device is set to join.",
+                "properties": {
+                    "ssid": {
+                        "type": "string",
+                        "maxLength": 32,
+                        "minLength": 1,
+                        "description": "A Wi-Fi network's name. At most 32 bytes in UTF-8: the device refuses a longer one."
+                    },
+                    "passphrase": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 8,
+                        "pattern": "^([ -~]{8,63}|[0-9A-Fa-f]{64})$",
+                        "description": "The passphrase as last set through this API, from the cloud's record (stored encrypted at\nrest; for operators). Absent for an open network, and for one set before the cloud kept\npassphrases or on the device by other means.",
+                        "format": "password"
+                    },
+                    "security": {
+                        "$ref": "#/components/schemas/WifiSecurity"
+                    },
+                    "hidden": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "hidden",
+                    "security",
+                    "ssid"
+                ]
+            },
+            "WifiNetworkRefusedResponseContent": {
+                "type": "object",
+                "description": "The device refused the Wi-Fi change: it has no Wi-Fi adapter, already has the most networks\nit keeps (16), found the SSID or passphrase invalid, couldn't open the sealed passphrase, or\ncan't take it at all (no key to seal to, or a Helios without Wi-Fi commands).",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "description": "no_adapter, too_many, invalid_ssid, invalid_passphrase, secret_unreadable (the device\ncouldn't open the sealed passphrase), no_secrets_key (the device reports no key to seal\nit to; nothing was sent), unsupported (its Helios has no Wi-Fi commands) or apply_failed."
+                    }
+                }
+            },
+            "WifiSecurity": {
+                "type": "string",
+                "enum": [
+                    "open",
+                    "personal"
+                ]
+            }
+        },
+        "securitySchemes": {
+            "aws.auth.sigv4": {
+                "type": "apiKey",
+                "description": "AWS Signature Version 4 authentication",
+                "name": "Authorization",
+                "in": "header",
+                "x-amazon-apigateway-authtype": "awsSigv4"
+            }
+        }
+    },
+    "security": [
+        {
+            "aws.auth.sigv4": []
+        }
+    ]
+}

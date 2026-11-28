@@ -56,6 +56,12 @@ jobs:
       - name: Install
         run: npm ci
 
+      # app/api/schema.d.ts must be what api/HeliosControl.openapi.json gives.
+      - name: Check the API types
+        run: |
+          npm run api:types
+          git diff --exit-code -- app/api/schema.d.ts
+
       - name: Typecheck
         run: npm run typecheck
 

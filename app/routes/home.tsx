@@ -1,3 +1,9 @@
+import { Link } from "react-router";
+
+import { listDevices } from "../api/client";
+import { useLoad } from "../components/load";
+import { Failure, Page, SignInPrompt, Table } from "../components/page";
+import { signedIn } from "../auth";
 import type { Route } from "./+types/home";
 
 export function meta({}: Route.MetaArgs) {
@@ -9,13 +15,41 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl p-6 pt-16">
-      <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">
-        Helios console
-      </h1>
-      <p className="mt-4 text-gray-700 dark:text-gray-300">
-        Sign-in and the device pages are on their way.
-      </p>
-    </main>
+    <Page title="Devices">{signedIn() ? <Devices /> : <SignInPrompt />}</Page>
+  );
+}
+
+function Devices() {
+  const devices = useLoad(listDevices);
+  if (devices.state === "loading") {
+    return <p className="text-gray-600 dark:text-gray-400">Loading devices…</p>;
+  }
+  if (devices.state === "failed") {
+    return <Failure error={devices.error} />;
+  }
+  if (devices.value.devices.length === 0) {
+    return <p className="text-gray-700 dark:text-gray-300">No devices yet.</p>;
+  }
+  return (
+    <Table head={["Device", "Role", "Status", "Connected", "Helios"]}>
+      {devices.value.devices.map((device) => (
+        <tr key={device.deviceId}>
+          <td className="py-2 pr-4 font-mono">
+            <Link
+              to={`/devices/${encodeURIComponent(device.deviceId)}`}
+              className="underline decoration-gray-400 underline-offset-2"
+            >
+              {device.deviceId}
+            </Link>
+          </td>
+          <td className="py-2 pr-4">{device.role}</td>
+          <td className="py-2 pr-4">{device.status}</td>
+          <td className="py-2 pr-4">
+            {device.connected === undefined ? "–" : device.connected ? "yes" : "no"}
+          </td>
+          <td className="py-2 pr-4">{device.heliosVersion ?? "–"}</td>
+        </tr>
+      ))}
+    </Table>
   );
 }

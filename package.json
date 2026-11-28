@@ -5,7 +5,8 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "api:types": "openapi-typescript api/HeliosControl.openapi.json -o app/api/schema.d.ts"
   },
   "dependencies": {
     "@react-router/node": "7.18.7",
@@ -20,6 +21,7 @@
     "@types/node": "^22",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "openapi-typescript": "7.13.0",
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
     "vite": "^7.1.7",

@@ -7,14 +7,33 @@ from S3 through CloudFront by helios-cloud's `ConsoleStack`.
 It started from the files of
 [kench/soba-services-website](https://github.com/kench/soba-services-website) at `0ba90c3`.
 
+## How it works
+
+- **Settings:** `/config.json`, which helios-cloud writes beside the site at deploy time: the
+  Control API for browsers (`apiUrl`) and the sign-in client (`auth`). See
+  `config.example.json`.
+- **Sign-in** (`app/auth.ts`): kench/identity-provider's managed login (Google or Twitch), with
+  OAuth 2.0's authorization code grant and PKCE. Each sign-in asks for the Control API as RFC
+  8707's `resource`, so the access token is for that API only. Tokens stay in this tab's session
+  storage; the refresh token is revoked on sign-out.
+- **API** (`app/api/client.ts`): the Control API for browsers with the access token. Its types
+  (`app/api/schema.d.ts`) are generated from the contract's `api/HeliosControl.openapi.json`
+  (helios-contract's release asset) with `npm run api:types`; CI checks they match.
+- **Pages:** devices (`/`), a device's streams (`/devices/<id>`), and the sign-in callback
+  (`/auth/callback`).
+
 ## Develop
 
 ```sh
 npm ci
-npm run dev        # http://localhost:5173
+cp config.example.json public/config.json   # fill in from helios-cloud's and identity-provider's outputs
+npm run dev        # http://localhost:5173 (allowed by the API's CORS and the sign-in client)
 npm run typecheck
 npm run build      # the site, in build/client
 ```
+
+To update the API, replace `api/HeliosControl.openapi.json` with a newer contract release's and
+run `npm run api:types`.
 
 Needs Node.js 24 or newer.
 
