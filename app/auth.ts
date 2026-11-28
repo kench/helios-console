@@ -1,20 +1,29 @@
 /**
- * Sign-in through the identity provider (Amazon Cognito's managed login):
- * OAuth 2.0's authorization code grant with PKCE, for a public client.
+ * Sign-in, two ways, as `config.json`'s `auth.kind` says:
  *
- * Every authorization asks for the Control API as RFC 8707's `resource`, so
- * the access token's `aud` is the API and the API accepts it. Tokens live in
- * this tab's session storage only (gone when the tab closes), are never
- * logged and never go in a URL.
+ * - `oauth` (the cloud console): the identity provider (Amazon Cognito's
+ *   managed login), OAuth 2.0's authorization code grant with PKCE, for a
+ *   public client. Every authorization asks for the Control API as RFC 8707's
+ *   `resource`, so the access token's `aud` is the API and the API accepts it.
+ *   Tokens live in this tab's session storage only (gone when the tab
+ *   closes), are never logged and never go in a URL.
+ * - `device` (the console a board serves, LLD 13): the board's password,
+ *   traded for a session cookie the page can't read (HttpOnly). The console
+ *   only remembers that it signed in, so it knows to show the pages.
  */
 
-import { config, type Config } from "./config";
+import { config, type Config, type OAuthSettings } from "./config";
 
 /** The page that receives the authorization code. */
 export const CALLBACK_PATH = "/auth/callback";
 
 const TOKENS = "helios-console.tokens";
 const PENDING = "helios-console.sign-in";
+/** Set while this browser has a device session (the cookie itself is HttpOnly). */
+const DEVICE = "helios-console.device-session";
+
+/** The header the board's web module asks of every change, against cross-site requests. */
+export const DEVICE_REQUEST_HEADER = { "X-Helios-Request": "1" } as const;
 
 /** Refresh this long before the access token expires. */
 const EARLY_MS = 60_000;
@@ -84,29 +93,37 @@ function base64Url(bytes: Uint8Array): string {
     .replace(/=+$/, "");
 }
 
+/** The identity provider's settings, or an error on a board's console. */
+function oauth(settings: Config): OAuthSettings {
+  if (settings.auth.kind !== "oauth") {
+    throw new Error("this console signs in with the device password");
+  }
+  return settings.auth;
+}
+
 /** The managed login URL for a sign-in with `state` and `challenge`. */
 export function authorizeUrl(
-  settings: Config,
+  settings: OAuthSettings,
   redirect: string,
   state: string,
   challenge: string,
 ): string {
   const query = new URLSearchParams({
     response_type: "code",
-    client_id: settings.auth.clientId,
+    client_id: settings.clientId,
     redirect_uri: redirect,
-    scope: settings.auth.scopes.join(" "),
+    scope: settings.scopes.join(" "),
     state,
     code_challenge: challenge,
     code_challenge_method: "S256",
-    resource: settings.auth.resource,
+    resource: settings.resource,
   });
-  return `${settings.auth.domain}/oauth2/authorize?${query}`;
+  return `${settings.domain}/oauth2/authorize?${query}`;
 }
 
 /** Sends the browser to sign in, then back to `returnTo`. */
 export async function signIn(returnTo = "/"): Promise<void> {
-  const settings = await config();
+  const settings = oauth(await config());
   const pending: Pending = {
     state: randomString(),
     verifier: randomString(48),
@@ -143,7 +160,7 @@ export async function completeSignIn(url: URL): Promise<string> {
   if (url.searchParams.get("state") !== pending.state) {
     throw new Error("the sign-in response doesn't match this tab's sign-in");
   }
-  const settings = await config();
+  const settings = oauth(await config());
   write(
     TOKENS,
     await tokenRequest(settings, {
@@ -157,14 +174,14 @@ export async function completeSignIn(url: URL): Promise<string> {
 }
 
 async function tokenRequest(
-  settings: Config,
+  settings: OAuthSettings,
   form: Record<string, string>,
   refreshToken?: string,
 ): Promise<Tokens> {
-  const response = await fetch(`${settings.auth.domain}/oauth2/token`, {
+  const response = await fetch(`${settings.domain}/oauth2/token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: settings.auth.clientId, ...form }),
+    body: new URLSearchParams({ client_id: settings.clientId, ...form }),
   });
   const body = (await response.json().catch(() => ({}))) as Record<
     string,
@@ -187,9 +204,67 @@ async function tokenRequest(
   };
 }
 
-/** Whether this tab has a sign-in (it may still need refreshing). */
+/** Whether this tab has a sign-in (it may still need refreshing, or have run out). */
 export function signedIn(): boolean {
-  return read<Tokens>(TOKENS) !== undefined;
+  return read<Tokens>(TOKENS) !== undefined || deviceSession();
+}
+
+function deviceSession(): boolean {
+  try {
+    return localStorage.getItem(DEVICE) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Forgets the device session: the board refused its cookie, or it was signed out. */
+export function forgetDeviceSession(): void {
+  try {
+    localStorage.removeItem(DEVICE);
+  } catch {
+    // Storage off: nothing was kept.
+  }
+}
+
+/** Why a device sign-in failed, in words for the form. */
+export class DeviceSignInFailed extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DeviceSignInFailed";
+  }
+}
+
+/**
+ * Signs in to the board with its device password: the board answers with an
+ * HttpOnly session cookie. The password is sent once, in the body, and never
+ * kept.
+ */
+export async function deviceSignIn(password: string): Promise<void> {
+  const settings = await config();
+  const response = await fetch(`${settings.apiUrl}/v1/local/session`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...DEVICE_REQUEST_HEADER },
+    body: JSON.stringify({ password }),
+  });
+  if (response.ok) {
+    try {
+      localStorage.setItem(DEVICE, "1");
+    } catch {
+      // Storage off: signed in until the page reloads.
+    }
+    return;
+  }
+  if (response.status === 401) {
+    throw new DeviceSignInFailed("That's not this board's password.");
+  }
+  if (response.status === 429) {
+    const wait = Number(response.headers.get("Retry-After") ?? "1");
+    throw new DeviceSignInFailed(
+      `Too many wrong passwords: wait ${wait} s, then try again.`,
+    );
+  }
+  throw new DeviceSignInFailed(`Sign-in failed (HTTP ${response.status}).`);
 }
 
 /**
@@ -210,7 +285,7 @@ export async function accessToken(force = false): Promise<string | undefined> {
   }
   try {
     const refreshed = await tokenRequest(
-      await config(),
+      oauth(await config()),
       { grant_type: "refresh_token", refresh_token: tokens.refreshToken },
       tokens.refreshToken,
     );
@@ -222,24 +297,38 @@ export async function accessToken(force = false): Promise<string | undefined> {
   }
 }
 
-/** Revokes the refresh token, forgets the tokens and signs out of the managed login. */
+/**
+ * Signs out: on a board, ends the device session; in the cloud, revokes the
+ * refresh token, forgets the tokens and signs out of the managed login.
+ */
 export async function signOut(): Promise<void> {
-  const settings = await config();
+  const loaded = await config();
+  if (loaded.auth.kind === "device") {
+    forgetDeviceSession();
+    await fetch(`${loaded.apiUrl}/v1/local/session`, {
+      method: "DELETE",
+      credentials: "same-origin",
+      headers: DEVICE_REQUEST_HEADER,
+    }).catch(() => undefined);
+    window.location.assign("/");
+    return;
+  }
+  const settings = oauth(loaded);
   const tokens = read<Tokens>(TOKENS);
   write(TOKENS, undefined);
   if (tokens?.refreshToken !== undefined) {
-    await fetch(`${settings.auth.domain}/oauth2/revoke`, {
+    await fetch(`${settings.domain}/oauth2/revoke`, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
-        client_id: settings.auth.clientId,
+        client_id: settings.clientId,
         token: tokens.refreshToken,
       }),
     }).catch(() => undefined);
   }
   const query = new URLSearchParams({
-    client_id: settings.auth.clientId,
+    client_id: settings.clientId,
     logout_uri: `${window.location.origin}/`,
   });
-  window.location.assign(`${settings.auth.domain}/logout?${query}`);
+  window.location.assign(`${settings.domain}/logout?${query}`);
 }

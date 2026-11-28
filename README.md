@@ -12,6 +12,11 @@ It started from the files of
 - **Settings:** `/config.json`, which helios-cloud writes beside the site at deploy time: the
   Control API for browsers (`apiUrl`) and the sign-in client (`auth`). See
   `config.example.json`.
+- **On a board** (Helios's web module, LLD 13): the board serves this site and its own
+  `/config.json`, `{"apiUrl": "", "auth": {"kind": "device"}, "name": "<board>"}`. The console then
+  asks for the board's device password instead of Google or Twitch, and calls the board's local
+  Control API (same paths and JSON, one device) with its HttpOnly session cookie; every change
+  carries `X-Helios-Request: 1`. The board's console is plain HTTP, and the sign-in form says so.
 - **Sign-in** (`app/auth.ts`): kench/identity-provider's managed login (Google or Twitch), with
   OAuth 2.0's authorization code grant and PKCE. Each sign-in asks for the Control API as RFC
   8707's `resource`, so the access token is for that API only. Tokens stay in this tab's session
