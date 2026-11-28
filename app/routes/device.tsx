@@ -4,6 +4,7 @@ import { listStreams, type StreamDescription } from "../api/client";
 import { useLoad } from "../components/load";
 import { StreamAction } from "../components/stream_action";
 import { StreamEditor } from "../components/stream_editor";
+import { Wifi } from "../components/wifi";
 import {
   buttonClass,
   Failure,
@@ -37,13 +38,17 @@ export default function Device({ params }: Route.ComponentProps) {
       )}
       {streams.state === "failed" && <Failure error={streams.error} />}
       {streams.state === "done" &&
-        (streams.value.streams.length === 0 ? (
+        ((streams.value?.streams ?? []).length === 0 ? (
           <p className="text-gray-700 dark:text-gray-300">
             This device has no streams.
           </p>
         ) : (
-          <Streams deviceId={params.deviceId} initial={streams.value.streams} />
+          <Streams
+            deviceId={params.deviceId}
+            initial={streams.value?.streams ?? []}
+          />
         ))}
+      <Wifi deviceId={params.deviceId} />
     </Page>
   );
 }

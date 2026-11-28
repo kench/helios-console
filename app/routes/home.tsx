@@ -41,7 +41,7 @@ function Devices() {
       <RefreshButton onClick={devices.reload} busy={devices.reloading} />
     </div>
   );
-  if (devices.value.devices.length === 0) {
+  if ((devices.value?.devices ?? []).length === 0) {
     return (
       <>
         {refresh}
@@ -53,7 +53,7 @@ function Devices() {
     <>
       {refresh}
       <Table head={["Device", "Role", "Status", "Connected", "Helios"]}>
-        {devices.value.devices.map((device) => (
+        {(devices.value?.devices ?? []).map((device) => (
           <tr key={device.deviceId}>
             <td className="py-2 pr-4 font-mono">
               <Link
