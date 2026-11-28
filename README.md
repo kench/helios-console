@@ -1,87 +1,25 @@
-# Welcome to React Router!
+# helios-console
 
-A modern, production-ready template for building full-stack React applications using React Router.
+The web UI for the Helios Control API: devices, their streams and Wi-Fi, for operators. A
+single-page app (React Router 7 with server rendering off, Vite, Tailwind), served as static files
+from S3 through CloudFront by helios-cloud's `ConsoleStack`.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+It started from the files of
+[kench/soba-services-website](https://github.com/kench/soba-services-website) at `0ba90c3`.
 
-## Features
+## Develop
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
-```bash
-npm install
+```sh
+npm ci
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run build      # the site, in build/client
 ```
 
-### Development
+Needs Node.js 24 or newer.
 
-Start the development server with HMR:
+## Deploying
 
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+helios-cloud has this repository as a submodule, builds it in its deploy workflow and uploads
+`build/client`. To ship a change: merge it here, bump the submodule in helios-cloud, then deploy
+helios-cloud.
