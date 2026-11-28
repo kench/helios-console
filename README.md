@@ -47,3 +47,20 @@ Needs Node.js 24 or newer.
 helios-cloud has this repository as a submodule, builds it in its deploy workflow and uploads
 `build/client`. To ship a change: merge it here, bump the submodule in helios-cloud, then deploy
 helios-cloud.
+
+## On the boards: the helios-console package
+
+The boards serve the console from the Debian package `helios-console` (`Architecture: all`, the
+site in `/usr/share/helios-console/`), which Helios's web module serves (LLD 13).
+`.github/scripts/build-deb.sh` packs `build/client` at `package.json`'s version; CI builds it on
+every PR.
+
+To release: bump `version` in `package.json` (and `package-lock.json`, `npm version <v>
+--no-git-tag-version`) in a PR, merge it, then push the tag `v<version>` on its merge commit.
+`release.yml` builds the package, attaches it to a GitHub release, and publishes it to the
+`console` suite of the Helios APT repository once the repository's settings name helios-cloud's
+publisher role (see the workflow's header). The boards' source:
+
+```
+deb [arch=arm64 signed-by=/usr/share/keyrings/helios-console-archive-keyring.gpg] https://<apt>/ console main
+```
