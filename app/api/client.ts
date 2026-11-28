@@ -3,7 +3,11 @@
  * come from the contract's OpenAPI file (`npm run api:types`).
  */
 
-import { accessToken } from "../auth";
+import {
+  accessToken,
+  DEVICE_REQUEST_HEADER,
+  forgetDeviceSession,
+} from "../auth";
 import { config } from "../config";
 import type { components } from "./schema";
 
@@ -52,6 +56,9 @@ export async function call<T>(
   init: RequestInit = {},
 ): Promise<T> {
   const settings = await config();
+  if (settings.auth.kind === "device") {
+    return deviceCall<T>(settings.apiUrl, path, init);
+  }
   let token = await accessToken();
   for (let attempt = 0; ; attempt++) {
     if (token === undefined) {
@@ -73,18 +80,51 @@ export async function call<T>(
       token = await accessToken(true);
       continue;
     }
-    const body = await response.json().catch(() => undefined);
-    if (!response.ok) {
-      const type = response.headers.get("X-Amzn-Errortype")?.split(":")[0];
-      const message =
-        (body as { message?: unknown } | undefined)?.message ??
-        (response.status === 403
-          ? "Your sign-in doesn't allow this."
-          : `HTTP ${response.status}`);
-      throw new ApiError(response.status, type, String(message), body);
-    }
-    return body as T;
+    return answer<T>(response);
   }
+}
+
+/**
+ * A call to the board's own API (LLD 13): its session cookie goes with it
+ * (same origin), and every change carries the header the board asks for.
+ */
+async function deviceCall<T>(
+  apiUrl: string,
+  path: string,
+  init: RequestInit,
+): Promise<T> {
+  const change = (init.method ?? "GET") !== "GET";
+  const response = await fetch(`${apiUrl}${path}`, {
+    ...init,
+    credentials: "same-origin",
+    headers: {
+      ...init.headers,
+      ...(change ? DEVICE_REQUEST_HEADER : {}),
+      ...(init.body === undefined
+        ? {}
+        : { "Content-Type": "application/json" }),
+    },
+  });
+  if (response.status === 401) {
+    // The session ran out, or the board restarted (sessions are in memory).
+    forgetDeviceSession();
+    throw new SignInNeeded();
+  }
+  return answer<T>(response);
+}
+
+async function answer<T>(response: Response): Promise<T> {
+  const body = await response.json().catch(() => undefined);
+  if (!response.ok) {
+    const type = response.headers.get("X-Amzn-Errortype")?.split(":")[0];
+    const message =
+      (body as { message?: unknown } | undefined)?.message ??
+      (response.status === 403
+        ? "Your sign-in doesn't allow this."
+        : `HTTP ${response.status}`);
+    throw new ApiError(response.status, type, String(message), body);
+  }
+  return body as T;
 }
 
 /** ListDevices. */

@@ -68,5 +68,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The release's helios-console .deb (release.yml), checked here so a release can't fail on it.
+      - name: Package
+        run: |
+          deb=$(.github/scripts/build-deb.sh dist)
+          dpkg-deb --info "$deb"
+          dpkg-deb --contents "$deb" | grep -q ' ./usr/share/helios-console/index.html$'
+
       - name: Audit
         run: npm audit

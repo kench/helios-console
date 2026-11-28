@@ -12,6 +12,11 @@ It started from the files of
 - **Settings:** `/config.json`, which helios-cloud writes beside the site at deploy time: the
   Control API for browsers (`apiUrl`) and the sign-in client (`auth`). See
   `config.example.json`.
+- **On a board** (Helios's web module, LLD 13): the board serves this site and its own
+  `/config.json`, `{"apiUrl": "", "auth": {"kind": "device"}, "name": "<board>"}`. The console then
+  asks for the board's device password instead of Google or Twitch, and calls the board's local
+  Control API (same paths and JSON, one device) with its HttpOnly session cookie; every change
+  carries `X-Helios-Request: 1`. The board's console is plain HTTP, and the sign-in form says so.
 - **Sign-in** (`app/auth.ts`): kench/identity-provider's managed login (Google or Twitch), with
   OAuth 2.0's authorization code grant and PKCE. Each sign-in asks for the Control API as RFC
   8707's `resource`, so the access token is for that API only. Tokens stay in this tab's session
@@ -42,3 +47,20 @@ Needs Node.js 24 or newer.
 helios-cloud has this repository as a submodule, builds it in its deploy workflow and uploads
 `build/client`. To ship a change: merge it here, bump the submodule in helios-cloud, then deploy
 helios-cloud.
+
+## On the boards: the helios-console package
+
+The boards serve the console from the Debian package `helios-console` (`Architecture: all`, the
+site in `/usr/share/helios-console/`), which Helios's web module serves (LLD 13).
+`.github/scripts/build-deb.sh` packs `build/client` at `package.json`'s version; CI builds it on
+every PR.
+
+To release: bump `version` in `package.json` (and `package-lock.json`, `npm version <v>
+--no-git-tag-version`) in a PR, merge it, then push the tag `v<version>` on its merge commit.
+`release.yml` builds the package, attaches it to a GitHub release, and publishes it to the
+`console` suite of the Helios APT repository once the repository's settings name helios-cloud's
+publisher role (see the workflow's header). The boards' source:
+
+```
+deb [arch=arm64 signed-by=/usr/share/keyrings/helios-console-archive-keyring.gpg] https://<apt>/ console main
+```
