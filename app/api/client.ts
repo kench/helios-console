@@ -199,6 +199,15 @@ export function deleteWifi(
   );
 }
 
+export type DeviceLocation =
+  components["schemas"]["GetDeviceLocationResponseContent"];
+export type GpsFix = components["schemas"]["GpsFix"];
+
+/** GetDeviceLocation: the GPS fix the device last reported. */
+export function getLocation(deviceId: string): Promise<DeviceLocation> {
+  return call<DeviceLocation>(`${devicePath(deviceId)}/location`);
+}
+
 /** The refused settings in a StreamChangeRefused error, if it is one. */
 export function refusals(error: unknown): RefusedSetting[] {
   if (!(error instanceof ApiError) || error.type !== "StreamChangeRefused") {
