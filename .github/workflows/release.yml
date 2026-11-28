@@ -3,6 +3,11 @@
 # helios-console's suite ("console") of the Helios APT repository (helios-cloud's AptRepository
 # stack), where the boards install it from.
 #
+# A release that failed to start or stopped part way can run again by hand from its own tag:
+# Actions > Release > Run workflow, "Use workflow from" the tag (gh workflow run release.yml
+# --ref v<version>). It replaces the GitHub release's package and publishes again. Only tags:
+# the publisher role trusts this repository's v* tag refs, and a branch run stops at the check.
+#
 # Publishing needs, in this repository's settings (until they're set, a release stops after the
 # GitHub release):
 #   secrets.APT_SIGNING_KEY             armored private GPG key for the console suite (no passphrase)
@@ -16,6 +21,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -40,6 +46,10 @@ jobs:
 
       - name: Check the tag
         run: |
+          if [ "$GITHUB_REF_TYPE" != tag ]; then
+            echo "::error::run this from a v<version> tag, not $GITHUB_REF_TYPE $GITHUB_REF_NAME"
+            exit 1
+          fi
           git fetch --quiet origin main
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
             echo "::error::$GITHUB_REF_NAME isn't on main"
@@ -90,8 +100,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.deb --repo "$GITHUB_REPOSITORY" \
-            --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          # Run again by hand, the release may exist already: replace its package.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.deb --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.deb --repo "$GITHUB_REPOSITORY" \
+              --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          fi
 
   publish:
     name: Publish to the APT repository
