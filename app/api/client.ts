@@ -14,6 +14,14 @@ export type ListStreams = components["schemas"]["ListStreamsResponseContent"];
 export type StreamChange = components["schemas"]["StartStreamResponseContent"];
 export type GetStream = components["schemas"]["GetStreamResponseContent"];
 export type RefusedSetting = components["schemas"]["RefusedSetting"];
+export type UpdateStreamInput =
+  components["schemas"]["UpdateStreamRequestContent"];
+export type Source = components["schemas"]["Source"];
+export type ProfileDescription = components["schemas"]["ProfileDescription"];
+export type Input = components["schemas"]["Input"];
+export type WifiNetwork = components["schemas"]["WifiNetwork"];
+export type ListWifiNetworks =
+  components["schemas"]["ListWifiNetworksResponseContent"];
 
 /** A failed call: its HTTP status and, for a modeled error, its name. */
 export class ApiError extends Error {
@@ -118,6 +126,79 @@ export function stopStream(
   });
 }
 
+/** UpdateStream: only the settings in `changes` change; the device applies all or none. */
+export function updateStream(
+  deviceId: string,
+  streamId: string,
+  changes: UpdateStreamInput,
+): Promise<StreamChange> {
+  return call<StreamChange>(streamPath(deviceId, streamId), {
+    method: "PATCH",
+    body: JSON.stringify(changes),
+  });
+}
+
+/**
+ * SetStreamDestination. `url` can hold an SRT passphrase: it's sent in the
+ * body only, never logged or kept by the console.
+ */
+export function setDestination(
+  deviceId: string,
+  streamId: string,
+  url: string,
+): Promise<StreamChange> {
+  return call<StreamChange>(`${streamPath(deviceId, streamId)}/destination`, {
+    method: "PUT",
+    body: JSON.stringify({ url }),
+  });
+}
+
+function devicePath(deviceId: string): string {
+  return `/v1/control/devices/${encodeURIComponent(deviceId)}`;
+}
+
+/** ListProfiles: the encoding profiles the device defines. */
+export function listProfiles(
+  deviceId: string,
+): Promise<{ profiles: ProfileDescription[] }> {
+  return call(`${devicePath(deviceId)}/profiles`);
+}
+
+/** ListInputs: what the device can stream from. */
+export function listInputs(deviceId: string): Promise<{ inputs: Input[] }> {
+  return call(`${devicePath(deviceId)}/inputs`);
+}
+
+/** ListWifiNetworks: the networks the device is set to join. */
+export function listWifi(deviceId: string): Promise<ListWifiNetworks> {
+  return call<ListWifiNetworks>(`${devicePath(deviceId)}/wifi/networks`);
+}
+
+/**
+ * SetWifiNetwork: adds or replaces a network. The cloud seals the passphrase
+ * to the device's key before sending it; the console never keeps it.
+ */
+export function setWifi(
+  deviceId: string,
+  network: { ssid: string; passphrase?: string; hidden: boolean },
+): Promise<{ network?: WifiNetwork }> {
+  return call(`${devicePath(deviceId)}/wifi/networks`, {
+    method: "PUT",
+    body: JSON.stringify(network),
+  });
+}
+
+/** DeleteWifiNetwork: whether the device had it. */
+export function deleteWifi(
+  deviceId: string,
+  ssid: string,
+): Promise<{ removed: boolean }> {
+  return call(
+    `${devicePath(deviceId)}/wifi/networks?${new URLSearchParams({ ssid })}`,
+    { method: "DELETE" },
+  );
+}
+
 /** The refused settings in a StreamChangeRefused error, if it is one. */
 export function refusals(error: unknown): RefusedSetting[] {
   if (!(error instanceof ApiError) || error.type !== "StreamChangeRefused") {
@@ -144,11 +225,35 @@ export function changeFailure(error: unknown): string {
       return "The device has no such stream any more.";
     case "RateLimited":
       return "Too many requests: wait a moment and try again.";
+    case "WifiNetworkRefused":
+      return `The device refused the Wi-Fi change (${wifiReason(error)}).`;
+    case "DeviceStateUnavailable":
+      return `The device can't take this: ${error.message}`;
+    case "ValidationException":
+    case "InvalidDestination":
+    case "SettingUnavailable":
+      return error.message;
     default:
       return error.status === 403
         ? "Your sign-in doesn't allow changes."
         : error.message;
   }
+}
+
+/** A WifiNetworkRefused error's reason, in words. */
+function wifiReason(error: ApiError): string {
+  const reason = (error.body as { reason?: unknown } | undefined)?.reason;
+  const words: Record<string, string> = {
+    no_adapter: "it has no Wi-Fi adapter",
+    too_many: "it already keeps the most networks it can, 16",
+    invalid_ssid: "the network name isn't valid",
+    invalid_passphrase: "the passphrase isn't valid",
+    secret_unreadable: "it couldn't open the sealed passphrase",
+    no_secrets_key: "it has no key to seal the passphrase to; nothing was sent",
+    unsupported: "its Helios has no Wi-Fi commands",
+    apply_failed: "it couldn't apply it",
+  };
+  return typeof reason === "string" ? (words[reason] ?? reason) : error.message;
 }
 
 /** ListStreams for `deviceId`. */

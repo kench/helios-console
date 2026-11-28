@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import { listStreams, type StreamDescription } from "../api/client";
 import { useLoad } from "../components/load";
 import { StreamAction } from "../components/stream_action";
-import { Failure, Page, RefreshButton, Table } from "../components/page";
+import { StreamEditor } from "../components/stream_editor";
+import {
+  buttonClass,
+  Failure,
+  Page,
+  RefreshButton,
+  Table,
+} from "../components/page";
 import type { Route } from "./+types/device";
 
 export function meta({ params }: Route.MetaArgs) {
@@ -50,6 +57,7 @@ function Streams({
   initial: StreamDescription[];
 }) {
   const [streams, setStreams] = useState(initial);
+  const [editing, setEditing] = useState<string>();
   useEffect(() => setStreams(initial), [initial]);
   const replace = (changed: StreamDescription) =>
     setStreams((all) =>
@@ -69,13 +77,40 @@ function Streams({
       ]}
     >
       {streams.map((stream) => (
-        <StreamRow key={stream.streamId} stream={stream}>
-          <StreamAction
-            deviceId={deviceId}
-            stream={stream}
-            onChange={replace}
-          />
-        </StreamRow>
+        <Fragment key={stream.streamId}>
+          <StreamRow stream={stream}>
+            <div className="flex items-start gap-2">
+              <StreamAction
+                deviceId={deviceId}
+                stream={stream}
+                onChange={replace}
+              />
+              <button
+                type="button"
+                className={buttonClass}
+                aria-expanded={editing === stream.streamId}
+                onClick={() =>
+                  setEditing((id) =>
+                    id === stream.streamId ? undefined : stream.streamId,
+                  )
+                }
+              >
+                {editing === stream.streamId ? "Close" : "Edit"}
+              </button>
+            </div>
+          </StreamRow>
+          {editing === stream.streamId && (
+            <tr>
+              <td colSpan={8} className="pb-4">
+                <StreamEditor
+                  deviceId={deviceId}
+                  stream={stream}
+                  onChange={replace}
+                />
+              </td>
+            </tr>
+          )}
+        </Fragment>
       ))}
     </Table>
   );
