@@ -78,7 +78,10 @@ function base64Url(bytes: Uint8Array): string {
   for (const byte of bytes) {
     binary += String.fromCharCode(byte);
   }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 }
 
 /** The managed login URL for a sign-in with `state` and `challenge`. */
@@ -168,13 +171,18 @@ async function tokenRequest(
     unknown
   >;
   if (!response.ok || typeof body["access_token"] !== "string") {
-    throw new Error(`sign-in failed (${String(body["error"] ?? response.status)})`);
+    throw new Error(
+      `sign-in failed (${String(body["error"] ?? response.status)})`,
+    );
   }
-  const expiresIn = typeof body["expires_in"] === "number" ? body["expires_in"] : 3600;
+  const expiresIn =
+    typeof body["expires_in"] === "number" ? body["expires_in"] : 3600;
   return {
     accessToken: body["access_token"],
     refreshToken:
-      typeof body["refresh_token"] === "string" ? body["refresh_token"] : refreshToken,
+      typeof body["refresh_token"] === "string"
+        ? body["refresh_token"]
+        : refreshToken,
     expiresAt: Date.now() + expiresIn * 1000,
   };
 }

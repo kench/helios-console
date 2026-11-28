@@ -50,7 +50,10 @@ export function parseConfig(value: unknown): Config {
       throw new Error(`config.json: ${name} is missing`);
     }
   }
-  if (!Array.isArray(auth?.scopes) || !auth.scopes.every((s) => typeof s === "string")) {
+  if (
+    !Array.isArray(auth?.scopes) ||
+    !auth.scopes.every((s) => typeof s === "string")
+  ) {
     throw new Error("config.json: auth.scopes is missing");
   }
   return {

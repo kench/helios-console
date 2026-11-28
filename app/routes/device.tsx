@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
+
 import { listStreams, type StreamDescription } from "../api/client";
 import { useLoad } from "../components/load";
-import { Failure, Page, Table } from "../components/page";
+import { StreamAction } from "../components/stream_action";
+import { Failure, Page, RefreshButton, Table } from "../components/page";
 import type { Route } from "./+types/device";
 
 export function meta({ params }: Route.MetaArgs) {
@@ -8,25 +11,73 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function Device({ params }: Route.ComponentProps) {
-  const streams = useLoad(() => listStreams(params.deviceId), [params.deviceId]);
+  const streams = useLoad(
+    () => listStreams(params.deviceId),
+    [params.deviceId],
+  );
   return (
     <Page title={params.deviceId}>
-      <h2 className="mb-2 text-lg font-medium text-gray-900 dark:text-gray-100">Streams</h2>
+      <div className="mb-2 flex items-center justify-between">
+        <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
+          Streams
+        </h2>
+        {streams.state !== "loading" && (
+          <RefreshButton onClick={streams.reload} busy={streams.reloading} />
+        )}
+      </div>
       {streams.state === "loading" && (
         <p className="text-gray-600 dark:text-gray-400">Loading streams…</p>
       )}
       {streams.state === "failed" && <Failure error={streams.error} />}
       {streams.state === "done" &&
         (streams.value.streams.length === 0 ? (
-          <p className="text-gray-700 dark:text-gray-300">This device has no streams.</p>
+          <p className="text-gray-700 dark:text-gray-300">
+            This device has no streams.
+          </p>
         ) : (
-          <Table head={["Stream", "Wanted", "Now", "Source", "Profile", "kbps", "Recording"]}>
-            {streams.value.streams.map((stream) => (
-              <StreamRow key={stream.streamId} stream={stream} />
-            ))}
-          </Table>
+          <Streams deviceId={params.deviceId} initial={streams.value.streams} />
         ))}
     </Page>
+  );
+}
+
+/** The streams, each updated in place as changes come back. */
+function Streams({
+  deviceId,
+  initial,
+}: {
+  deviceId: string;
+  initial: StreamDescription[];
+}) {
+  const [streams, setStreams] = useState(initial);
+  useEffect(() => setStreams(initial), [initial]);
+  const replace = (changed: StreamDescription) =>
+    setStreams((all) =>
+      all.map((s) => (s.streamId === changed.streamId ? changed : s)),
+    );
+  return (
+    <Table
+      head={[
+        "Stream",
+        "Wanted",
+        "Now",
+        "Source",
+        "Profile",
+        "kbps",
+        "Recording",
+        "",
+      ]}
+    >
+      {streams.map((stream) => (
+        <StreamRow key={stream.streamId} stream={stream}>
+          <StreamAction
+            deviceId={deviceId}
+            stream={stream}
+            onChange={replace}
+          />
+        </StreamRow>
+      ))}
+    </Table>
   );
 }
 
@@ -34,7 +85,13 @@ export default function Device({ params }: Route.ComponentProps) {
  * One stream. Destinations aren't shown: they can hold an SRT passphrase,
  * which the console keeps hidden as heliosctl does.
  */
-function StreamRow({ stream }: { stream: StreamDescription }) {
+function StreamRow({
+  stream,
+  children,
+}: {
+  stream: StreamDescription;
+  children?: React.ReactNode;
+}) {
   const reported = stream.reported;
   return (
     <tr>
@@ -52,6 +109,7 @@ function StreamRow({ stream }: { stream: StreamDescription }) {
       <td className="py-2 pr-4">{reported?.profile ?? "–"}</td>
       <td className="py-2 pr-4">{reported?.bitrateKbps ?? "–"}</td>
       <td className="py-2 pr-4">{reported?.recording?.state ?? "–"}</td>
+      <td className="py-2 pr-4">{children}</td>
     </tr>
   );
 }

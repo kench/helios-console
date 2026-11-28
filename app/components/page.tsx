@@ -5,15 +5,28 @@ import { SignInNeeded } from "../api/client";
 import { signIn, signOut, signedIn } from "../auth";
 
 /** The console's frame: a header with sign-out, and the page. */
-export function Page({ title, children }: { title: string; children: ReactNode }) {
+export function Page({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <div className="mx-auto max-w-5xl p-6">
       <header className="flex items-center justify-between border-b border-gray-200 pb-4 dark:border-gray-800">
-        <Link to="/" className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <Link
+          to="/"
+          className="text-lg font-semibold text-gray-900 dark:text-gray-100"
+        >
           Helios console
         </Link>
         {signedIn() && (
-          <button type="button" className={buttonClass} onClick={() => void signOut()}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={() => void signOut()}
+          >
             Sign out
           </button>
         )}
@@ -30,7 +43,28 @@ export function Page({ title, children }: { title: string; children: ReactNode }
 
 export const buttonClass =
   "rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 " +
-  "hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800";
+  "hover:bg-gray-100 disabled:cursor-wait disabled:opacity-60 " +
+  "dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800";
+
+/** Loads the list again from the Control API. */
+export function RefreshButton({
+  onClick,
+  busy,
+}: {
+  onClick: () => void;
+  busy: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      className={buttonClass}
+      disabled={busy}
+      onClick={onClick}
+    >
+      {busy ? "Refreshing…" : "Refresh"}
+    </button>
+  );
+}
 
 /** The sign-in prompt. */
 export function SignInPrompt() {
@@ -63,7 +97,13 @@ export function Failure({ error }: { error: Error }) {
 }
 
 /** A table with a header row. */
-export function Table({ head, children }: { head: string[]; children: ReactNode }) {
+export function Table({
+  head,
+  children,
+}: {
+  head: string[];
+  children: ReactNode;
+}) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">

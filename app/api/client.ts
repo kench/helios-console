@@ -11,6 +11,9 @@ export type DeviceSummary = components["schemas"]["DeviceSummary"];
 export type StreamDescription = components["schemas"]["StreamDescription"];
 export type ListDevices = components["schemas"]["ListDevicesResponseContent"];
 export type ListStreams = components["schemas"]["ListStreamsResponseContent"];
+export type StreamChange = components["schemas"]["StartStreamResponseContent"];
+export type GetStream = components["schemas"]["GetStreamResponseContent"];
+export type RefusedSetting = components["schemas"]["RefusedSetting"];
 
 /** A failed call: its HTTP status and, for a modeled error, its name. */
 export class ApiError extends Error {
@@ -19,6 +22,8 @@ export class ApiError extends Error {
     /** The error's name (`X-Amzn-Errortype`), e.g. `DeviceNotFound`. */
     readonly type: string | undefined,
     message: string,
+    /** The error's body, for its details (a refusal's `refused`). */
+    readonly body?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -34,7 +39,10 @@ export class SignInNeeded extends Error {
 }
 
 /** Calls `path` (`/v1/control/...`) and returns its JSON body. */
-export async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function call<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
   const settings = await config();
   let token = await accessToken();
   for (let attempt = 0; ; attempt++) {
@@ -46,7 +54,9 @@ export async function call<T>(path: string, init: RequestInit = {}): Promise<T> 
       headers: {
         ...init.headers,
         Authorization: `Bearer ${token}`,
-        ...(init.body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(init.body === undefined
+          ? {}
+          : { "Content-Type": "application/json" }),
       },
     });
     // An access token the API refused (expired early, or revoked): refresh
@@ -63,7 +73,7 @@ export async function call<T>(path: string, init: RequestInit = {}): Promise<T> 
         (response.status === 403
           ? "Your sign-in doesn't allow this."
           : `HTTP ${response.status}`);
-      throw new ApiError(response.status, type, String(message));
+      throw new ApiError(response.status, type, String(message), body);
     }
     return body as T;
   }
@@ -72,6 +82,73 @@ export async function call<T>(path: string, init: RequestInit = {}): Promise<T> 
 /** ListDevices. */
 export function listDevices(): Promise<ListDevices> {
   return call<ListDevices>("/v1/control/devices");
+}
+
+function streamPath(deviceId: string, streamId: string): string {
+  return `/v1/control/devices/${encodeURIComponent(deviceId)}/streams/${encodeURIComponent(streamId)}`;
+}
+
+/** GetStream. */
+export function getStream(
+  deviceId: string,
+  streamId: string,
+): Promise<GetStream> {
+  return call<GetStream>(streamPath(deviceId, streamId));
+}
+
+/** StartStream: the device applies it before answering. */
+export function startStream(
+  deviceId: string,
+  streamId: string,
+): Promise<StreamChange> {
+  return call<StreamChange>(`${streamPath(deviceId, streamId)}/start`, {
+    method: "POST",
+    body: "{}",
+  });
+}
+
+/** StopStream: the device applies it before answering. */
+export function stopStream(
+  deviceId: string,
+  streamId: string,
+): Promise<StreamChange> {
+  return call<StreamChange>(`${streamPath(deviceId, streamId)}/stop`, {
+    method: "POST",
+    body: "{}",
+  });
+}
+
+/** The refused settings in a StreamChangeRefused error, if it is one. */
+export function refusals(error: unknown): RefusedSetting[] {
+  if (!(error instanceof ApiError) || error.type !== "StreamChangeRefused") {
+    return [];
+  }
+  const refused = (error.body as { refused?: unknown } | undefined)?.refused;
+  return Array.isArray(refused) ? (refused as RefusedSetting[]) : [];
+}
+
+/** What to tell an operator about a failed change. */
+export function changeFailure(error: unknown): string {
+  if (error instanceof SignInNeeded) {
+    return "Your sign-in ran out: sign in again.";
+  }
+  if (!(error instanceof ApiError)) {
+    return error instanceof Error ? error.message : String(error);
+  }
+  switch (error.type) {
+    case "DeviceUnreachable":
+      return "The device didn't answer in time: it may be offline. Check the stream before trying again.";
+    case "StreamChangeRefused":
+      return "The device refused the change and changed nothing.";
+    case "StreamNotFound":
+      return "The device has no such stream any more.";
+    case "RateLimited":
+      return "Too many requests: wait a moment and try again.";
+    default:
+      return error.status === 403
+        ? "Your sign-in doesn't allow changes."
+        : error.message;
+  }
 }
 
 /** ListStreams for `deviceId`. */
