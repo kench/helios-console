@@ -4,6 +4,7 @@ import { listStreams, type StreamDescription } from "../api/client";
 import { useLoad } from "../components/load";
 import { StreamAction } from "../components/stream_action";
 import { StreamEditor } from "../components/stream_editor";
+import { Location } from "../components/location";
 import { Wifi } from "../components/wifi";
 import {
   buttonClass,
@@ -49,6 +50,7 @@ export default function Device({ params }: Route.ComponentProps) {
           />
         ))}
       <Wifi deviceId={params.deviceId} />
+      <Location deviceId={params.deviceId} />
     </Page>
   );
 }
