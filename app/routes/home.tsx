@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { listDevices } from "../api/client";
+import { deviceLabel, listDevices } from "../api/client";
 import { useLoad } from "../components/load";
 import {
   Failure,
@@ -55,13 +55,19 @@ function Devices() {
       <Table head={["Device", "Role", "Status", "Connected", "Helios"]}>
         {(devices.value?.devices ?? []).map((device) => (
           <tr key={device.deviceId}>
-            <td className="py-2 pr-4 font-mono">
+            <td className="py-2 pr-4">
               <Link
                 to={`/devices/${encodeURIComponent(device.deviceId)}`}
-                className="underline decoration-gray-400 underline-offset-2"
+                className={
+                  "underline decoration-gray-400 underline-offset-2" +
+                  (device.name === undefined ? " font-mono" : "")
+                }
               >
-                {device.deviceId}
+                {deviceLabel(device)}
               </Link>
+              <span className="block font-mono text-xs text-gray-500 dark:text-gray-400">
+                {device.deviceId}
+              </span>
             </td>
             <td className="py-2 pr-4">{device.role}</td>
             <td className="py-2 pr-4">{device.status}</td>

@@ -14,6 +14,7 @@ import type { components } from "./schema";
 export type DeviceSummary = components["schemas"]["DeviceSummary"];
 export type StreamDescription = components["schemas"]["StreamDescription"];
 export type ListDevices = components["schemas"]["ListDevicesResponseContent"];
+export type GetDevice = components["schemas"]["GetDeviceResponseContent"];
 export type ListStreams = components["schemas"]["ListStreamsResponseContent"];
 export type StreamChange = components["schemas"]["StartStreamResponseContent"];
 export type GetStream = components["schemas"]["GetStreamResponseContent"];
@@ -197,6 +198,37 @@ function devicePath(deviceId: string): string {
   return `/v1/control/devices/${encodeURIComponent(deviceId)}`;
 }
 
+/** GetDevice: its record (with its name, if it has one) and modules. */
+export function getDevice(deviceId: string): Promise<GetDevice> {
+  return call<GetDevice>(devicePath(deviceId));
+}
+
+/**
+ * SetDeviceName: a label for people in the device's record, not a change to
+ * the device, so it works while the device is offline.
+ */
+export function setDeviceName(
+  deviceId: string,
+  name: string,
+): Promise<{ device: DeviceSummary }> {
+  return call(`${devicePath(deviceId)}/name`, {
+    method: "PUT",
+    body: JSON.stringify({ name }),
+  });
+}
+
+/** DeleteDeviceName: the device shows its thing name again. */
+export function deleteDeviceName(
+  deviceId: string,
+): Promise<{ device: DeviceSummary }> {
+  return call(`${devicePath(deviceId)}/name`, { method: "DELETE" });
+}
+
+/** What to call a device: its name, or its thing name if it has none. */
+export function deviceLabel(device: DeviceSummary): string {
+  return device.name ?? device.thingName;
+}
+
 /** ListProfiles: the encoding profiles the device defines. */
 export function listProfiles(
   deviceId: string,
@@ -272,6 +304,8 @@ export function changeFailure(error: unknown): string {
       return "The device refused the change and changed nothing.";
     case "StreamNotFound":
       return "The device has no such stream any more.";
+    case "DeviceNotFound":
+      return "There's no such device any more.";
     case "RateLimited":
       return "Too many requests: wait a moment and try again.";
     case "WifiNetworkRefused":
