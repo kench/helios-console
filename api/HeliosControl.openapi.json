@@ -333,6 +333,170 @@
                 }
             }
         },
+        "/v1/control/devices/{deviceId}/name": {
+            "delete": {
+                "description": "Removes a device's name, so clients show its thing name or device ID again. Removing a name\nthe device doesn't have succeeds.",
+                "operationId": "DeleteDeviceName",
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "DeleteDeviceName 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteDeviceNameResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Names a device, or renames it: a label for people in the device's record (DeviceName), shown\nby the Helios console and Workbench. It changes only the cloud's record, not the device, so\nthe device needn't be online. Idempotent: the same name again changes nothing.",
+                "operationId": "SetDeviceName",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SetDeviceNameRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "parameters": [
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "description": "Service-generated device ID: \"d-\" followed by a ULID.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^d-[0-9A-HJKMNP-TV-Z]{26}$",
+                            "description": "Service-generated device ID: \"d-\" followed by a ULID."
+                        },
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "SetDeviceName 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SetDeviceNameResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "ValidationException 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationExceptionResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "DeviceNotFound 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeviceNotFoundResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "RateLimited 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "number"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RateLimitedResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/v1/control/devices/{deviceId}/profiles": {
             "get": {
                 "description": "Lists the encoding profiles defined on the device, which a stream can be switched between.",
@@ -1678,6 +1842,17 @@
                     "video"
                 ]
             },
+            "DeleteDeviceNameResponseContent": {
+                "type": "object",
+                "properties": {
+                    "device": {
+                        "$ref": "#/components/schemas/DeviceSummary"
+                    }
+                },
+                "required": [
+                    "device"
+                ]
+            },
             "DeleteWifiNetworkResponseContent": {
                 "type": "object",
                 "properties": {
@@ -1743,6 +1918,13 @@
                         "minLength": 1,
                         "pattern": "^[a-zA-Z0-9:_-]+$",
                         "description": "AWS IoT thing name. Also used as the MQTT client ID.\n\nAny valid AWS IoT thing name is accepted. The strongly recommended format is\n\"t-\" followed by a ULID (for example \"t-01JD5VY2K7M9Q4R6T8V0X2Z4B6\"),\nmatching device and challenge IDs. It is not enforced."
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[^\\x00-\\x1F\\x7F\\s]([^\\x00-\\x1F\\x7F]*[^\\x00-\\x1F\\x7F\\s])?$",
+                        "description": "Its name for people (SetDeviceName), if it has one. Clients show this when it's there,\nand the thing name or device ID when it isn't."
                     },
                     "role": {
                         "$ref": "#/components/schemas/DeviceRole"
@@ -2460,6 +2642,32 @@
                 },
                 "required": [
                     "key"
+                ]
+            },
+            "SetDeviceNameRequestContent": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "pattern": "^[^\\x00-\\x1F\\x7F\\s]([^\\x00-\\x1F\\x7F]*[^\\x00-\\x1F\\x7F\\s])?$",
+                        "description": "A device's name for people, for example \"Orange Pi backpack\": a label in the device's\nrecord, not an identifier (two devices may share one; the device ID identifies it). 1 to 64\ncharacters, no control characters, and no spaces at either end."
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            },
+            "SetDeviceNameResponseContent": {
+                "type": "object",
+                "properties": {
+                    "device": {
+                        "$ref": "#/components/schemas/DeviceSummary"
+                    }
+                },
+                "required": [
+                    "device"
                 ]
             },
             "SetStreamDestinationRequestContent": {

@@ -1,7 +1,15 @@
 import { Fragment, useEffect, useState } from "react";
 
-import { listStreams, type StreamDescription } from "../api/client";
+import {
+  deviceLabel,
+  getDevice,
+  listStreams,
+  type DeviceSummary,
+  type StreamDescription,
+} from "../api/client";
+import { DeviceNameEditor } from "../components/device_name";
 import { useLoad } from "../components/load";
+import { useSettings } from "../components/settings";
 import { StreamAction } from "../components/stream_action";
 import { StreamEditor } from "../components/stream_editor";
 import { Location } from "../components/location";
@@ -20,12 +28,26 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function Device({ params }: Route.ComponentProps) {
+  const settings = useSettings();
+  const loaded = useLoad(() => getDevice(params.deviceId), [params.deviceId]);
+  // The loaded device, replaced in place when it's renamed.
+  const fetched = loaded.state === "done" ? loaded.value.device : undefined;
+  const [device, setDevice] = useState<DeviceSummary>();
+  useEffect(() => setDevice(fetched), [fetched]);
+  const title = device === undefined ? params.deviceId : deviceLabel(device);
+  useEffect(() => {
+    document.title = `${title} · Helios console`;
+  }, [title]);
   const streams = useLoad(
     () => listStreams(params.deviceId),
     [params.deviceId],
   );
   return (
-    <Page title={params.deviceId}>
+    <Page title={title}>
+      {/* A board's own console can't rename it: names live in the cloud. */}
+      {device !== undefined && settings?.auth.kind === "oauth" && (
+        <DeviceNameEditor device={device} onChange={setDevice} />
+      )}
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
           Streams

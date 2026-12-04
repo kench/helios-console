@@ -82,6 +82,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/control/devices/{deviceId}/name": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * @description Names a device, or renames it: a label for people in the device's record (DeviceName), shown
+         *     by the Helios console and Workbench. It changes only the cloud's record, not the device, so
+         *     the device needn't be online. Idempotent: the same name again changes nothing.
+         */
+        put: operations["SetDeviceName"];
+        post?: never;
+        /**
+         * @description Removes a device's name, so clients show its thing name or device ID again. Removing a name
+         *     the device doesn't have succeeds.
+         */
+        delete: operations["DeleteDeviceName"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/control/devices/{deviceId}/profiles": {
         parameters: {
             query?: never;
@@ -333,6 +358,9 @@ export interface components {
             /** @description Its audio: the camera's own (the same selector) or a separate audio device. Absent: none. */
             audio?: string;
         };
+        DeleteDeviceNameResponseContent: {
+            device: components["schemas"]["DeviceSummary"];
+        };
         DeleteWifiNetworkResponseContent: {
             /** @description Whether the device had the network. */
             removed: boolean;
@@ -362,6 +390,11 @@ export interface components {
              *     matching device and challenge IDs. It is not enforced.
              */
             thingName: string;
+            /**
+             * @description Its name for people (SetDeviceName), if it has one. Clients show this when it's there,
+             *     and the thing name or device ID when it isn't.
+             */
+            name?: string;
             role: components["schemas"]["DeviceRole"];
             status: components["schemas"]["DeviceStatus"];
             /** @description Whether the device is connected to AWS IoT now, if known. */
@@ -683,6 +716,17 @@ export interface components {
         RtmpSource: {
             /** @description An RTMP ingest key: `ingest`, or `ingest-<n>` for additional cameras (owner's convention). */
             key: string;
+        };
+        SetDeviceNameRequestContent: {
+            /**
+             * @description A device's name for people, for example "Orange Pi backpack": a label in the device's
+             *     record, not an identifier (two devices may share one; the device ID identifies it). 1 to 64
+             *     characters, no control characters, and no spaces at either end.
+             */
+            name: string;
+        };
+        SetDeviceNameResponseContent: {
+            device: components["schemas"]["DeviceSummary"];
         };
         SetStreamDestinationRequestContent: {
             /**
@@ -1292,6 +1336,130 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeviceStateUnavailableResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    SetDeviceName: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetDeviceNameRequestContent"];
+            };
+        };
+        responses: {
+            /** @description SetDeviceName 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetDeviceNameResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    DeleteDeviceName: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DeleteDeviceName 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteDeviceNameResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
                 };
             };
             /** @description RateLimited 429 response */
