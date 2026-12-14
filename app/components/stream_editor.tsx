@@ -7,6 +7,7 @@ import {
   refusals,
   setDestination,
   updateStream,
+  type Input,
   type RefusedSetting,
   type Source,
   type StreamDescription,
@@ -39,6 +40,8 @@ export interface Draft {
   bitrateKbps: string;
   /** `test`, `rtmp:<key>` or `camera:<selector>`. */
   source: string;
+  /** A camera source's audio: a device's selector (the camera's own or another), or "" for none. */
+  audio: string;
   testSize: string;
   testFps: string;
   ceiling: string;
@@ -50,6 +53,7 @@ const EMPTY: Draft = {
   bitrate: "",
   bitrateKbps: "",
   source: "",
+  audio: "",
   testSize: "",
   testFps: "",
   ceiling: "",
@@ -82,7 +86,7 @@ export function changesOf(draft: Draft): {
   }
   if (draft.source !== "") {
     changes.source = sourceOf(draft);
-    summary.push(`source → ${draft.source}`);
+    summary.push(`source → ${describeChoice(draft)}`);
   }
   if (draft.ceiling !== "") {
     const percent = Number(draft.ceiling);
@@ -108,7 +112,9 @@ function sourceOf(draft: Draft): Source {
     return { rtmp: { key: value } };
   }
   if (kind === "camera") {
-    return { camera: { video: value } };
+    return draft.audio === ""
+      ? { camera: { video: value } }
+      : { camera: { video: value, audio: draft.audio } };
   }
   const test: { size?: string; fps?: number } = {};
   if (draft.testSize !== "") {
@@ -127,6 +133,79 @@ function sourceOf(draft: Draft): Source {
     test.fps = fps;
   }
   return { test };
+}
+
+/** The chosen source for the confirmation: a camera's audio is always named, even "no audio". */
+function describeChoice(draft: Draft): string {
+  if (!draft.source.startsWith("camera:")) {
+    return draft.source;
+  }
+  const video = draft.source.slice("camera:".length);
+  if (draft.audio === "") {
+    return `${draft.source}, no audio`;
+  }
+  if (draft.audio === video) {
+    return `${draft.source} with its own audio`;
+  }
+  return `${draft.source} with audio from ${draft.audio}`;
+}
+
+/** A camera the source list offers, and whether it has its own audio (undefined: not known). */
+export interface CameraChoice {
+  readonly selector: string;
+  readonly label: string;
+  readonly hasAudio: boolean | undefined;
+}
+
+/**
+ * The cameras to offer: the attached ones (ListInputs), and the stream's current camera when it
+ * isn't attached, so its audio can still be set while it's unplugged.
+ */
+export function cameraChoices(
+  inputs: readonly Input[],
+  current: Source | undefined,
+): CameraChoice[] {
+  const cameras: CameraChoice[] = [];
+  for (const input of inputs) {
+    if ("camera" in input && input.camera.selector) {
+      cameras.push({
+        selector: input.camera.selector,
+        label: `camera ${input.camera.selector}`,
+        hasAudio: input.camera.hasAudio,
+      });
+    }
+  }
+  if (
+    current !== undefined &&
+    "camera" in current &&
+    !cameras.some((c) => c.selector === current.camera.video)
+  ) {
+    cameras.push({
+      selector: current.camera.video,
+      label: `camera ${current.camera.video} (current, not attached)`,
+      hasAudio: undefined,
+    });
+  }
+  return cameras;
+}
+
+/** The separate audio devices (USB microphones) a camera can pair with. */
+export function audioChoices(
+  inputs: readonly Input[],
+): Array<[string, string]> {
+  const devices: Array<[string, string]> = [];
+  for (const input of inputs) {
+    if ("audio" in input && input.audio.selector) {
+      const name = input.audio.product ?? input.audio.selector;
+      devices.push([
+        input.audio.selector,
+        name === input.audio.selector
+          ? name
+          : `${name} (${input.audio.selector})`,
+      ]);
+    }
+  }
+  return devices;
 }
 
 /** A destination as it can be shown: scheme, host and port, never its query (passphrase). */
@@ -254,20 +333,33 @@ export function StreamEditor({
 
   const profileNames =
     profiles.state === "done" ? profiles.value.profiles.map((p) => p.name) : [];
+  const attached = inputs.state === "done" ? inputs.value.inputs : [];
   const sources: Array<[string, string]> = [["test", "test pattern"]];
-  if (inputs.state === "done") {
-    for (const input of inputs.value.inputs) {
-      if ("rtmp" in input && input.rtmp.key) {
-        sources.push([`rtmp:${input.rtmp.key}`, `RTMP ${input.rtmp.key}`]);
-      }
-      if ("camera" in input && input.camera.selector) {
-        sources.push([
-          `camera:${input.camera.selector}`,
-          `camera ${input.camera.selector}`,
-        ]);
-      }
+  for (const input of attached) {
+    if ("rtmp" in input && input.rtmp.key) {
+      sources.push([`rtmp:${input.rtmp.key}`, `RTMP ${input.rtmp.key}`]);
     }
   }
+  const cameras = cameraChoices(
+    attached,
+    stream.desired?.source ?? stream.reported?.source,
+  );
+  for (const camera of cameras) {
+    sources.push([`camera:${camera.selector}`, camera.label]);
+  }
+  const camera = draft.source.startsWith("camera:")
+    ? cameras.find((c) => `camera:${c.selector}` === draft.source)
+    : undefined;
+  const microphones = audioChoices(attached);
+  /** Choosing a source; a camera starts with its own audio when it has some. */
+  const chooseSource = (value: string) => {
+    const chosen = cameras.find((c) => `camera:${c.selector}` === value);
+    setDraft((d) => ({
+      ...d,
+      source: value,
+      audio: chosen?.hasAudio === true ? chosen.selector : "",
+    }));
+  };
 
   return (
     <div className="space-y-4 rounded-md bg-gray-50 p-4 dark:bg-gray-900">
@@ -331,7 +423,7 @@ export function StreamEditor({
               aria-label="Source"
               className={fieldClass}
               value={draft.source}
-              onChange={(e) => set("source")(e.target.value)}
+              onChange={(e) => chooseSource(e.target.value)}
             >
               <option value="">unchanged</option>
               {sources.map(([value, label]) => (
@@ -341,6 +433,31 @@ export function StreamEditor({
               ))}
             </select>
           </label>
+          {camera !== undefined && (
+            <label className={labelClass}>
+              Audio
+              <select
+                aria-label="Audio"
+                className={fieldClass}
+                value={draft.audio}
+                onChange={(e) => set("audio")(e.target.value)}
+              >
+                <option value="">none</option>
+                {camera.hasAudio !== false && (
+                  <option value={camera.selector}>
+                    {camera.hasAudio === true
+                      ? "the camera's own"
+                      : "the camera's own (if it has one)"}
+                  </option>
+                )}
+                {microphones.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {draft.source === "test" && (
             <>
               <label className={labelClass}>

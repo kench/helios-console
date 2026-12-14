@@ -178,13 +178,26 @@ function StreamRow({
   );
 }
 
-/** A source as one short phrase: `test 848x480`, `camera 1`, `rtmp`. */
+/**
+ * A source as one short phrase: `test 848x480`, `rtmp ingest`, and a camera
+ * with its audio: `camera usb:1-1.3, own audio`, `camera usb:1-1.3, no audio`.
+ */
 export function describeSource(source: unknown): string {
   if (source === null || typeof source !== "object") {
     return "–";
   }
   const [[kind, details] = ["?", {}]] = Object.entries(source);
   const fields = (details ?? {}) as Record<string, unknown>;
+  if (kind === "camera" && typeof fields["video"] === "string") {
+    const video = fields["video"];
+    const audio = fields["audio"];
+    if (typeof audio !== "string") {
+      return `camera ${video}, no audio`;
+    }
+    return audio === video
+      ? `camera ${video}, own audio`
+      : `camera ${video}, audio ${audio}`;
+  }
   const extra = fields["size"] ?? fields["camera"] ?? fields["key"];
   return extra === undefined ? kind : `${kind} ${String(extra)}`;
 }
