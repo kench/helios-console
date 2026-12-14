@@ -9,14 +9,14 @@
     "api:types": "openapi-typescript api/HeliosControl.openapi.json -o app/api/schema.d.ts"
   },
   "dependencies": {
-    "@react-router/node": "7.18.7",
+    "@react-router/node": "8.5.4",
     "isbot": "^5.2.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "7.18.7"
+    "react-router": "8.5.4"
   },
   "devDependencies": {
-    "@react-router/dev": "7.18.7",
+    "@react-router/dev": "8.5.4",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26",
     "@types/react": "^19.3.3",
