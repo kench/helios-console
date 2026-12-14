@@ -6,7 +6,7 @@ in `~/workspace/helios`) has the shared rules; these are this repository's own.
 ## Layout
 
 ```
-app/            React Router 7 app, server rendering off (react-router.config.ts)
+app/            React Router 8 app, server rendering off (react-router.config.ts)
 app/routes/     one file per page; app/routes.ts lists them
 public/         copied as-is into build/client
 ```

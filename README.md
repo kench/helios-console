@@ -1,7 +1,7 @@
 # helios-console
 
 The web UI for the Helios Control API: devices, their streams and Wi-Fi, for operators. A
-single-page app (React Router 7 with server rendering off, Vite, Tailwind), served as static files
+single-page app (React Router 8 with server rendering off, Vite, Tailwind), served as static files
 from S3 through CloudFront by helios-cloud's `ConsoleStack`.
 
 It started from the files of
