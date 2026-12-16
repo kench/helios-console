@@ -8,6 +8,7 @@ import {
   type StreamDescription,
 } from "../api/client";
 import { DeviceNameEditor } from "../components/device_name";
+import { DevicePower } from "../components/device_power";
 import { useLoad } from "../components/load";
 import { useSettings } from "../components/settings";
 import { StreamAction } from "../components/stream_action";
@@ -73,6 +74,10 @@ export default function Device({ params }: Route.ComponentProps) {
         ))}
       <Wifi deviceId={params.deviceId} />
       <Location deviceId={params.deviceId} />
+      {/* Power commands go through the cloud: a board's own API has none. */}
+      {device !== undefined && settings?.auth.kind === "oauth" && (
+        <DevicePower device={device} />
+      )}
     </Page>
   );
 }

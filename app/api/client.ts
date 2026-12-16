@@ -27,6 +27,9 @@ export type Input = components["schemas"]["Input"];
 export type WifiNetwork = components["schemas"]["WifiNetwork"];
 export type ListWifiNetworks =
   components["schemas"]["ListWifiNetworksResponseContent"];
+export type DevicePowerAction = components["schemas"]["DevicePowerAction"];
+export type DevicePowerChange =
+  components["schemas"]["RebootDeviceResponseContent"];
 
 /** A failed call: its HTTP status and, for a modeled error, its name. */
 export class ApiError extends Error {
@@ -280,6 +283,42 @@ export function getLocation(deviceId: string): Promise<DeviceLocation> {
   return call<DeviceLocation>(`${devicePath(deviceId)}/location`);
 }
 
+/**
+ * RebootDevice or PowerOffDevice. Without `force`, the device refuses while a
+ * stream is live (DevicePowerRefused; see {@link powerRefusal}). Never retried:
+ * a request that timed out may have taken the device down.
+ */
+export function powerDevice(
+  deviceId: string,
+  action: DevicePowerAction,
+  force: boolean,
+): Promise<DevicePowerChange> {
+  const verb = action === "reboot" ? "reboot" : "power-off";
+  return call<DevicePowerChange>(`${devicePath(deviceId)}/${verb}`, {
+    method: "POST",
+    body: JSON.stringify({ force }),
+  });
+}
+
+/** A DevicePowerRefused error's reason and live streams, if it is one. */
+export function powerRefusal(
+  error: unknown,
+): { reason: string; liveStreams: string[] } | undefined {
+  if (!(error instanceof ApiError) || error.type !== "DevicePowerRefused") {
+    return undefined;
+  }
+  const body = (error.body ?? {}) as {
+    reason?: unknown;
+    liveStreams?: unknown;
+  };
+  return {
+    reason: typeof body.reason === "string" ? body.reason : "",
+    liveStreams: Array.isArray(body.liveStreams)
+      ? body.liveStreams.filter((s): s is string => typeof s === "string")
+      : [],
+  };
+}
+
 /** The refused settings in a StreamChangeRefused error, if it is one. */
 export function refusals(error: unknown): RefusedSetting[] {
   if (!(error instanceof ApiError) || error.type !== "StreamChangeRefused") {
@@ -312,6 +351,10 @@ export function changeFailure(error: unknown): string {
       return `The device refused the Wi-Fi change (${wifiReason(error)}).`;
     case "DeviceStateUnavailable":
       return `The device can't take this: ${error.message}`;
+    case "DevicePowerRefused":
+      return powerRefusal(error)?.reason === "unsupported"
+        ? "The device's Helios has no power commands: update it first."
+        : "The device refused because streams are live, and changed nothing.";
     case "ValidationException":
     case "InvalidDestination":
     case "SettingUnavailable":
