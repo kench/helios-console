@@ -107,6 +107,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/control/devices/{deviceId}/power-off": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Shuts the device down and turns it off (helios-power-poweroff-v1, Helios's power.poweroff),
+         *     as RebootDevice does but without coming back: someone has to turn it on again by hand, so
+         *     clients ask the person first. The same refusal, timing and retry advice as RebootDevice.
+         */
+        post: operations["PowerOffDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/control/devices/{deviceId}/profiles": {
         parameters: {
             query?: never;
@@ -118,6 +139,32 @@ export interface paths {
         get: operations["ListProfiles"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/reboot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Restarts the device (an AWS IoT command execution, helios-power-reboot-v1, Helios's
+         *     power.reboot). The response comes once the device has taken it; it restarts a few seconds
+         *     later (`at`) and reconnects when it's back, usually within a couple of minutes. It refuses
+         *     while any of its streams is live, unless `force` is true: then those streams stop and start
+         *     again after the restart if they're still wanted live. Sending it again while the restart is
+         *     on its way changes nothing. The device must be online: if it doesn't answer in time, the call
+         *     fails with DeviceUnreachable and nothing is changed. Not retried by the service, and callers
+         *     shouldn't retry it blindly either: a timed-out request may have restarted the device.
+         */
+        post: operations["RebootDevice"];
         delete?: never;
         options?: never;
         head?: never;
@@ -372,6 +419,19 @@ export interface components {
             message?: string;
         };
         /** @enum {string} */
+        DevicePowerAction: "reboot" | "poweroff";
+        /**
+         * @description The device refused to go down and changed nothing: streams are live (send `force` to go
+         *     ahead anyway), or its Helios has no power commands.
+         */
+        DevicePowerRefusedResponseContent: {
+            message?: string;
+            /** @description streams_live or unsupported. */
+            reason: string;
+            /** @description The live streams, when the reason is streams_live. */
+            liveStreams?: string[];
+        };
+        /** @enum {string} */
         DeviceRole: "scanner" | "transcoder";
         /** @description The device hasn't reported this yet (it may never have connected). */
         DeviceStateUnavailableResponseContent: {
@@ -595,6 +655,21 @@ export interface components {
         ModuleStateMap: {
             [key: string]: string;
         };
+        PowerOffDeviceRequestContent: {
+            /**
+             * @description Go ahead even if streams are live: they stop when the device goes down.
+             * @default false
+             */
+            force: boolean;
+        };
+        PowerOffDeviceResponseContent: {
+            action: components["schemas"]["DevicePowerAction"];
+            /**
+             * Format: date-time
+             * @description When the device goes down, by its clock.
+             */
+            at: string;
+        };
         /**
          * @description An encoding profile defined on the device. Read-only here: profiles are defined in the
          *     device's configuration.
@@ -646,6 +721,21 @@ export interface components {
         /** @description Too many requests. Wait at least retryAfterSeconds before retrying. */
         RateLimitedResponseContent: {
             message?: string;
+        };
+        RebootDeviceRequestContent: {
+            /**
+             * @description Go ahead even if streams are live: they stop when the device goes down.
+             * @default false
+             */
+            force: boolean;
+        };
+        RebootDeviceResponseContent: {
+            action: components["schemas"]["DevicePowerAction"];
+            /**
+             * Format: date-time
+             * @description When the device goes down, by its clock.
+             */
+            at: string;
         };
         /** @enum {string} */
         RecordingState: "off" | "idle" | "recording" | "unavailable" | "disk_full" | "error";
@@ -1483,6 +1573,88 @@ export interface operations {
             };
         };
     };
+    PowerOffDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PowerOffDeviceRequestContent"];
+            };
+        };
+        responses: {
+            /** @description PowerOffDevice 202 response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PowerOffDeviceResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description DevicePowerRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevicePowerRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
     ListProfiles: {
         parameters: {
             query?: never;
@@ -1548,6 +1720,88 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    RebootDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RebootDeviceRequestContent"];
+            };
+        };
+        responses: {
+            /** @description RebootDevice 202 response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RebootDeviceResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description DevicePowerRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevicePowerRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
                 };
             };
         };
