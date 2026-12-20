@@ -56,7 +56,8 @@ site in `/usr/share/helios-console/`), which Helios's web module serves (LLD 13)
 every PR.
 
 To release: bump `version` in `package.json` (and `package-lock.json`, `npm version <v>
---no-git-tag-version`) in a PR, merge it, then push the tag `v<version>` on its merge commit.
+--no-git-tag-version`) and regenerate the SBOM (`sbom.cdx.json`, with `.github/scripts/sbom.sh`)
+in a PR, merge it, then push the tag `v<version>` on its merge commit.
 `release.yml` builds the package, attaches it to a GitHub release, and publishes it to the
 `console` suite of the Helios APT repository once the repository's settings name helios-cloud's
 publisher role (see the workflow's header). The boards' source:

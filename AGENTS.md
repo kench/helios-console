@@ -9,6 +9,7 @@ in `~/workspace/helios`) has the shared rules; these are this repository's own.
 app/            React Router 8 app, server rendering off (react-router.config.ts)
 app/routes/     one file per page; app/routes.ts lists them
 public/         copied as-is into build/client
+sbom.cdx.json   the CycloneDX SBOM, from .github/scripts/sbom.sh (checked by sbom.yml)
 ```
 
 ## Check your work
@@ -22,7 +23,12 @@ CI runs these on every PR, plus a Conventional Commits check on the title and co
 ## Rules
 
 - Agents work on the `claude` branch (owner, 2026-11-27) and open PRs from it; never commit to
-  `main` directly. Ask the owner before every commit and every PR.
+  `main` directly. Commits and PRs have the owner's standing OK (2026-12-19); merging stays with
+  the owner.
+- SBOM: `sbom.cdx.json` (CycloneDX) lists the console and every npm package in
+  `package-lock.json`. A PR that changes `package.json` or `package-lock.json` (a version bump
+  too) regenerates it with `.github/scripts/sbom.sh` (needs npm and `jq`); the SBOM workflow fails
+  otherwise.
 - Conventional Commits for commits and PR titles; squash merges.
 - A static site only: no server rendering and no secrets in the bundle. Everything in
   `build/client` is public.
