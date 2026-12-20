@@ -13,7 +13,7 @@ import { useLoad } from "../components/load";
 import { useSettings } from "../components/settings";
 import { StreamAction } from "../components/stream_action";
 import { StreamEditor } from "../components/stream_editor";
-import { Location } from "../components/location";
+import { ago, Location } from "../components/location";
 import { Wifi } from "../components/wifi";
 import {
   buttonClass,
@@ -48,6 +48,9 @@ export default function Device({ params }: Route.ComponentProps) {
       {/* A board's own console can't rename it: names live in the cloud. */}
       {device !== undefined && settings?.auth.kind === "oauth" && (
         <DeviceNameEditor device={device} onChange={setDevice} />
+      )}
+      {device?.connected === false && (
+        <Offline since={device.connectionChangedAt} />
       )}
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
@@ -205,4 +208,22 @@ export function describeSource(source: unknown): string {
   }
   const extra = fields["size"] ?? fields["camera"] ?? fields["key"];
   return extra === undefined ? kind : `${kind} ${String(extra)}`;
+}
+
+/**
+ * Says the device is offline (from the cloud's record of AWS IoT's connect and disconnect
+ * events), so its streams, Wi-Fi networks and location below aren't taken for current: they're
+ * what it last reported. A board's own console never gets here: it has no `connected`.
+ */
+function Offline({ since }: { since?: string }) {
+  return (
+    <p
+      role="status"
+      className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-300"
+    >
+      This device is offline
+      {since === undefined ? "" : ` (disconnected ${ago(since)})`}. What's below
+      is what it last reported, and changes can't reach it until it reconnects.
+    </p>
+  );
 }
