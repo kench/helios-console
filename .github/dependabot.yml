@@ -15,6 +15,11 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    # openapi-typescript (npm run api:types) needs TypeScript 5 and crashes on 7. Remove this once
+    # it supports a newer major.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore
       include: scope
