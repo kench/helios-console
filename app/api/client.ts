@@ -388,3 +388,86 @@ export function listStreams(deviceId: string): Promise<ListStreams> {
     `/v1/control/devices/${encodeURIComponent(deviceId)}/streams`,
   );
 }
+
+export type StreamSession = components["schemas"]["StreamSession"];
+export type MetricsWindow = components["schemas"]["MetricsWindowEntry"];
+export type WindowLink = components["schemas"]["WindowLink"];
+export type MetricsStep = components["schemas"]["MetricsStep"];
+export type GetStreamMetrics =
+  components["schemas"]["GetStreamMetricsResponseContent"];
+export type ListStreamSessions =
+  components["schemas"]["ListStreamSessionsResponseContent"];
+
+/** GetStreamMetrics's options: which session, and which of its windows. */
+export interface StreamMetricsQuery {
+  /** The session; the stream's latest when absent. */
+  readonly sessionId?: string;
+  /** Whether to include the session's windows. */
+  readonly windows?: boolean;
+  /** Only windows with a higher `seq`. */
+  readonly afterSeq?: number;
+  /** Merges windows into buckets of this length; absent, each window as sent. */
+  readonly step?: MetricsStep;
+  readonly nextToken?: string;
+  /** At most 500. */
+  readonly maxResults?: number;
+}
+
+/** GetStreamMetrics: one page of a session's summary and windows. */
+export function getStreamMetrics(
+  deviceId: string,
+  streamId: string,
+  query: StreamMetricsQuery = {},
+): Promise<GetStreamMetrics> {
+  const search = new URLSearchParams();
+  for (const [name, value] of Object.entries(query)) {
+    if (value !== undefined) {
+      search.set(name, String(value));
+    }
+  }
+  const suffix = search.size === 0 ? "" : `?${search}`;
+  return call<GetStreamMetrics>(
+    `${streamPath(deviceId, streamId)}/metrics${suffix}`,
+  );
+}
+
+/**
+ * GetStreamMetrics with every page of windows: the session's summary (from the
+ * last page) and all its windows after `afterSeq`, in order.
+ */
+export async function getAllStreamMetrics(
+  deviceId: string,
+  streamId: string,
+  query: Omit<StreamMetricsQuery, "windows" | "nextToken" | "maxResults">,
+): Promise<{ session: StreamSession; windows: MetricsWindow[] }> {
+  const windows: MetricsWindow[] = [];
+  let nextToken: string | undefined;
+  for (;;) {
+    const page = await getStreamMetrics(deviceId, streamId, {
+      ...query,
+      windows: true,
+      maxResults: 500,
+      nextToken,
+    });
+    windows.push(...(page.windows ?? []));
+    nextToken = page.nextToken;
+    if (nextToken === undefined) {
+      return { session: page.session, windows };
+    }
+  }
+}
+
+/** ListStreamSessions: one page of a stream's sessions, newest first. */
+export function listStreamSessions(
+  deviceId: string,
+  streamId: string,
+  nextToken?: string,
+): Promise<ListStreamSessions> {
+  const search = new URLSearchParams({ maxResults: "100" });
+  if (nextToken !== undefined) {
+    search.set("nextToken", nextToken);
+  }
+  return call<ListStreamSessions>(
+    `${streamPath(deviceId, streamId)}/sessions?${search}`,
+  );
+}

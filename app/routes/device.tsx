@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import { Link } from "react-router";
 
 import {
   deviceLabel,
@@ -134,6 +135,12 @@ function Streams({
               >
                 {editing === stream.streamId ? "Close" : "Edit"}
               </button>
+              <Link
+                to={`/devices/${encodeURIComponent(deviceId)}/streams/${encodeURIComponent(stream.streamId)}/metrics`}
+                className={buttonClass}
+              >
+                Metrics
+              </Link>
             </div>
           </StreamRow>
           {editing === stream.streamId && (

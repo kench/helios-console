@@ -6099,6 +6099,40 @@
     },
     {
       "type": "library",
+      "name": "uplot",
+      "version": "1.6.32",
+      "bom-ref": "helios-console@0.4.0|uplot@1.6.32",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/uplot@1.6.32",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/uplot/-/uplot-1.6.32.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2883159c6ebccefbb95d751b0b82d010f9e1c0ec41b8bc96d401eda66e882935c89a46cb824332fa369b8cb8122cc6ac36e186cd09bf7a9ded3a4c93c6989023"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/uplot"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "uri-js-replace",
       "version": "1.0.3",
       "bom-ref": "helios-console@0.4.0|uri-js-replace@1.0.3",
@@ -6343,6 +6377,7 @@
         "helios-console@0.4.0|react@19.3.1",
         "helios-console@0.4.0|tailwindcss@4.3.5",
         "helios-console@0.4.0|typescript@5.9.3",
+        "helios-console@0.4.0|uplot@1.6.32",
         "helios-console@0.4.0|vite@8.4.1"
       ]
     },
@@ -7150,6 +7185,9 @@
         "helios-console@0.4.0|escalade@3.2.0",
         "helios-console@0.4.0|picocolors@1.1.1"
       ]
+    },
+    {
+      "ref": "helios-console@0.4.0|uplot@1.6.32"
     },
     {
       "ref": "helios-console@0.4.0|uri-js-replace@1.0.3"
