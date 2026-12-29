@@ -28,7 +28,8 @@ CI runs these on every PR, plus a Conventional Commits check on the title and co
 - SBOM: `sbom.cdx.json` (CycloneDX) lists the console and every npm package in
   `package-lock.json`. A PR that changes `package.json` or `package-lock.json` (a version bump
   too) regenerates it with `.github/scripts/sbom.sh` (needs npm and `jq`); the SBOM workflow fails
-  otherwise.
+  otherwise. On
+  Dependabot PRs the workflow commits it itself.
 - Conventional Commits for commits and PR titles; squash merges.
 - A static site only: no server rendering and no secrets in the bundle. Everything in
   `build/client` is public.
