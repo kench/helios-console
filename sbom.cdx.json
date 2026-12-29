@@ -91,9 +91,9 @@
     "component": {
       "type": "application",
       "name": "helios-console",
-      "version": "0.4.0",
-      "bom-ref": "helios-console@0.4.0",
-      "purl": "pkg:npm/helios-console@0.4.0",
+      "version": "0.5.0",
+      "bom-ref": "helios-console@0.5.0",
+      "purl": "pkg:npm/helios-console@0.5.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -118,7 +118,7 @@
       "name": "code-frame",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/code-frame@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/code-frame@7.29.7",
       "licenses": [
         {
           "license": {
@@ -157,7 +157,7 @@
       "name": "compat-data",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/compat-data@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/compat-data@7.29.7",
       "licenses": [
         {
           "license": {
@@ -196,7 +196,7 @@
       "name": "core",
       "group": "@babel",
       "version": "7.29.16",
-      "bom-ref": "helios-console@0.4.0|@babel/core@7.29.16",
+      "bom-ref": "helios-console@0.5.0|@babel/core@7.29.16",
       "licenses": [
         {
           "license": {
@@ -234,7 +234,7 @@
           "type": "library",
           "name": "semver",
           "version": "6.3.2",
-          "bom-ref": "helios-console@0.4.0|@babel/core@7.29.16|semver@6.3.2",
+          "bom-ref": "helios-console@0.5.0|@babel/core@7.29.16|semver@6.3.2",
           "licenses": [
             {
               "license": {
@@ -275,7 +275,7 @@
       "name": "generator",
       "group": "@babel",
       "version": "7.29.16",
-      "bom-ref": "helios-console@0.4.0|@babel/generator@7.29.16",
+      "bom-ref": "helios-console@0.5.0|@babel/generator@7.29.16",
       "licenses": [
         {
           "license": {
@@ -314,7 +314,7 @@
       "name": "helper-compilation-targets",
       "group": "@babel",
       "version": "7.29.13",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-compilation-targets@7.29.13",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-compilation-targets@7.29.13",
       "licenses": [
         {
           "license": {
@@ -352,7 +352,7 @@
           "type": "library",
           "name": "semver",
           "version": "6.3.2",
-          "bom-ref": "helios-console@0.4.0|@babel/helper-compilation-targets@7.29.13|semver@6.3.2",
+          "bom-ref": "helios-console@0.5.0|@babel/helper-compilation-targets@7.29.13|semver@6.3.2",
           "licenses": [
             {
               "license": {
@@ -393,7 +393,7 @@
       "name": "helper-globals",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-globals@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-globals@7.29.7",
       "licenses": [
         {
           "license": {
@@ -432,7 +432,7 @@
       "name": "helper-module-imports",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-module-imports@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-module-imports@7.29.7",
       "licenses": [
         {
           "license": {
@@ -471,7 +471,7 @@
       "name": "helper-module-transforms",
       "group": "@babel",
       "version": "7.29.16",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-module-transforms@7.29.16",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-module-transforms@7.29.16",
       "licenses": [
         {
           "license": {
@@ -510,7 +510,7 @@
       "name": "helper-string-parser",
       "group": "@babel",
       "version": "7.29.15",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-string-parser@7.29.15",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-string-parser@7.29.15",
       "licenses": [
         {
           "license": {
@@ -549,7 +549,7 @@
       "name": "helper-validator-identifier",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-validator-identifier@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-validator-identifier@7.29.7",
       "licenses": [
         {
           "license": {
@@ -588,7 +588,7 @@
       "name": "helper-validator-option",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/helper-validator-option@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/helper-validator-option@7.29.7",
       "licenses": [
         {
           "license": {
@@ -627,7 +627,7 @@
       "name": "helpers",
       "group": "@babel",
       "version": "7.29.16",
-      "bom-ref": "helios-console@0.4.0|@babel/helpers@7.29.16",
+      "bom-ref": "helios-console@0.5.0|@babel/helpers@7.29.16",
       "licenses": [
         {
           "license": {
@@ -666,7 +666,7 @@
       "name": "parser",
       "group": "@babel",
       "version": "7.29.15",
-      "bom-ref": "helios-console@0.4.0|@babel/parser@7.29.15",
+      "bom-ref": "helios-console@0.5.0|@babel/parser@7.29.15",
       "licenses": [
         {
           "license": {
@@ -705,7 +705,7 @@
       "name": "template",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "helios-console@0.4.0|@babel/template@7.29.7",
+      "bom-ref": "helios-console@0.5.0|@babel/template@7.29.7",
       "licenses": [
         {
           "license": {
@@ -744,7 +744,7 @@
       "name": "traverse",
       "group": "@babel",
       "version": "7.29.16",
-      "bom-ref": "helios-console@0.4.0|@babel/traverse@7.29.16",
+      "bom-ref": "helios-console@0.5.0|@babel/traverse@7.29.16",
       "licenses": [
         {
           "license": {
@@ -783,7 +783,7 @@
       "name": "types",
       "group": "@babel",
       "version": "7.29.15",
-      "bom-ref": "helios-console@0.4.0|@babel/types@7.29.15",
+      "bom-ref": "helios-console@0.5.0|@babel/types@7.29.15",
       "licenses": [
         {
           "license": {
@@ -822,7 +822,7 @@
       "name": "gen-mapping",
       "group": "@jridgewell",
       "version": "0.3.13",
-      "bom-ref": "helios-console@0.4.0|@jridgewell/gen-mapping@0.3.13",
+      "bom-ref": "helios-console@0.5.0|@jridgewell/gen-mapping@0.3.13",
       "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
       "externalReferences": [
         {
@@ -853,7 +853,7 @@
       "name": "remapping",
       "group": "@jridgewell",
       "version": "2.3.5",
-      "bom-ref": "helios-console@0.4.0|@jridgewell/remapping@2.3.5",
+      "bom-ref": "helios-console@0.5.0|@jridgewell/remapping@2.3.5",
       "purl": "pkg:npm/%40jridgewell/remapping@2.3.5",
       "externalReferences": [
         {
@@ -884,7 +884,7 @@
       "name": "resolve-uri",
       "group": "@jridgewell",
       "version": "3.1.2",
-      "bom-ref": "helios-console@0.4.0|@jridgewell/resolve-uri@3.1.2",
+      "bom-ref": "helios-console@0.5.0|@jridgewell/resolve-uri@3.1.2",
       "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.2",
       "externalReferences": [
         {
@@ -915,7 +915,7 @@
       "name": "sourcemap-codec",
       "group": "@jridgewell",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@jridgewell/sourcemap-codec@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@jridgewell/sourcemap-codec@1.6.0",
       "licenses": [
         {
           "license": {
@@ -954,7 +954,7 @@
       "name": "trace-mapping",
       "group": "@jridgewell",
       "version": "0.3.31",
-      "bom-ref": "helios-console@0.4.0|@jridgewell/trace-mapping@0.3.31",
+      "bom-ref": "helios-console@0.5.0|@jridgewell/trace-mapping@0.3.31",
       "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
       "externalReferences": [
         {
@@ -985,7 +985,7 @@
       "name": "types",
       "group": "@oxc-project",
       "version": "0.164.0",
-      "bom-ref": "helios-console@0.4.0|@oxc-project/types@0.164.0",
+      "bom-ref": "helios-console@0.5.0|@oxc-project/types@0.164.0",
       "licenses": [
         {
           "license": {
@@ -1024,7 +1024,7 @@
       "name": "dev",
       "group": "@react-router",
       "version": "8.5.5",
-      "bom-ref": "helios-console@0.4.0|@react-router/dev@8.5.5",
+      "bom-ref": "helios-console@0.5.0|@react-router/dev@8.5.5",
       "licenses": [
         {
           "license": {
@@ -1062,7 +1062,7 @@
           "type": "library",
           "name": "es-module-lexer",
           "version": "2.3.2",
-          "bom-ref": "helios-console@0.4.0|@react-router/dev@8.5.5|es-module-lexer@2.3.2",
+          "bom-ref": "helios-console@0.5.0|@react-router/dev@8.5.5|es-module-lexer@2.3.2",
           "licenses": [
             {
               "license": {
@@ -1103,7 +1103,7 @@
       "name": "node",
       "group": "@react-router",
       "version": "8.5.5",
-      "bom-ref": "helios-console@0.4.0|@react-router/node@8.5.5",
+      "bom-ref": "helios-console@0.5.0|@react-router/node@8.5.5",
       "licenses": [
         {
           "license": {
@@ -1138,7 +1138,7 @@
       "name": "ajv",
       "group": "@redocly",
       "version": "8.11.2",
-      "bom-ref": "helios-console@0.4.0|@redocly/ajv@8.11.2",
+      "bom-ref": "helios-console@0.5.0|@redocly/ajv@8.11.2",
       "licenses": [
         {
           "license": {
@@ -1177,7 +1177,7 @@
       "name": "config",
       "group": "@redocly",
       "version": "0.22.0",
-      "bom-ref": "helios-console@0.4.0|@redocly/config@0.22.0",
+      "bom-ref": "helios-console@0.5.0|@redocly/config@0.22.0",
       "licenses": [
         {
           "license": {
@@ -1216,7 +1216,7 @@
       "name": "openapi-core",
       "group": "@redocly",
       "version": "1.34.24",
-      "bom-ref": "helios-console@0.4.0|@redocly/openapi-core@1.34.24",
+      "bom-ref": "helios-console@0.5.0|@redocly/openapi-core@1.34.24",
       "licenses": [
         {
           "license": {
@@ -1255,7 +1255,7 @@
       "name": "node-fetch-server",
       "group": "@remix-run",
       "version": "1.2.0",
-      "bom-ref": "helios-console@0.4.0|@remix-run/node-fetch-server@1.2.0",
+      "bom-ref": "helios-console@0.5.0|@remix-run/node-fetch-server@1.2.0",
       "licenses": [
         {
           "license": {
@@ -1290,7 +1290,7 @@
       "name": "route-pattern",
       "group": "@remix-run",
       "version": "0.22.1",
-      "bom-ref": "helios-console@0.4.0|@remix-run/route-pattern@0.22.1",
+      "bom-ref": "helios-console@0.5.0|@remix-run/route-pattern@0.22.1",
       "licenses": [
         {
           "license": {
@@ -1325,7 +1325,7 @@
       "name": "binding-android-arm-eabi",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-android-arm-eabi@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-android-arm-eabi@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1365,7 +1365,7 @@
       "name": "binding-android-arm64",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-android-arm64@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-android-arm64@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1405,7 +1405,7 @@
       "name": "binding-darwin-arm64",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-darwin-arm64@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-darwin-arm64@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1445,7 +1445,7 @@
       "name": "binding-darwin-x64",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-darwin-x64@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-darwin-x64@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1485,7 +1485,7 @@
       "name": "binding-freebsd-x64",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-freebsd-x64@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-freebsd-x64@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1525,7 +1525,7 @@
       "name": "binding-linux-arm-gnueabihf",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-arm-gnueabihf@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-arm-gnueabihf@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1565,7 +1565,7 @@
       "name": "binding-linux-arm64-gnu",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-arm64-gnu@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-arm64-gnu@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1605,7 +1605,7 @@
       "name": "binding-linux-arm64-musl",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-arm64-musl@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-arm64-musl@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1645,7 +1645,7 @@
       "name": "binding-linux-ppc64-gnu",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-ppc64-gnu@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-ppc64-gnu@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1685,7 +1685,7 @@
       "name": "binding-linux-s390x-gnu",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-s390x-gnu@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-s390x-gnu@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1725,7 +1725,7 @@
       "name": "binding-linux-x64-gnu",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-x64-gnu@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-x64-gnu@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1765,7 +1765,7 @@
       "name": "binding-linux-x64-musl",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-linux-x64-musl@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-linux-x64-musl@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1805,7 +1805,7 @@
       "name": "binding-openharmony-arm64",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-openharmony-arm64@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-openharmony-arm64@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1845,7 +1845,7 @@
       "name": "binding-wasm32-wasi",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-wasm32-wasi@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-wasm32-wasi@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1885,7 +1885,7 @@
       "name": "binding-win32-arm64-msvc",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-win32-arm64-msvc@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-win32-arm64-msvc@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1925,7 +1925,7 @@
       "name": "binding-win32-x64-msvc",
       "group": "@rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|@rolldown/binding-win32-x64-msvc@1.6.0",
+      "bom-ref": "helios-console@0.5.0|@rolldown/binding-win32-x64-msvc@1.6.0",
       "scope": "optional",
       "licenses": [
         {
@@ -1965,7 +1965,7 @@
       "name": "pluginutils",
       "group": "@rolldown",
       "version": "1.1.2",
-      "bom-ref": "helios-console@0.4.0|@rolldown/pluginutils@1.1.2",
+      "bom-ref": "helios-console@0.5.0|@rolldown/pluginutils@1.1.2",
       "licenses": [
         {
           "license": {
@@ -2004,7 +2004,7 @@
       "name": "node",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/node@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/node@4.3.5",
       "licenses": [
         {
           "license": {
@@ -2043,7 +2043,7 @@
       "name": "oxide-android-arm64",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-android-arm64@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-android-arm64@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2083,7 +2083,7 @@
       "name": "oxide-darwin-arm64",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-darwin-arm64@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-darwin-arm64@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2123,7 +2123,7 @@
       "name": "oxide-darwin-x64",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-darwin-x64@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-darwin-x64@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2163,7 +2163,7 @@
       "name": "oxide-freebsd-x64",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-freebsd-x64@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-freebsd-x64@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2203,7 +2203,7 @@
       "name": "oxide-linux-arm-gnueabihf",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2243,7 +2243,7 @@
       "name": "oxide-linux-arm64-gnu",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-arm64-gnu@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2283,7 +2283,7 @@
       "name": "oxide-linux-arm64-musl",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-arm64-musl@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-arm64-musl@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2323,7 +2323,7 @@
       "name": "oxide-linux-x64-gnu",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-x64-gnu@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-x64-gnu@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2363,7 +2363,7 @@
       "name": "oxide-linux-x64-musl",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-x64-musl@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-x64-musl@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2403,7 +2403,7 @@
       "name": "oxide-wasm32-wasi",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2443,7 +2443,7 @@
           "name": "core",
           "group": "@emnapi",
           "version": "1.11.3",
-          "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
+          "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
           "scope": "optional",
           "licenses": [
             {
@@ -2474,7 +2474,7 @@
           "name": "runtime",
           "group": "@emnapi",
           "version": "1.11.3",
-          "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
+          "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
           "scope": "optional",
           "licenses": [
             {
@@ -2505,7 +2505,7 @@
           "name": "wasi-threads",
           "group": "@emnapi",
           "version": "1.2.3",
-          "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
+          "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
           "scope": "optional",
           "licenses": [
             {
@@ -2536,7 +2536,7 @@
           "name": "wasm-runtime",
           "group": "@napi-rs",
           "version": "1.2.2",
-          "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@napi-rs/wasm-runtime@1.2.2",
+          "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@napi-rs/wasm-runtime@1.2.2",
           "scope": "optional",
           "licenses": [
             {
@@ -2567,7 +2567,7 @@
           "name": "wasm-util",
           "group": "@tybys",
           "version": "0.10.3",
-          "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3",
+          "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3",
           "scope": "optional",
           "licenses": [
             {
@@ -2597,7 +2597,7 @@
           "type": "library",
           "name": "tslib",
           "version": "2.8.1",
-          "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1",
+          "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1",
           "scope": "optional",
           "licenses": [
             {
@@ -2630,7 +2630,7 @@
       "name": "oxide-win32-arm64-msvc",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-win32-arm64-msvc@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2670,7 +2670,7 @@
       "name": "oxide-win32-x64-msvc",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide-win32-x64-msvc@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide-win32-x64-msvc@4.3.5",
       "scope": "optional",
       "licenses": [
         {
@@ -2710,7 +2710,7 @@
       "name": "oxide",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/oxide@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/oxide@4.3.5",
       "licenses": [
         {
           "license": {
@@ -2749,7 +2749,7 @@
       "name": "vite",
       "group": "@tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|@tailwindcss/vite@4.3.5",
+      "bom-ref": "helios-console@0.5.0|@tailwindcss/vite@4.3.5",
       "licenses": [
         {
           "license": {
@@ -2788,7 +2788,7 @@
       "name": "node",
       "group": "@types",
       "version": "26.6.12",
-      "bom-ref": "helios-console@0.4.0|@types/node@26.6.12",
+      "bom-ref": "helios-console@0.5.0|@types/node@26.6.12",
       "licenses": [
         {
           "license": {
@@ -2827,7 +2827,7 @@
       "name": "react-dom",
       "group": "@types",
       "version": "19.3.0",
-      "bom-ref": "helios-console@0.4.0|@types/react-dom@19.3.0",
+      "bom-ref": "helios-console@0.5.0|@types/react-dom@19.3.0",
       "licenses": [
         {
           "license": {
@@ -2866,7 +2866,7 @@
       "name": "react",
       "group": "@types",
       "version": "19.3.4",
-      "bom-ref": "helios-console@0.4.0|@types/react@19.3.4",
+      "bom-ref": "helios-console@0.5.0|@types/react@19.3.4",
       "licenses": [
         {
           "license": {
@@ -2904,7 +2904,7 @@
       "type": "library",
       "name": "agent-base",
       "version": "7.1.4",
-      "bom-ref": "helios-console@0.4.0|agent-base@7.1.4",
+      "bom-ref": "helios-console@0.5.0|agent-base@7.1.4",
       "licenses": [
         {
           "license": {
@@ -2942,7 +2942,7 @@
       "type": "library",
       "name": "ansi-colors",
       "version": "4.1.3",
-      "bom-ref": "helios-console@0.4.0|ansi-colors@4.1.3",
+      "bom-ref": "helios-console@0.5.0|ansi-colors@4.1.3",
       "licenses": [
         {
           "license": {
@@ -2980,7 +2980,7 @@
       "type": "library",
       "name": "argparse",
       "version": "2.0.1",
-      "bom-ref": "helios-console@0.4.0|argparse@2.0.1",
+      "bom-ref": "helios-console@0.5.0|argparse@2.0.1",
       "licenses": [
         {
           "license": {
@@ -3018,7 +3018,7 @@
       "type": "library",
       "name": "babel-dead-code-elimination",
       "version": "1.0.12",
-      "bom-ref": "helios-console@0.4.0|babel-dead-code-elimination@1.0.12",
+      "bom-ref": "helios-console@0.5.0|babel-dead-code-elimination@1.0.12",
       "licenses": [
         {
           "license": {
@@ -3056,7 +3056,7 @@
       "type": "library",
       "name": "balanced-match",
       "version": "1.0.2",
-      "bom-ref": "helios-console@0.4.0|balanced-match@1.0.2",
+      "bom-ref": "helios-console@0.5.0|balanced-match@1.0.2",
       "licenses": [
         {
           "license": {
@@ -3094,7 +3094,7 @@
       "type": "library",
       "name": "baseline-browser-mapping",
       "version": "2.11.40",
-      "bom-ref": "helios-console@0.4.0|baseline-browser-mapping@2.11.40",
+      "bom-ref": "helios-console@0.5.0|baseline-browser-mapping@2.11.40",
       "licenses": [
         {
           "license": {
@@ -3132,7 +3132,7 @@
       "type": "library",
       "name": "brace-expansion",
       "version": "2.1.8",
-      "bom-ref": "helios-console@0.4.0|brace-expansion@2.1.8",
+      "bom-ref": "helios-console@0.5.0|brace-expansion@2.1.8",
       "licenses": [
         {
           "license": {
@@ -3170,7 +3170,7 @@
       "type": "library",
       "name": "browserslist",
       "version": "4.29.6",
-      "bom-ref": "helios-console@0.4.0|browserslist@4.29.6",
+      "bom-ref": "helios-console@0.5.0|browserslist@4.29.6",
       "licenses": [
         {
           "license": {
@@ -3208,7 +3208,7 @@
       "type": "library",
       "name": "caniuse-lite",
       "version": "1.0.30001828",
-      "bom-ref": "helios-console@0.4.0|caniuse-lite@1.0.30001828",
+      "bom-ref": "helios-console@0.5.0|caniuse-lite@1.0.30001828",
       "licenses": [
         {
           "license": {
@@ -3246,7 +3246,7 @@
       "type": "library",
       "name": "change-case",
       "version": "5.4.4",
-      "bom-ref": "helios-console@0.4.0|change-case@5.4.4",
+      "bom-ref": "helios-console@0.5.0|change-case@5.4.4",
       "licenses": [
         {
           "license": {
@@ -3284,7 +3284,7 @@
       "type": "library",
       "name": "chokidar",
       "version": "5.0.0",
-      "bom-ref": "helios-console@0.4.0|chokidar@5.0.0",
+      "bom-ref": "helios-console@0.5.0|chokidar@5.0.0",
       "licenses": [
         {
           "license": {
@@ -3322,7 +3322,7 @@
       "type": "library",
       "name": "colorette",
       "version": "1.4.0",
-      "bom-ref": "helios-console@0.4.0|colorette@1.4.0",
+      "bom-ref": "helios-console@0.5.0|colorette@1.4.0",
       "licenses": [
         {
           "license": {
@@ -3360,7 +3360,7 @@
       "type": "library",
       "name": "confbox",
       "version": "0.3.2",
-      "bom-ref": "helios-console@0.4.0|confbox@0.3.2",
+      "bom-ref": "helios-console@0.5.0|confbox@0.3.2",
       "licenses": [
         {
           "license": {
@@ -3398,7 +3398,7 @@
       "type": "library",
       "name": "convert-source-map",
       "version": "2.0.0",
-      "bom-ref": "helios-console@0.4.0|convert-source-map@2.0.0",
+      "bom-ref": "helios-console@0.5.0|convert-source-map@2.0.0",
       "purl": "pkg:npm/convert-source-map@2.0.0",
       "externalReferences": [
         {
@@ -3428,7 +3428,7 @@
       "type": "library",
       "name": "cookie-es",
       "version": "3.1.1",
-      "bom-ref": "helios-console@0.4.0|cookie-es@3.1.1",
+      "bom-ref": "helios-console@0.5.0|cookie-es@3.1.1",
       "licenses": [
         {
           "license": {
@@ -3462,7 +3462,7 @@
       "type": "library",
       "name": "csstype",
       "version": "3.2.3",
-      "bom-ref": "helios-console@0.4.0|csstype@3.2.3",
+      "bom-ref": "helios-console@0.5.0|csstype@3.2.3",
       "purl": "pkg:npm/csstype@3.2.3",
       "externalReferences": [
         {
@@ -3492,7 +3492,7 @@
       "type": "library",
       "name": "debug",
       "version": "4.4.3",
-      "bom-ref": "helios-console@0.4.0|debug@4.4.3",
+      "bom-ref": "helios-console@0.5.0|debug@4.4.3",
       "purl": "pkg:npm/debug@4.4.3",
       "externalReferences": [
         {
@@ -3522,7 +3522,7 @@
       "type": "library",
       "name": "dedent",
       "version": "1.7.2",
-      "bom-ref": "helios-console@0.4.0|dedent@1.7.2",
+      "bom-ref": "helios-console@0.5.0|dedent@1.7.2",
       "licenses": [
         {
           "license": {
@@ -3560,7 +3560,7 @@
       "type": "library",
       "name": "detect-libc",
       "version": "2.1.2",
-      "bom-ref": "helios-console@0.4.0|detect-libc@2.1.2",
+      "bom-ref": "helios-console@0.5.0|detect-libc@2.1.2",
       "purl": "pkg:npm/detect-libc@2.1.2",
       "externalReferences": [
         {
@@ -3590,7 +3590,7 @@
       "type": "library",
       "name": "electron-to-chromium",
       "version": "1.5.495",
-      "bom-ref": "helios-console@0.4.0|electron-to-chromium@1.5.495",
+      "bom-ref": "helios-console@0.5.0|electron-to-chromium@1.5.495",
       "licenses": [
         {
           "license": {
@@ -3628,7 +3628,7 @@
       "type": "library",
       "name": "enhanced-resolve",
       "version": "5.27.0",
-      "bom-ref": "helios-console@0.4.0|enhanced-resolve@5.27.0",
+      "bom-ref": "helios-console@0.5.0|enhanced-resolve@5.27.0",
       "licenses": [
         {
           "license": {
@@ -3666,7 +3666,7 @@
       "type": "library",
       "name": "escalade",
       "version": "3.2.0",
-      "bom-ref": "helios-console@0.4.0|escalade@3.2.0",
+      "bom-ref": "helios-console@0.5.0|escalade@3.2.0",
       "licenses": [
         {
           "license": {
@@ -3704,7 +3704,7 @@
       "type": "library",
       "name": "exit-hook",
       "version": "5.1.0",
-      "bom-ref": "helios-console@0.4.0|exit-hook@5.1.0",
+      "bom-ref": "helios-console@0.5.0|exit-hook@5.1.0",
       "licenses": [
         {
           "license": {
@@ -3742,7 +3742,7 @@
       "type": "library",
       "name": "exsolve",
       "version": "1.3.1",
-      "bom-ref": "helios-console@0.4.0|exsolve@1.3.1",
+      "bom-ref": "helios-console@0.5.0|exsolve@1.3.1",
       "licenses": [
         {
           "license": {
@@ -3780,7 +3780,7 @@
       "type": "library",
       "name": "fast-deep-equal",
       "version": "3.1.3",
-      "bom-ref": "helios-console@0.4.0|fast-deep-equal@3.1.3",
+      "bom-ref": "helios-console@0.5.0|fast-deep-equal@3.1.3",
       "licenses": [
         {
           "license": {
@@ -3818,7 +3818,7 @@
       "type": "library",
       "name": "fdir",
       "version": "6.5.0",
-      "bom-ref": "helios-console@0.4.0|fdir@6.5.0",
+      "bom-ref": "helios-console@0.5.0|fdir@6.5.0",
       "purl": "pkg:npm/fdir@6.5.0",
       "externalReferences": [
         {
@@ -3848,7 +3848,7 @@
       "type": "library",
       "name": "fsevents",
       "version": "2.3.3",
-      "bom-ref": "helios-console@0.4.0|fsevents@2.3.3",
+      "bom-ref": "helios-console@0.5.0|fsevents@2.3.3",
       "scope": "optional",
       "licenses": [
         {
@@ -3887,7 +3887,7 @@
       "type": "library",
       "name": "gensync",
       "version": "1.0.0-beta.2",
-      "bom-ref": "helios-console@0.4.0|gensync@1.0.0-beta.2",
+      "bom-ref": "helios-console@0.5.0|gensync@1.0.0-beta.2",
       "purl": "pkg:npm/gensync@1.0.0-beta.2",
       "externalReferences": [
         {
@@ -3917,7 +3917,7 @@
       "type": "library",
       "name": "graceful-fs",
       "version": "4.2.12",
-      "bom-ref": "helios-console@0.4.0|graceful-fs@4.2.12",
+      "bom-ref": "helios-console@0.5.0|graceful-fs@4.2.12",
       "licenses": [
         {
           "license": {
@@ -3955,7 +3955,7 @@
       "type": "library",
       "name": "https-proxy-agent",
       "version": "7.0.6",
-      "bom-ref": "helios-console@0.4.0|https-proxy-agent@7.0.6",
+      "bom-ref": "helios-console@0.5.0|https-proxy-agent@7.0.6",
       "licenses": [
         {
           "license": {
@@ -3993,7 +3993,7 @@
       "type": "library",
       "name": "index-to-position",
       "version": "1.2.0",
-      "bom-ref": "helios-console@0.4.0|index-to-position@1.2.0",
+      "bom-ref": "helios-console@0.5.0|index-to-position@1.2.0",
       "licenses": [
         {
           "license": {
@@ -4031,7 +4031,7 @@
       "type": "library",
       "name": "isbot",
       "version": "5.2.8",
-      "bom-ref": "helios-console@0.4.0|isbot@5.2.8",
+      "bom-ref": "helios-console@0.5.0|isbot@5.2.8",
       "licenses": [
         {
           "license": {
@@ -4065,7 +4065,7 @@
       "type": "library",
       "name": "jiti",
       "version": "2.7.0",
-      "bom-ref": "helios-console@0.4.0|jiti@2.7.0",
+      "bom-ref": "helios-console@0.5.0|jiti@2.7.0",
       "licenses": [
         {
           "license": {
@@ -4103,7 +4103,7 @@
       "type": "library",
       "name": "js-levenshtein",
       "version": "1.1.6",
-      "bom-ref": "helios-console@0.4.0|js-levenshtein@1.1.6",
+      "bom-ref": "helios-console@0.5.0|js-levenshtein@1.1.6",
       "licenses": [
         {
           "license": {
@@ -4141,7 +4141,7 @@
       "type": "library",
       "name": "js-tokens",
       "version": "4.0.0",
-      "bom-ref": "helios-console@0.4.0|js-tokens@4.0.0",
+      "bom-ref": "helios-console@0.5.0|js-tokens@4.0.0",
       "purl": "pkg:npm/js-tokens@4.0.0",
       "externalReferences": [
         {
@@ -4171,7 +4171,7 @@
       "type": "library",
       "name": "js-yaml",
       "version": "4.3.2",
-      "bom-ref": "helios-console@0.4.0|js-yaml@4.3.2",
+      "bom-ref": "helios-console@0.5.0|js-yaml@4.3.2",
       "licenses": [
         {
           "license": {
@@ -4209,7 +4209,7 @@
       "type": "library",
       "name": "jsesc",
       "version": "3.1.0",
-      "bom-ref": "helios-console@0.4.0|jsesc@3.1.0",
+      "bom-ref": "helios-console@0.5.0|jsesc@3.1.0",
       "licenses": [
         {
           "license": {
@@ -4247,7 +4247,7 @@
       "type": "library",
       "name": "json-schema-traverse",
       "version": "1.0.0",
-      "bom-ref": "helios-console@0.4.0|json-schema-traverse@1.0.0",
+      "bom-ref": "helios-console@0.5.0|json-schema-traverse@1.0.0",
       "licenses": [
         {
           "license": {
@@ -4285,7 +4285,7 @@
       "type": "library",
       "name": "json5",
       "version": "2.2.3",
-      "bom-ref": "helios-console@0.4.0|json5@2.2.3",
+      "bom-ref": "helios-console@0.5.0|json5@2.2.3",
       "purl": "pkg:npm/json5@2.2.3",
       "externalReferences": [
         {
@@ -4315,7 +4315,7 @@
       "type": "library",
       "name": "lightningcss-android-arm64",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-android-arm64@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-android-arm64@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4354,7 +4354,7 @@
       "type": "library",
       "name": "lightningcss-darwin-arm64",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-darwin-arm64@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-darwin-arm64@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4393,7 +4393,7 @@
       "type": "library",
       "name": "lightningcss-darwin-x64",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-darwin-x64@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-darwin-x64@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4432,7 +4432,7 @@
       "type": "library",
       "name": "lightningcss-freebsd-x64",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-freebsd-x64@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-freebsd-x64@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4471,7 +4471,7 @@
       "type": "library",
       "name": "lightningcss-linux-arm-gnueabihf",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-linux-arm-gnueabihf@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-linux-arm-gnueabihf@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4510,7 +4510,7 @@
       "type": "library",
       "name": "lightningcss-linux-arm64-gnu",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-linux-arm64-gnu@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-linux-arm64-gnu@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4549,7 +4549,7 @@
       "type": "library",
       "name": "lightningcss-linux-arm64-musl",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-linux-arm64-musl@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-linux-arm64-musl@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4588,7 +4588,7 @@
       "type": "library",
       "name": "lightningcss-linux-x64-gnu",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-linux-x64-gnu@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-linux-x64-gnu@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4627,7 +4627,7 @@
       "type": "library",
       "name": "lightningcss-linux-x64-musl",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-linux-x64-musl@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-linux-x64-musl@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4666,7 +4666,7 @@
       "type": "library",
       "name": "lightningcss-win32-arm64-msvc",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-win32-arm64-msvc@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-win32-arm64-msvc@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4705,7 +4705,7 @@
       "type": "library",
       "name": "lightningcss-win32-x64-msvc",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss-win32-x64-msvc@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss-win32-x64-msvc@1.33.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4744,7 +4744,7 @@
       "type": "library",
       "name": "lightningcss",
       "version": "1.33.0",
-      "bom-ref": "helios-console@0.4.0|lightningcss@1.33.0",
+      "bom-ref": "helios-console@0.5.0|lightningcss@1.33.0",
       "licenses": [
         {
           "license": {
@@ -4782,7 +4782,7 @@
       "type": "library",
       "name": "lodash",
       "version": "4.18.1",
-      "bom-ref": "helios-console@0.4.0|lodash@4.18.1",
+      "bom-ref": "helios-console@0.5.0|lodash@4.18.1",
       "licenses": [
         {
           "license": {
@@ -4820,7 +4820,7 @@
       "type": "library",
       "name": "lru-cache",
       "version": "5.1.1",
-      "bom-ref": "helios-console@0.4.0|lru-cache@5.1.1",
+      "bom-ref": "helios-console@0.5.0|lru-cache@5.1.1",
       "licenses": [
         {
           "license": {
@@ -4858,7 +4858,7 @@
       "type": "library",
       "name": "magic-string",
       "version": "1.4.5",
-      "bom-ref": "helios-console@0.4.0|magic-string@1.4.5",
+      "bom-ref": "helios-console@0.5.0|magic-string@1.4.5",
       "licenses": [
         {
           "license": {
@@ -4896,7 +4896,7 @@
       "type": "library",
       "name": "minimatch",
       "version": "5.1.9",
-      "bom-ref": "helios-console@0.4.0|minimatch@5.1.9",
+      "bom-ref": "helios-console@0.5.0|minimatch@5.1.9",
       "licenses": [
         {
           "license": {
@@ -4934,7 +4934,7 @@
       "type": "library",
       "name": "ms",
       "version": "2.1.3",
-      "bom-ref": "helios-console@0.4.0|ms@2.1.3",
+      "bom-ref": "helios-console@0.5.0|ms@2.1.3",
       "purl": "pkg:npm/ms@2.1.3",
       "externalReferences": [
         {
@@ -4964,7 +4964,7 @@
       "type": "library",
       "name": "nanoid",
       "version": "3.3.20",
-      "bom-ref": "helios-console@0.4.0|nanoid@3.3.20",
+      "bom-ref": "helios-console@0.5.0|nanoid@3.3.20",
       "licenses": [
         {
           "license": {
@@ -5002,7 +5002,7 @@
       "type": "library",
       "name": "napi-windows-process-start-time",
       "version": "0.1.0",
-      "bom-ref": "helios-console@0.4.0|napi-windows-process-start-time@0.1.0",
+      "bom-ref": "helios-console@0.5.0|napi-windows-process-start-time@0.1.0",
       "scope": "optional",
       "licenses": [
         {
@@ -5041,7 +5041,7 @@
       "type": "library",
       "name": "node-releases",
       "version": "2.0.66",
-      "bom-ref": "helios-console@0.4.0|node-releases@2.0.66",
+      "bom-ref": "helios-console@0.5.0|node-releases@2.0.66",
       "licenses": [
         {
           "license": {
@@ -5079,7 +5079,7 @@
       "type": "library",
       "name": "openapi-typescript",
       "version": "7.13.0",
-      "bom-ref": "helios-console@0.4.0|openapi-typescript@7.13.0",
+      "bom-ref": "helios-console@0.5.0|openapi-typescript@7.13.0",
       "licenses": [
         {
           "license": {
@@ -5117,7 +5117,7 @@
       "type": "library",
       "name": "p-map",
       "version": "7.0.4",
-      "bom-ref": "helios-console@0.4.0|p-map@7.0.4",
+      "bom-ref": "helios-console@0.5.0|p-map@7.0.4",
       "purl": "pkg:npm/p-map@7.0.4",
       "externalReferences": [
         {
@@ -5147,7 +5147,7 @@
       "type": "library",
       "name": "parse-json",
       "version": "8.3.0",
-      "bom-ref": "helios-console@0.4.0|parse-json@8.3.0",
+      "bom-ref": "helios-console@0.5.0|parse-json@8.3.0",
       "licenses": [
         {
           "license": {
@@ -5185,7 +5185,7 @@
       "type": "library",
       "name": "pathe",
       "version": "2.0.3",
-      "bom-ref": "helios-console@0.4.0|pathe@2.0.3",
+      "bom-ref": "helios-console@0.5.0|pathe@2.0.3",
       "licenses": [
         {
           "license": {
@@ -5223,7 +5223,7 @@
       "type": "library",
       "name": "picocolors",
       "version": "1.1.1",
-      "bom-ref": "helios-console@0.4.0|picocolors@1.1.1",
+      "bom-ref": "helios-console@0.5.0|picocolors@1.1.1",
       "purl": "pkg:npm/picocolors@1.1.1",
       "externalReferences": [
         {
@@ -5253,7 +5253,7 @@
       "type": "library",
       "name": "picomatch",
       "version": "4.0.7",
-      "bom-ref": "helios-console@0.4.0|picomatch@4.0.7",
+      "bom-ref": "helios-console@0.5.0|picomatch@4.0.7",
       "licenses": [
         {
           "license": {
@@ -5291,7 +5291,7 @@
       "type": "library",
       "name": "pkg-types",
       "version": "2.4.0",
-      "bom-ref": "helios-console@0.4.0|pkg-types@2.4.0",
+      "bom-ref": "helios-console@0.5.0|pkg-types@2.4.0",
       "licenses": [
         {
           "license": {
@@ -5329,7 +5329,7 @@
       "type": "library",
       "name": "pluralize",
       "version": "8.0.0",
-      "bom-ref": "helios-console@0.4.0|pluralize@8.0.0",
+      "bom-ref": "helios-console@0.5.0|pluralize@8.0.0",
       "licenses": [
         {
           "license": {
@@ -5367,7 +5367,7 @@
       "type": "library",
       "name": "postcss",
       "version": "8.5.35",
-      "bom-ref": "helios-console@0.4.0|postcss@8.5.35",
+      "bom-ref": "helios-console@0.5.0|postcss@8.5.35",
       "licenses": [
         {
           "license": {
@@ -5405,7 +5405,7 @@
       "type": "library",
       "name": "react-dom",
       "version": "19.3.1",
-      "bom-ref": "helios-console@0.4.0|react-dom@19.3.1",
+      "bom-ref": "helios-console@0.5.0|react-dom@19.3.1",
       "licenses": [
         {
           "license": {
@@ -5439,7 +5439,7 @@
       "type": "library",
       "name": "react-refresh",
       "version": "0.18.0",
-      "bom-ref": "helios-console@0.4.0|react-refresh@0.18.0",
+      "bom-ref": "helios-console@0.5.0|react-refresh@0.18.0",
       "licenses": [
         {
           "license": {
@@ -5477,7 +5477,7 @@
       "type": "library",
       "name": "react-router",
       "version": "8.5.5",
-      "bom-ref": "helios-console@0.4.0|react-router@8.5.5",
+      "bom-ref": "helios-console@0.5.0|react-router@8.5.5",
       "licenses": [
         {
           "license": {
@@ -5511,7 +5511,7 @@
       "type": "library",
       "name": "react",
       "version": "19.3.1",
-      "bom-ref": "helios-console@0.4.0|react@19.3.1",
+      "bom-ref": "helios-console@0.5.0|react@19.3.1",
       "licenses": [
         {
           "license": {
@@ -5545,7 +5545,7 @@
       "type": "library",
       "name": "readdirp",
       "version": "5.1.1",
-      "bom-ref": "helios-console@0.4.0|readdirp@5.1.1",
+      "bom-ref": "helios-console@0.5.0|readdirp@5.1.1",
       "licenses": [
         {
           "license": {
@@ -5583,7 +5583,7 @@
       "type": "library",
       "name": "require-from-string",
       "version": "2.0.2",
-      "bom-ref": "helios-console@0.4.0|require-from-string@2.0.2",
+      "bom-ref": "helios-console@0.5.0|require-from-string@2.0.2",
       "licenses": [
         {
           "license": {
@@ -5621,7 +5621,7 @@
       "type": "library",
       "name": "rolldown",
       "version": "1.6.0",
-      "bom-ref": "helios-console@0.4.0|rolldown@1.6.0",
+      "bom-ref": "helios-console@0.5.0|rolldown@1.6.0",
       "licenses": [
         {
           "license": {
@@ -5659,7 +5659,7 @@
       "type": "library",
       "name": "scheduler",
       "version": "0.28.0",
-      "bom-ref": "helios-console@0.4.0|scheduler@0.28.0",
+      "bom-ref": "helios-console@0.5.0|scheduler@0.28.0",
       "licenses": [
         {
           "license": {
@@ -5693,7 +5693,7 @@
       "type": "library",
       "name": "semver",
       "version": "7.8.6",
-      "bom-ref": "helios-console@0.4.0|semver@7.8.6",
+      "bom-ref": "helios-console@0.5.0|semver@7.8.6",
       "licenses": [
         {
           "license": {
@@ -5731,7 +5731,7 @@
       "type": "library",
       "name": "signal-exit",
       "version": "4.1.0",
-      "bom-ref": "helios-console@0.4.0|signal-exit@4.1.0",
+      "bom-ref": "helios-console@0.5.0|signal-exit@4.1.0",
       "licenses": [
         {
           "license": {
@@ -5769,7 +5769,7 @@
       "type": "library",
       "name": "source-map-js",
       "version": "1.3.0",
-      "bom-ref": "helios-console@0.4.0|source-map-js@1.3.0",
+      "bom-ref": "helios-console@0.5.0|source-map-js@1.3.0",
       "licenses": [
         {
           "license": {
@@ -5807,7 +5807,7 @@
       "type": "library",
       "name": "supports-color",
       "version": "10.2.2",
-      "bom-ref": "helios-console@0.4.0|supports-color@10.2.2",
+      "bom-ref": "helios-console@0.5.0|supports-color@10.2.2",
       "licenses": [
         {
           "license": {
@@ -5845,7 +5845,7 @@
       "type": "library",
       "name": "tailwindcss",
       "version": "4.3.5",
-      "bom-ref": "helios-console@0.4.0|tailwindcss@4.3.5",
+      "bom-ref": "helios-console@0.5.0|tailwindcss@4.3.5",
       "licenses": [
         {
           "license": {
@@ -5883,7 +5883,7 @@
       "type": "library",
       "name": "tapable",
       "version": "2.3.4",
-      "bom-ref": "helios-console@0.4.0|tapable@2.3.4",
+      "bom-ref": "helios-console@0.5.0|tapable@2.3.4",
       "licenses": [
         {
           "license": {
@@ -5921,7 +5921,7 @@
       "type": "library",
       "name": "tinyglobby",
       "version": "0.2.17",
-      "bom-ref": "helios-console@0.4.0|tinyglobby@0.2.17",
+      "bom-ref": "helios-console@0.5.0|tinyglobby@0.2.17",
       "licenses": [
         {
           "license": {
@@ -5959,7 +5959,7 @@
       "type": "library",
       "name": "type-fest",
       "version": "4.41.0",
-      "bom-ref": "helios-console@0.4.0|type-fest@4.41.0",
+      "bom-ref": "helios-console@0.5.0|type-fest@4.41.0",
       "licenses": [
         {
           "expression": "(MIT OR CC0-1.0)",
@@ -5995,7 +5995,7 @@
       "type": "library",
       "name": "typescript",
       "version": "5.9.3",
-      "bom-ref": "helios-console@0.4.0|typescript@5.9.3",
+      "bom-ref": "helios-console@0.5.0|typescript@5.9.3",
       "purl": "pkg:npm/typescript@5.9.3",
       "externalReferences": [
         {
@@ -6025,7 +6025,7 @@
       "type": "library",
       "name": "undici-types",
       "version": "8.9.0",
-      "bom-ref": "helios-console@0.4.0|undici-types@8.9.0",
+      "bom-ref": "helios-console@0.5.0|undici-types@8.9.0",
       "licenses": [
         {
           "license": {
@@ -6063,7 +6063,7 @@
       "type": "library",
       "name": "update-browserslist-db",
       "version": "1.4.0",
-      "bom-ref": "helios-console@0.4.0|update-browserslist-db@1.4.0",
+      "bom-ref": "helios-console@0.5.0|update-browserslist-db@1.4.0",
       "licenses": [
         {
           "license": {
@@ -6101,7 +6101,7 @@
       "type": "library",
       "name": "uplot",
       "version": "1.6.32",
-      "bom-ref": "helios-console@0.4.0|uplot@1.6.32",
+      "bom-ref": "helios-console@0.5.0|uplot@1.6.32",
       "licenses": [
         {
           "license": {
@@ -6135,7 +6135,7 @@
       "type": "library",
       "name": "uri-js-replace",
       "version": "1.0.3",
-      "bom-ref": "helios-console@0.4.0|uri-js-replace@1.0.3",
+      "bom-ref": "helios-console@0.5.0|uri-js-replace@1.0.3",
       "licenses": [
         {
           "license": {
@@ -6173,7 +6173,7 @@
       "type": "library",
       "name": "valibot",
       "version": "1.5.0",
-      "bom-ref": "helios-console@0.4.0|valibot@1.5.0",
+      "bom-ref": "helios-console@0.5.0|valibot@1.5.0",
       "licenses": [
         {
           "license": {
@@ -6211,7 +6211,7 @@
       "type": "library",
       "name": "vite",
       "version": "8.4.6",
-      "bom-ref": "helios-console@0.4.0|vite@8.4.6",
+      "bom-ref": "helios-console@0.5.0|vite@8.4.6",
       "licenses": [
         {
           "license": {
@@ -6249,7 +6249,7 @@
       "type": "library",
       "name": "yallist",
       "version": "3.1.1",
-      "bom-ref": "helios-console@0.4.0|yallist@3.1.1",
+      "bom-ref": "helios-console@0.5.0|yallist@3.1.1",
       "licenses": [
         {
           "license": {
@@ -6287,7 +6287,7 @@
       "type": "library",
       "name": "yaml-ast-parser",
       "version": "0.0.43",
-      "bom-ref": "helios-console@0.4.0|yaml-ast-parser@0.0.43",
+      "bom-ref": "helios-console@0.5.0|yaml-ast-parser@0.0.43",
       "licenses": [
         {
           "license": {
@@ -6325,7 +6325,7 @@
       "type": "library",
       "name": "yargs-parser",
       "version": "21.1.1",
-      "bom-ref": "helios-console@0.4.0|yargs-parser@21.1.1",
+      "bom-ref": "helios-console@0.5.0|yargs-parser@21.1.1",
       "licenses": [
         {
           "license": {
@@ -6362,864 +6362,864 @@
   ],
   "dependencies": [
     {
-      "ref": "helios-console@0.4.0",
+      "ref": "helios-console@0.5.0",
       "dependsOn": [
-        "helios-console@0.4.0|@react-router/dev@8.5.5",
-        "helios-console@0.4.0|@react-router/node@8.5.5",
-        "helios-console@0.4.0|@tailwindcss/vite@4.3.5",
-        "helios-console@0.4.0|@types/node@26.6.12",
-        "helios-console@0.4.0|@types/react-dom@19.3.0",
-        "helios-console@0.4.0|@types/react@19.3.4",
-        "helios-console@0.4.0|isbot@5.2.8",
-        "helios-console@0.4.0|openapi-typescript@7.13.0",
-        "helios-console@0.4.0|react-dom@19.3.1",
-        "helios-console@0.4.0|react-router@8.5.5",
-        "helios-console@0.4.0|react@19.3.1",
-        "helios-console@0.4.0|tailwindcss@4.3.5",
-        "helios-console@0.4.0|typescript@5.9.3",
-        "helios-console@0.4.0|uplot@1.6.32",
-        "helios-console@0.4.0|vite@8.4.6"
+        "helios-console@0.5.0|@react-router/dev@8.5.5",
+        "helios-console@0.5.0|@react-router/node@8.5.5",
+        "helios-console@0.5.0|@tailwindcss/vite@4.3.5",
+        "helios-console@0.5.0|@types/node@26.6.12",
+        "helios-console@0.5.0|@types/react-dom@19.3.0",
+        "helios-console@0.5.0|@types/react@19.3.4",
+        "helios-console@0.5.0|isbot@5.2.8",
+        "helios-console@0.5.0|openapi-typescript@7.13.0",
+        "helios-console@0.5.0|react-dom@19.3.1",
+        "helios-console@0.5.0|react-router@8.5.5",
+        "helios-console@0.5.0|react@19.3.1",
+        "helios-console@0.5.0|tailwindcss@4.3.5",
+        "helios-console@0.5.0|typescript@5.9.3",
+        "helios-console@0.5.0|uplot@1.6.32",
+        "helios-console@0.5.0|vite@8.4.6"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/code-frame@7.29.7",
+      "ref": "helios-console@0.5.0|@babel/code-frame@7.29.7",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/helper-validator-identifier@7.29.7",
-        "helios-console@0.4.0|js-tokens@4.0.0",
-        "helios-console@0.4.0|picocolors@1.1.1"
+        "helios-console@0.5.0|@babel/helper-validator-identifier@7.29.7",
+        "helios-console@0.5.0|js-tokens@4.0.0",
+        "helios-console@0.5.0|picocolors@1.1.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/compat-data@7.29.7"
+      "ref": "helios-console@0.5.0|@babel/compat-data@7.29.7"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/core@7.29.16",
+      "ref": "helios-console@0.5.0|@babel/core@7.29.16",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/code-frame@7.29.7",
-        "helios-console@0.4.0|@babel/core@7.29.16|semver@6.3.2",
-        "helios-console@0.4.0|@babel/generator@7.29.16",
-        "helios-console@0.4.0|@babel/helper-compilation-targets@7.29.13",
-        "helios-console@0.4.0|@babel/helper-module-transforms@7.29.16",
-        "helios-console@0.4.0|@babel/helpers@7.29.16",
-        "helios-console@0.4.0|@babel/parser@7.29.15",
-        "helios-console@0.4.0|@babel/template@7.29.7",
-        "helios-console@0.4.0|@babel/traverse@7.29.16",
-        "helios-console@0.4.0|@babel/types@7.29.15",
-        "helios-console@0.4.0|@jridgewell/remapping@2.3.5",
-        "helios-console@0.4.0|convert-source-map@2.0.0",
-        "helios-console@0.4.0|debug@4.4.3",
-        "helios-console@0.4.0|gensync@1.0.0-beta.2",
-        "helios-console@0.4.0|json5@2.2.3"
+        "helios-console@0.5.0|@babel/code-frame@7.29.7",
+        "helios-console@0.5.0|@babel/core@7.29.16|semver@6.3.2",
+        "helios-console@0.5.0|@babel/generator@7.29.16",
+        "helios-console@0.5.0|@babel/helper-compilation-targets@7.29.13",
+        "helios-console@0.5.0|@babel/helper-module-transforms@7.29.16",
+        "helios-console@0.5.0|@babel/helpers@7.29.16",
+        "helios-console@0.5.0|@babel/parser@7.29.15",
+        "helios-console@0.5.0|@babel/template@7.29.7",
+        "helios-console@0.5.0|@babel/traverse@7.29.16",
+        "helios-console@0.5.0|@babel/types@7.29.15",
+        "helios-console@0.5.0|@jridgewell/remapping@2.3.5",
+        "helios-console@0.5.0|convert-source-map@2.0.0",
+        "helios-console@0.5.0|debug@4.4.3",
+        "helios-console@0.5.0|gensync@1.0.0-beta.2",
+        "helios-console@0.5.0|json5@2.2.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/core@7.29.16|semver@6.3.2"
+      "ref": "helios-console@0.5.0|@babel/core@7.29.16|semver@6.3.2"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/generator@7.29.16",
+      "ref": "helios-console@0.5.0|@babel/generator@7.29.16",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/parser@7.29.15",
-        "helios-console@0.4.0|@babel/types@7.29.15",
-        "helios-console@0.4.0|@jridgewell/gen-mapping@0.3.13",
-        "helios-console@0.4.0|@jridgewell/trace-mapping@0.3.31",
-        "helios-console@0.4.0|jsesc@3.1.0"
+        "helios-console@0.5.0|@babel/parser@7.29.15",
+        "helios-console@0.5.0|@babel/types@7.29.15",
+        "helios-console@0.5.0|@jridgewell/gen-mapping@0.3.13",
+        "helios-console@0.5.0|@jridgewell/trace-mapping@0.3.31",
+        "helios-console@0.5.0|jsesc@3.1.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-compilation-targets@7.29.13",
+      "ref": "helios-console@0.5.0|@babel/helper-compilation-targets@7.29.13",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/compat-data@7.29.7",
-        "helios-console@0.4.0|@babel/helper-compilation-targets@7.29.13|semver@6.3.2",
-        "helios-console@0.4.0|@babel/helper-validator-option@7.29.7",
-        "helios-console@0.4.0|browserslist@4.29.6",
-        "helios-console@0.4.0|lru-cache@5.1.1"
+        "helios-console@0.5.0|@babel/compat-data@7.29.7",
+        "helios-console@0.5.0|@babel/helper-compilation-targets@7.29.13|semver@6.3.2",
+        "helios-console@0.5.0|@babel/helper-validator-option@7.29.7",
+        "helios-console@0.5.0|browserslist@4.29.6",
+        "helios-console@0.5.0|lru-cache@5.1.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-compilation-targets@7.29.13|semver@6.3.2"
+      "ref": "helios-console@0.5.0|@babel/helper-compilation-targets@7.29.13|semver@6.3.2"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-globals@7.29.7"
+      "ref": "helios-console@0.5.0|@babel/helper-globals@7.29.7"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-module-imports@7.29.7",
+      "ref": "helios-console@0.5.0|@babel/helper-module-imports@7.29.7",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/traverse@7.29.16",
-        "helios-console@0.4.0|@babel/types@7.29.15"
+        "helios-console@0.5.0|@babel/traverse@7.29.16",
+        "helios-console@0.5.0|@babel/types@7.29.15"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-module-transforms@7.29.16",
+      "ref": "helios-console@0.5.0|@babel/helper-module-transforms@7.29.16",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/core@7.29.16",
-        "helios-console@0.4.0|@babel/helper-module-imports@7.29.7",
-        "helios-console@0.4.0|@babel/helper-validator-identifier@7.29.7",
-        "helios-console@0.4.0|@babel/traverse@7.29.16"
+        "helios-console@0.5.0|@babel/core@7.29.16",
+        "helios-console@0.5.0|@babel/helper-module-imports@7.29.7",
+        "helios-console@0.5.0|@babel/helper-validator-identifier@7.29.7",
+        "helios-console@0.5.0|@babel/traverse@7.29.16"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-string-parser@7.29.15"
+      "ref": "helios-console@0.5.0|@babel/helper-string-parser@7.29.15"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-validator-identifier@7.29.7"
+      "ref": "helios-console@0.5.0|@babel/helper-validator-identifier@7.29.7"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helper-validator-option@7.29.7"
+      "ref": "helios-console@0.5.0|@babel/helper-validator-option@7.29.7"
     },
     {
-      "ref": "helios-console@0.4.0|@babel/helpers@7.29.16",
+      "ref": "helios-console@0.5.0|@babel/helpers@7.29.16",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/template@7.29.7",
-        "helios-console@0.4.0|@babel/types@7.29.15"
+        "helios-console@0.5.0|@babel/template@7.29.7",
+        "helios-console@0.5.0|@babel/types@7.29.15"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/parser@7.29.15",
+      "ref": "helios-console@0.5.0|@babel/parser@7.29.15",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/types@7.29.15"
+        "helios-console@0.5.0|@babel/types@7.29.15"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/template@7.29.7",
+      "ref": "helios-console@0.5.0|@babel/template@7.29.7",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/code-frame@7.29.7",
-        "helios-console@0.4.0|@babel/parser@7.29.15",
-        "helios-console@0.4.0|@babel/types@7.29.15"
+        "helios-console@0.5.0|@babel/code-frame@7.29.7",
+        "helios-console@0.5.0|@babel/parser@7.29.15",
+        "helios-console@0.5.0|@babel/types@7.29.15"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/traverse@7.29.16",
+      "ref": "helios-console@0.5.0|@babel/traverse@7.29.16",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/code-frame@7.29.7",
-        "helios-console@0.4.0|@babel/generator@7.29.16",
-        "helios-console@0.4.0|@babel/helper-globals@7.29.7",
-        "helios-console@0.4.0|@babel/parser@7.29.15",
-        "helios-console@0.4.0|@babel/template@7.29.7",
-        "helios-console@0.4.0|@babel/types@7.29.15",
-        "helios-console@0.4.0|debug@4.4.3"
+        "helios-console@0.5.0|@babel/code-frame@7.29.7",
+        "helios-console@0.5.0|@babel/generator@7.29.16",
+        "helios-console@0.5.0|@babel/helper-globals@7.29.7",
+        "helios-console@0.5.0|@babel/parser@7.29.15",
+        "helios-console@0.5.0|@babel/template@7.29.7",
+        "helios-console@0.5.0|@babel/types@7.29.15",
+        "helios-console@0.5.0|debug@4.4.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@babel/types@7.29.15",
+      "ref": "helios-console@0.5.0|@babel/types@7.29.15",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/helper-string-parser@7.29.15",
-        "helios-console@0.4.0|@babel/helper-validator-identifier@7.29.7"
+        "helios-console@0.5.0|@babel/helper-string-parser@7.29.15",
+        "helios-console@0.5.0|@babel/helper-validator-identifier@7.29.7"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@jridgewell/gen-mapping@0.3.13",
+      "ref": "helios-console@0.5.0|@jridgewell/gen-mapping@0.3.13",
       "dependsOn": [
-        "helios-console@0.4.0|@jridgewell/sourcemap-codec@1.6.0",
-        "helios-console@0.4.0|@jridgewell/trace-mapping@0.3.31"
+        "helios-console@0.5.0|@jridgewell/sourcemap-codec@1.6.0",
+        "helios-console@0.5.0|@jridgewell/trace-mapping@0.3.31"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@jridgewell/remapping@2.3.5",
+      "ref": "helios-console@0.5.0|@jridgewell/remapping@2.3.5",
       "dependsOn": [
-        "helios-console@0.4.0|@jridgewell/gen-mapping@0.3.13",
-        "helios-console@0.4.0|@jridgewell/trace-mapping@0.3.31"
+        "helios-console@0.5.0|@jridgewell/gen-mapping@0.3.13",
+        "helios-console@0.5.0|@jridgewell/trace-mapping@0.3.31"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@jridgewell/resolve-uri@3.1.2"
+      "ref": "helios-console@0.5.0|@jridgewell/resolve-uri@3.1.2"
     },
     {
-      "ref": "helios-console@0.4.0|@jridgewell/sourcemap-codec@1.6.0"
+      "ref": "helios-console@0.5.0|@jridgewell/sourcemap-codec@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@jridgewell/trace-mapping@0.3.31",
+      "ref": "helios-console@0.5.0|@jridgewell/trace-mapping@0.3.31",
       "dependsOn": [
-        "helios-console@0.4.0|@jridgewell/resolve-uri@3.1.2",
-        "helios-console@0.4.0|@jridgewell/sourcemap-codec@1.6.0"
+        "helios-console@0.5.0|@jridgewell/resolve-uri@3.1.2",
+        "helios-console@0.5.0|@jridgewell/sourcemap-codec@1.6.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@oxc-project/types@0.164.0"
+      "ref": "helios-console@0.5.0|@oxc-project/types@0.164.0"
     },
     {
-      "ref": "helios-console@0.4.0|@react-router/dev@8.5.5",
+      "ref": "helios-console@0.5.0|@react-router/dev@8.5.5",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/core@7.29.16",
-        "helios-console@0.4.0|@babel/generator@7.29.16",
-        "helios-console@0.4.0|@babel/parser@7.29.15",
-        "helios-console@0.4.0|@babel/traverse@7.29.16",
-        "helios-console@0.4.0|@babel/types@7.29.15",
-        "helios-console@0.4.0|@react-router/dev@8.5.5|es-module-lexer@2.3.2",
-        "helios-console@0.4.0|@react-router/node@8.5.5",
-        "helios-console@0.4.0|@remix-run/node-fetch-server@1.2.0",
-        "helios-console@0.4.0|babel-dead-code-elimination@1.0.12",
-        "helios-console@0.4.0|chokidar@5.0.0",
-        "helios-console@0.4.0|dedent@1.7.2",
-        "helios-console@0.4.0|exit-hook@5.1.0",
-        "helios-console@0.4.0|isbot@5.2.8",
-        "helios-console@0.4.0|jsesc@3.1.0",
-        "helios-console@0.4.0|lodash@4.18.1",
-        "helios-console@0.4.0|p-map@7.0.4",
-        "helios-console@0.4.0|pathe@2.0.3",
-        "helios-console@0.4.0|picocolors@1.1.1",
-        "helios-console@0.4.0|pkg-types@2.4.0",
-        "helios-console@0.4.0|react-refresh@0.18.0",
-        "helios-console@0.4.0|react-router@8.5.5",
-        "helios-console@0.4.0|semver@7.8.6",
-        "helios-console@0.4.0|signal-exit@4.1.0",
-        "helios-console@0.4.0|tinyglobby@0.2.17",
-        "helios-console@0.4.0|typescript@5.9.3",
-        "helios-console@0.4.0|valibot@1.5.0",
-        "helios-console@0.4.0|vite@8.4.6"
+        "helios-console@0.5.0|@babel/core@7.29.16",
+        "helios-console@0.5.0|@babel/generator@7.29.16",
+        "helios-console@0.5.0|@babel/parser@7.29.15",
+        "helios-console@0.5.0|@babel/traverse@7.29.16",
+        "helios-console@0.5.0|@babel/types@7.29.15",
+        "helios-console@0.5.0|@react-router/dev@8.5.5|es-module-lexer@2.3.2",
+        "helios-console@0.5.0|@react-router/node@8.5.5",
+        "helios-console@0.5.0|@remix-run/node-fetch-server@1.2.0",
+        "helios-console@0.5.0|babel-dead-code-elimination@1.0.12",
+        "helios-console@0.5.0|chokidar@5.0.0",
+        "helios-console@0.5.0|dedent@1.7.2",
+        "helios-console@0.5.0|exit-hook@5.1.0",
+        "helios-console@0.5.0|isbot@5.2.8",
+        "helios-console@0.5.0|jsesc@3.1.0",
+        "helios-console@0.5.0|lodash@4.18.1",
+        "helios-console@0.5.0|p-map@7.0.4",
+        "helios-console@0.5.0|pathe@2.0.3",
+        "helios-console@0.5.0|picocolors@1.1.1",
+        "helios-console@0.5.0|pkg-types@2.4.0",
+        "helios-console@0.5.0|react-refresh@0.18.0",
+        "helios-console@0.5.0|react-router@8.5.5",
+        "helios-console@0.5.0|semver@7.8.6",
+        "helios-console@0.5.0|signal-exit@4.1.0",
+        "helios-console@0.5.0|tinyglobby@0.2.17",
+        "helios-console@0.5.0|typescript@5.9.3",
+        "helios-console@0.5.0|valibot@1.5.0",
+        "helios-console@0.5.0|vite@8.4.6"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@react-router/dev@8.5.5|es-module-lexer@2.3.2"
+      "ref": "helios-console@0.5.0|@react-router/dev@8.5.5|es-module-lexer@2.3.2"
     },
     {
-      "ref": "helios-console@0.4.0|@react-router/node@8.5.5",
+      "ref": "helios-console@0.5.0|@react-router/node@8.5.5",
       "dependsOn": [
-        "helios-console@0.4.0|@remix-run/node-fetch-server@1.2.0",
-        "helios-console@0.4.0|react-router@8.5.5",
-        "helios-console@0.4.0|typescript@5.9.3"
+        "helios-console@0.5.0|@remix-run/node-fetch-server@1.2.0",
+        "helios-console@0.5.0|react-router@8.5.5",
+        "helios-console@0.5.0|typescript@5.9.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@redocly/ajv@8.11.2",
+      "ref": "helios-console@0.5.0|@redocly/ajv@8.11.2",
       "dependsOn": [
-        "helios-console@0.4.0|fast-deep-equal@3.1.3",
-        "helios-console@0.4.0|json-schema-traverse@1.0.0",
-        "helios-console@0.4.0|require-from-string@2.0.2",
-        "helios-console@0.4.0|uri-js-replace@1.0.3"
+        "helios-console@0.5.0|fast-deep-equal@3.1.3",
+        "helios-console@0.5.0|json-schema-traverse@1.0.0",
+        "helios-console@0.5.0|require-from-string@2.0.2",
+        "helios-console@0.5.0|uri-js-replace@1.0.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@redocly/config@0.22.0"
+      "ref": "helios-console@0.5.0|@redocly/config@0.22.0"
     },
     {
-      "ref": "helios-console@0.4.0|@redocly/openapi-core@1.34.24",
+      "ref": "helios-console@0.5.0|@redocly/openapi-core@1.34.24",
       "dependsOn": [
-        "helios-console@0.4.0|@redocly/ajv@8.11.2",
-        "helios-console@0.4.0|@redocly/config@0.22.0",
-        "helios-console@0.4.0|colorette@1.4.0",
-        "helios-console@0.4.0|https-proxy-agent@7.0.6",
-        "helios-console@0.4.0|js-levenshtein@1.1.6",
-        "helios-console@0.4.0|js-yaml@4.3.2",
-        "helios-console@0.4.0|minimatch@5.1.9",
-        "helios-console@0.4.0|pluralize@8.0.0",
-        "helios-console@0.4.0|yaml-ast-parser@0.0.43"
+        "helios-console@0.5.0|@redocly/ajv@8.11.2",
+        "helios-console@0.5.0|@redocly/config@0.22.0",
+        "helios-console@0.5.0|colorette@1.4.0",
+        "helios-console@0.5.0|https-proxy-agent@7.0.6",
+        "helios-console@0.5.0|js-levenshtein@1.1.6",
+        "helios-console@0.5.0|js-yaml@4.3.2",
+        "helios-console@0.5.0|minimatch@5.1.9",
+        "helios-console@0.5.0|pluralize@8.0.0",
+        "helios-console@0.5.0|yaml-ast-parser@0.0.43"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@remix-run/node-fetch-server@1.2.0"
+      "ref": "helios-console@0.5.0|@remix-run/node-fetch-server@1.2.0"
     },
     {
-      "ref": "helios-console@0.4.0|@remix-run/route-pattern@0.22.1"
+      "ref": "helios-console@0.5.0|@remix-run/route-pattern@0.22.1"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-android-arm-eabi@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-android-arm-eabi@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-android-arm64@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-android-arm64@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-darwin-arm64@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-darwin-arm64@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-darwin-x64@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-darwin-x64@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-freebsd-x64@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-freebsd-x64@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-arm-gnueabihf@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-arm-gnueabihf@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-arm64-gnu@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-arm64-gnu@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-arm64-musl@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-arm64-musl@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-ppc64-gnu@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-ppc64-gnu@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-s390x-gnu@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-s390x-gnu@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-x64-gnu@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-x64-gnu@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-linux-x64-musl@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-linux-x64-musl@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-openharmony-arm64@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-openharmony-arm64@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-wasm32-wasi@1.6.0",
+      "ref": "helios-console@0.5.0|@rolldown/binding-wasm32-wasi@1.6.0",
       "dependsOn": [
-        "helios-console@0.4.0|@oxc-project/types@0.164.0"
+        "helios-console@0.5.0|@oxc-project/types@0.164.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-win32-arm64-msvc@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-win32-arm64-msvc@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/binding-win32-x64-msvc@1.6.0"
+      "ref": "helios-console@0.5.0|@rolldown/binding-win32-x64-msvc@1.6.0"
     },
     {
-      "ref": "helios-console@0.4.0|@rolldown/pluginutils@1.1.2"
+      "ref": "helios-console@0.5.0|@rolldown/pluginutils@1.1.2"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/node@4.3.5",
+      "ref": "helios-console@0.5.0|@tailwindcss/node@4.3.5",
       "dependsOn": [
-        "helios-console@0.4.0|@jridgewell/remapping@2.3.5",
-        "helios-console@0.4.0|enhanced-resolve@5.27.0",
-        "helios-console@0.4.0|jiti@2.7.0",
-        "helios-console@0.4.0|lightningcss@1.33.0",
-        "helios-console@0.4.0|magic-string@1.4.5",
-        "helios-console@0.4.0|source-map-js@1.3.0",
-        "helios-console@0.4.0|tailwindcss@4.3.5"
+        "helios-console@0.5.0|@jridgewell/remapping@2.3.5",
+        "helios-console@0.5.0|enhanced-resolve@5.27.0",
+        "helios-console@0.5.0|jiti@2.7.0",
+        "helios-console@0.5.0|lightningcss@1.33.0",
+        "helios-console@0.5.0|magic-string@1.4.5",
+        "helios-console@0.5.0|source-map-js@1.3.0",
+        "helios-console@0.5.0|tailwindcss@4.3.5"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-android-arm64@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-android-arm64@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-darwin-arm64@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-darwin-arm64@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-darwin-x64@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-darwin-x64@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-freebsd-x64@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-freebsd-x64@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-arm64-gnu@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-arm64-gnu@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-arm64-musl@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-arm64-musl@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-x64-gnu@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-x64-gnu@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-linux-x64-musl@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-linux-x64-musl@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@napi-rs/wasm-runtime@1.2.2",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@napi-rs/wasm-runtime@1.2.2",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/wasi-threads@1.2.3",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@napi-rs/wasm-runtime@1.2.2",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@napi-rs/wasm-runtime@1.2.2",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3"
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/core@1.11.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@emnapi/runtime@1.11.3",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|@tybys/wasm-util@0.10.3",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5|tslib@2.8.1"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-win32-arm64-msvc@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-win32-arm64-msvc@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide-win32-x64-msvc@4.3.5"
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide-win32-x64-msvc@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/oxide@4.3.5",
+      "ref": "helios-console@0.5.0|@tailwindcss/oxide@4.3.5",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/oxide-android-arm64@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-darwin-arm64@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-darwin-x64@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-freebsd-x64@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-linux-arm64-gnu@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-linux-arm64-musl@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-linux-x64-gnu@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-linux-x64-musl@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-wasm32-wasi@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-win32-arm64-msvc@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide-win32-x64-msvc@4.3.5"
+        "helios-console@0.5.0|@tailwindcss/oxide-android-arm64@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-darwin-arm64@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-darwin-x64@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-freebsd-x64@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-linux-arm64-musl@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-linux-x64-gnu@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-linux-x64-musl@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-wasm32-wasi@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide-win32-x64-msvc@4.3.5"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@tailwindcss/vite@4.3.5",
+      "ref": "helios-console@0.5.0|@tailwindcss/vite@4.3.5",
       "dependsOn": [
-        "helios-console@0.4.0|@tailwindcss/node@4.3.5",
-        "helios-console@0.4.0|@tailwindcss/oxide@4.3.5",
-        "helios-console@0.4.0|tailwindcss@4.3.5",
-        "helios-console@0.4.0|vite@8.4.6"
+        "helios-console@0.5.0|@tailwindcss/node@4.3.5",
+        "helios-console@0.5.0|@tailwindcss/oxide@4.3.5",
+        "helios-console@0.5.0|tailwindcss@4.3.5",
+        "helios-console@0.5.0|vite@8.4.6"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@types/node@26.6.12",
+      "ref": "helios-console@0.5.0|@types/node@26.6.12",
       "dependsOn": [
-        "helios-console@0.4.0|undici-types@8.9.0"
+        "helios-console@0.5.0|undici-types@8.9.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@types/react-dom@19.3.0",
+      "ref": "helios-console@0.5.0|@types/react-dom@19.3.0",
       "dependsOn": [
-        "helios-console@0.4.0|@types/react@19.3.4"
+        "helios-console@0.5.0|@types/react@19.3.4"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|@types/react@19.3.4",
+      "ref": "helios-console@0.5.0|@types/react@19.3.4",
       "dependsOn": [
-        "helios-console@0.4.0|csstype@3.2.3"
+        "helios-console@0.5.0|csstype@3.2.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|agent-base@7.1.4"
+      "ref": "helios-console@0.5.0|agent-base@7.1.4"
     },
     {
-      "ref": "helios-console@0.4.0|ansi-colors@4.1.3"
+      "ref": "helios-console@0.5.0|ansi-colors@4.1.3"
     },
     {
-      "ref": "helios-console@0.4.0|argparse@2.0.1"
+      "ref": "helios-console@0.5.0|argparse@2.0.1"
     },
     {
-      "ref": "helios-console@0.4.0|babel-dead-code-elimination@1.0.12",
+      "ref": "helios-console@0.5.0|babel-dead-code-elimination@1.0.12",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/core@7.29.16",
-        "helios-console@0.4.0|@babel/parser@7.29.15",
-        "helios-console@0.4.0|@babel/traverse@7.29.16",
-        "helios-console@0.4.0|@babel/types@7.29.15"
+        "helios-console@0.5.0|@babel/core@7.29.16",
+        "helios-console@0.5.0|@babel/parser@7.29.15",
+        "helios-console@0.5.0|@babel/traverse@7.29.16",
+        "helios-console@0.5.0|@babel/types@7.29.15"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|balanced-match@1.0.2"
+      "ref": "helios-console@0.5.0|balanced-match@1.0.2"
     },
     {
-      "ref": "helios-console@0.4.0|baseline-browser-mapping@2.11.40"
+      "ref": "helios-console@0.5.0|baseline-browser-mapping@2.11.40"
     },
     {
-      "ref": "helios-console@0.4.0|brace-expansion@2.1.8",
+      "ref": "helios-console@0.5.0|brace-expansion@2.1.8",
       "dependsOn": [
-        "helios-console@0.4.0|balanced-match@1.0.2"
+        "helios-console@0.5.0|balanced-match@1.0.2"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|browserslist@4.29.6",
+      "ref": "helios-console@0.5.0|browserslist@4.29.6",
       "dependsOn": [
-        "helios-console@0.4.0|baseline-browser-mapping@2.11.40",
-        "helios-console@0.4.0|caniuse-lite@1.0.30001828",
-        "helios-console@0.4.0|electron-to-chromium@1.5.495",
-        "helios-console@0.4.0|node-releases@2.0.66",
-        "helios-console@0.4.0|update-browserslist-db@1.4.0"
+        "helios-console@0.5.0|baseline-browser-mapping@2.11.40",
+        "helios-console@0.5.0|caniuse-lite@1.0.30001828",
+        "helios-console@0.5.0|electron-to-chromium@1.5.495",
+        "helios-console@0.5.0|node-releases@2.0.66",
+        "helios-console@0.5.0|update-browserslist-db@1.4.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|caniuse-lite@1.0.30001828"
+      "ref": "helios-console@0.5.0|caniuse-lite@1.0.30001828"
     },
     {
-      "ref": "helios-console@0.4.0|change-case@5.4.4"
+      "ref": "helios-console@0.5.0|change-case@5.4.4"
     },
     {
-      "ref": "helios-console@0.4.0|chokidar@5.0.0",
+      "ref": "helios-console@0.5.0|chokidar@5.0.0",
       "dependsOn": [
-        "helios-console@0.4.0|readdirp@5.1.1"
+        "helios-console@0.5.0|readdirp@5.1.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|colorette@1.4.0"
+      "ref": "helios-console@0.5.0|colorette@1.4.0"
     },
     {
-      "ref": "helios-console@0.4.0|confbox@0.3.2"
+      "ref": "helios-console@0.5.0|confbox@0.3.2"
     },
     {
-      "ref": "helios-console@0.4.0|convert-source-map@2.0.0"
+      "ref": "helios-console@0.5.0|convert-source-map@2.0.0"
     },
     {
-      "ref": "helios-console@0.4.0|cookie-es@3.1.1"
+      "ref": "helios-console@0.5.0|cookie-es@3.1.1"
     },
     {
-      "ref": "helios-console@0.4.0|csstype@3.2.3"
+      "ref": "helios-console@0.5.0|csstype@3.2.3"
     },
     {
-      "ref": "helios-console@0.4.0|debug@4.4.3",
+      "ref": "helios-console@0.5.0|debug@4.4.3",
       "dependsOn": [
-        "helios-console@0.4.0|ms@2.1.3"
+        "helios-console@0.5.0|ms@2.1.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|dedent@1.7.2"
+      "ref": "helios-console@0.5.0|dedent@1.7.2"
     },
     {
-      "ref": "helios-console@0.4.0|detect-libc@2.1.2"
+      "ref": "helios-console@0.5.0|detect-libc@2.1.2"
     },
     {
-      "ref": "helios-console@0.4.0|electron-to-chromium@1.5.495"
+      "ref": "helios-console@0.5.0|electron-to-chromium@1.5.495"
     },
     {
-      "ref": "helios-console@0.4.0|enhanced-resolve@5.27.0",
+      "ref": "helios-console@0.5.0|enhanced-resolve@5.27.0",
       "dependsOn": [
-        "helios-console@0.4.0|graceful-fs@4.2.12",
-        "helios-console@0.4.0|tapable@2.3.4"
+        "helios-console@0.5.0|graceful-fs@4.2.12",
+        "helios-console@0.5.0|tapable@2.3.4"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|escalade@3.2.0"
+      "ref": "helios-console@0.5.0|escalade@3.2.0"
     },
     {
-      "ref": "helios-console@0.4.0|exit-hook@5.1.0"
+      "ref": "helios-console@0.5.0|exit-hook@5.1.0"
     },
     {
-      "ref": "helios-console@0.4.0|exsolve@1.3.1"
+      "ref": "helios-console@0.5.0|exsolve@1.3.1"
     },
     {
-      "ref": "helios-console@0.4.0|fast-deep-equal@3.1.3"
+      "ref": "helios-console@0.5.0|fast-deep-equal@3.1.3"
     },
     {
-      "ref": "helios-console@0.4.0|fdir@6.5.0",
+      "ref": "helios-console@0.5.0|fdir@6.5.0",
       "dependsOn": [
-        "helios-console@0.4.0|picomatch@4.0.7"
+        "helios-console@0.5.0|picomatch@4.0.7"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|fsevents@2.3.3"
+      "ref": "helios-console@0.5.0|fsevents@2.3.3"
     },
     {
-      "ref": "helios-console@0.4.0|gensync@1.0.0-beta.2"
+      "ref": "helios-console@0.5.0|gensync@1.0.0-beta.2"
     },
     {
-      "ref": "helios-console@0.4.0|graceful-fs@4.2.12"
+      "ref": "helios-console@0.5.0|graceful-fs@4.2.12"
     },
     {
-      "ref": "helios-console@0.4.0|https-proxy-agent@7.0.6",
+      "ref": "helios-console@0.5.0|https-proxy-agent@7.0.6",
       "dependsOn": [
-        "helios-console@0.4.0|agent-base@7.1.4",
-        "helios-console@0.4.0|debug@4.4.3"
+        "helios-console@0.5.0|agent-base@7.1.4",
+        "helios-console@0.5.0|debug@4.4.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|index-to-position@1.2.0"
+      "ref": "helios-console@0.5.0|index-to-position@1.2.0"
     },
     {
-      "ref": "helios-console@0.4.0|isbot@5.2.8"
+      "ref": "helios-console@0.5.0|isbot@5.2.8"
     },
     {
-      "ref": "helios-console@0.4.0|jiti@2.7.0"
+      "ref": "helios-console@0.5.0|jiti@2.7.0"
     },
     {
-      "ref": "helios-console@0.4.0|js-levenshtein@1.1.6"
+      "ref": "helios-console@0.5.0|js-levenshtein@1.1.6"
     },
     {
-      "ref": "helios-console@0.4.0|js-tokens@4.0.0"
+      "ref": "helios-console@0.5.0|js-tokens@4.0.0"
     },
     {
-      "ref": "helios-console@0.4.0|js-yaml@4.3.2",
+      "ref": "helios-console@0.5.0|js-yaml@4.3.2",
       "dependsOn": [
-        "helios-console@0.4.0|argparse@2.0.1"
+        "helios-console@0.5.0|argparse@2.0.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|jsesc@3.1.0"
+      "ref": "helios-console@0.5.0|jsesc@3.1.0"
     },
     {
-      "ref": "helios-console@0.4.0|json-schema-traverse@1.0.0"
+      "ref": "helios-console@0.5.0|json-schema-traverse@1.0.0"
     },
     {
-      "ref": "helios-console@0.4.0|json5@2.2.3"
+      "ref": "helios-console@0.5.0|json5@2.2.3"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-android-arm64@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-android-arm64@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-darwin-arm64@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-darwin-arm64@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-darwin-x64@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-darwin-x64@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-freebsd-x64@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-freebsd-x64@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-linux-arm-gnueabihf@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-linux-arm-gnueabihf@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-linux-arm64-gnu@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-linux-arm64-gnu@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-linux-arm64-musl@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-linux-arm64-musl@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-linux-x64-gnu@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-linux-x64-gnu@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-linux-x64-musl@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-linux-x64-musl@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-win32-arm64-msvc@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-win32-arm64-msvc@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss-win32-x64-msvc@1.33.0"
+      "ref": "helios-console@0.5.0|lightningcss-win32-x64-msvc@1.33.0"
     },
     {
-      "ref": "helios-console@0.4.0|lightningcss@1.33.0",
+      "ref": "helios-console@0.5.0|lightningcss@1.33.0",
       "dependsOn": [
-        "helios-console@0.4.0|detect-libc@2.1.2",
-        "helios-console@0.4.0|lightningcss-android-arm64@1.33.0",
-        "helios-console@0.4.0|lightningcss-darwin-arm64@1.33.0",
-        "helios-console@0.4.0|lightningcss-darwin-x64@1.33.0",
-        "helios-console@0.4.0|lightningcss-freebsd-x64@1.33.0",
-        "helios-console@0.4.0|lightningcss-linux-arm-gnueabihf@1.33.0",
-        "helios-console@0.4.0|lightningcss-linux-arm64-gnu@1.33.0",
-        "helios-console@0.4.0|lightningcss-linux-arm64-musl@1.33.0",
-        "helios-console@0.4.0|lightningcss-linux-x64-gnu@1.33.0",
-        "helios-console@0.4.0|lightningcss-linux-x64-musl@1.33.0",
-        "helios-console@0.4.0|lightningcss-win32-arm64-msvc@1.33.0",
-        "helios-console@0.4.0|lightningcss-win32-x64-msvc@1.33.0"
+        "helios-console@0.5.0|detect-libc@2.1.2",
+        "helios-console@0.5.0|lightningcss-android-arm64@1.33.0",
+        "helios-console@0.5.0|lightningcss-darwin-arm64@1.33.0",
+        "helios-console@0.5.0|lightningcss-darwin-x64@1.33.0",
+        "helios-console@0.5.0|lightningcss-freebsd-x64@1.33.0",
+        "helios-console@0.5.0|lightningcss-linux-arm-gnueabihf@1.33.0",
+        "helios-console@0.5.0|lightningcss-linux-arm64-gnu@1.33.0",
+        "helios-console@0.5.0|lightningcss-linux-arm64-musl@1.33.0",
+        "helios-console@0.5.0|lightningcss-linux-x64-gnu@1.33.0",
+        "helios-console@0.5.0|lightningcss-linux-x64-musl@1.33.0",
+        "helios-console@0.5.0|lightningcss-win32-arm64-msvc@1.33.0",
+        "helios-console@0.5.0|lightningcss-win32-x64-msvc@1.33.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|lodash@4.18.1"
+      "ref": "helios-console@0.5.0|lodash@4.18.1"
     },
     {
-      "ref": "helios-console@0.4.0|lru-cache@5.1.1",
+      "ref": "helios-console@0.5.0|lru-cache@5.1.1",
       "dependsOn": [
-        "helios-console@0.4.0|yallist@3.1.1"
+        "helios-console@0.5.0|yallist@3.1.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|magic-string@1.4.5",
+      "ref": "helios-console@0.5.0|magic-string@1.4.5",
       "dependsOn": [
-        "helios-console@0.4.0|@jridgewell/sourcemap-codec@1.6.0"
+        "helios-console@0.5.0|@jridgewell/sourcemap-codec@1.6.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|minimatch@5.1.9",
+      "ref": "helios-console@0.5.0|minimatch@5.1.9",
       "dependsOn": [
-        "helios-console@0.4.0|brace-expansion@2.1.8"
+        "helios-console@0.5.0|brace-expansion@2.1.8"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|ms@2.1.3"
+      "ref": "helios-console@0.5.0|ms@2.1.3"
     },
     {
-      "ref": "helios-console@0.4.0|nanoid@3.3.20"
+      "ref": "helios-console@0.5.0|nanoid@3.3.20"
     },
     {
-      "ref": "helios-console@0.4.0|napi-windows-process-start-time@0.1.0"
+      "ref": "helios-console@0.5.0|napi-windows-process-start-time@0.1.0"
     },
     {
-      "ref": "helios-console@0.4.0|node-releases@2.0.66"
+      "ref": "helios-console@0.5.0|node-releases@2.0.66"
     },
     {
-      "ref": "helios-console@0.4.0|openapi-typescript@7.13.0",
+      "ref": "helios-console@0.5.0|openapi-typescript@7.13.0",
       "dependsOn": [
-        "helios-console@0.4.0|@redocly/openapi-core@1.34.24",
-        "helios-console@0.4.0|ansi-colors@4.1.3",
-        "helios-console@0.4.0|change-case@5.4.4",
-        "helios-console@0.4.0|parse-json@8.3.0",
-        "helios-console@0.4.0|supports-color@10.2.2",
-        "helios-console@0.4.0|typescript@5.9.3",
-        "helios-console@0.4.0|yargs-parser@21.1.1"
+        "helios-console@0.5.0|@redocly/openapi-core@1.34.24",
+        "helios-console@0.5.0|ansi-colors@4.1.3",
+        "helios-console@0.5.0|change-case@5.4.4",
+        "helios-console@0.5.0|parse-json@8.3.0",
+        "helios-console@0.5.0|supports-color@10.2.2",
+        "helios-console@0.5.0|typescript@5.9.3",
+        "helios-console@0.5.0|yargs-parser@21.1.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|p-map@7.0.4"
+      "ref": "helios-console@0.5.0|p-map@7.0.4"
     },
     {
-      "ref": "helios-console@0.4.0|parse-json@8.3.0",
+      "ref": "helios-console@0.5.0|parse-json@8.3.0",
       "dependsOn": [
-        "helios-console@0.4.0|@babel/code-frame@7.29.7",
-        "helios-console@0.4.0|index-to-position@1.2.0",
-        "helios-console@0.4.0|type-fest@4.41.0"
+        "helios-console@0.5.0|@babel/code-frame@7.29.7",
+        "helios-console@0.5.0|index-to-position@1.2.0",
+        "helios-console@0.5.0|type-fest@4.41.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|pathe@2.0.3"
+      "ref": "helios-console@0.5.0|pathe@2.0.3"
     },
     {
-      "ref": "helios-console@0.4.0|picocolors@1.1.1"
+      "ref": "helios-console@0.5.0|picocolors@1.1.1"
     },
     {
-      "ref": "helios-console@0.4.0|picomatch@4.0.7"
+      "ref": "helios-console@0.5.0|picomatch@4.0.7"
     },
     {
-      "ref": "helios-console@0.4.0|pkg-types@2.4.0",
+      "ref": "helios-console@0.5.0|pkg-types@2.4.0",
       "dependsOn": [
-        "helios-console@0.4.0|confbox@0.3.2",
-        "helios-console@0.4.0|exsolve@1.3.1",
-        "helios-console@0.4.0|pathe@2.0.3"
+        "helios-console@0.5.0|confbox@0.3.2",
+        "helios-console@0.5.0|exsolve@1.3.1",
+        "helios-console@0.5.0|pathe@2.0.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|pluralize@8.0.0"
+      "ref": "helios-console@0.5.0|pluralize@8.0.0"
     },
     {
-      "ref": "helios-console@0.4.0|postcss@8.5.35",
+      "ref": "helios-console@0.5.0|postcss@8.5.35",
       "dependsOn": [
-        "helios-console@0.4.0|nanoid@3.3.20",
-        "helios-console@0.4.0|picocolors@1.1.1",
-        "helios-console@0.4.0|source-map-js@1.3.0"
+        "helios-console@0.5.0|nanoid@3.3.20",
+        "helios-console@0.5.0|picocolors@1.1.1",
+        "helios-console@0.5.0|source-map-js@1.3.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|react-dom@19.3.1",
+      "ref": "helios-console@0.5.0|react-dom@19.3.1",
       "dependsOn": [
-        "helios-console@0.4.0|react@19.3.1",
-        "helios-console@0.4.0|scheduler@0.28.0"
+        "helios-console@0.5.0|react@19.3.1",
+        "helios-console@0.5.0|scheduler@0.28.0"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|react-refresh@0.18.0"
+      "ref": "helios-console@0.5.0|react-refresh@0.18.0"
     },
     {
-      "ref": "helios-console@0.4.0|react-router@8.5.5",
+      "ref": "helios-console@0.5.0|react-router@8.5.5",
       "dependsOn": [
-        "helios-console@0.4.0|@remix-run/route-pattern@0.22.1",
-        "helios-console@0.4.0|@types/react-dom@19.3.0",
-        "helios-console@0.4.0|@types/react@19.3.4",
-        "helios-console@0.4.0|cookie-es@3.1.1",
-        "helios-console@0.4.0|react-dom@19.3.1",
-        "helios-console@0.4.0|react@19.3.1"
+        "helios-console@0.5.0|@remix-run/route-pattern@0.22.1",
+        "helios-console@0.5.0|@types/react-dom@19.3.0",
+        "helios-console@0.5.0|@types/react@19.3.4",
+        "helios-console@0.5.0|cookie-es@3.1.1",
+        "helios-console@0.5.0|react-dom@19.3.1",
+        "helios-console@0.5.0|react@19.3.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|react@19.3.1"
+      "ref": "helios-console@0.5.0|react@19.3.1"
     },
     {
-      "ref": "helios-console@0.4.0|readdirp@5.1.1"
+      "ref": "helios-console@0.5.0|readdirp@5.1.1"
     },
     {
-      "ref": "helios-console@0.4.0|require-from-string@2.0.2"
+      "ref": "helios-console@0.5.0|require-from-string@2.0.2"
     },
     {
-      "ref": "helios-console@0.4.0|rolldown@1.6.0",
+      "ref": "helios-console@0.5.0|rolldown@1.6.0",
       "dependsOn": [
-        "helios-console@0.4.0|@oxc-project/types@0.164.0",
-        "helios-console@0.4.0|@rolldown/binding-android-arm-eabi@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-android-arm64@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-darwin-arm64@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-darwin-x64@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-freebsd-x64@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-arm-gnueabihf@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-arm64-gnu@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-arm64-musl@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-ppc64-gnu@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-s390x-gnu@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-x64-gnu@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-linux-x64-musl@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-openharmony-arm64@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-wasm32-wasi@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-win32-arm64-msvc@1.6.0",
-        "helios-console@0.4.0|@rolldown/binding-win32-x64-msvc@1.6.0",
-        "helios-console@0.4.0|@rolldown/pluginutils@1.1.2"
+        "helios-console@0.5.0|@oxc-project/types@0.164.0",
+        "helios-console@0.5.0|@rolldown/binding-android-arm-eabi@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-android-arm64@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-darwin-arm64@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-darwin-x64@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-freebsd-x64@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-arm-gnueabihf@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-arm64-gnu@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-arm64-musl@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-ppc64-gnu@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-s390x-gnu@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-x64-gnu@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-linux-x64-musl@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-openharmony-arm64@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-wasm32-wasi@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-win32-arm64-msvc@1.6.0",
+        "helios-console@0.5.0|@rolldown/binding-win32-x64-msvc@1.6.0",
+        "helios-console@0.5.0|@rolldown/pluginutils@1.1.2"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|scheduler@0.28.0"
+      "ref": "helios-console@0.5.0|scheduler@0.28.0"
     },
     {
-      "ref": "helios-console@0.4.0|semver@7.8.6"
+      "ref": "helios-console@0.5.0|semver@7.8.6"
     },
     {
-      "ref": "helios-console@0.4.0|signal-exit@4.1.0"
+      "ref": "helios-console@0.5.0|signal-exit@4.1.0"
     },
     {
-      "ref": "helios-console@0.4.0|source-map-js@1.3.0"
+      "ref": "helios-console@0.5.0|source-map-js@1.3.0"
     },
     {
-      "ref": "helios-console@0.4.0|supports-color@10.2.2"
+      "ref": "helios-console@0.5.0|supports-color@10.2.2"
     },
     {
-      "ref": "helios-console@0.4.0|tailwindcss@4.3.5"
+      "ref": "helios-console@0.5.0|tailwindcss@4.3.5"
     },
     {
-      "ref": "helios-console@0.4.0|tapable@2.3.4"
+      "ref": "helios-console@0.5.0|tapable@2.3.4"
     },
     {
-      "ref": "helios-console@0.4.0|tinyglobby@0.2.17",
+      "ref": "helios-console@0.5.0|tinyglobby@0.2.17",
       "dependsOn": [
-        "helios-console@0.4.0|fdir@6.5.0",
-        "helios-console@0.4.0|picomatch@4.0.7"
+        "helios-console@0.5.0|fdir@6.5.0",
+        "helios-console@0.5.0|picomatch@4.0.7"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|type-fest@4.41.0"
+      "ref": "helios-console@0.5.0|type-fest@4.41.0"
     },
     {
-      "ref": "helios-console@0.4.0|typescript@5.9.3"
+      "ref": "helios-console@0.5.0|typescript@5.9.3"
     },
     {
-      "ref": "helios-console@0.4.0|undici-types@8.9.0"
+      "ref": "helios-console@0.5.0|undici-types@8.9.0"
     },
     {
-      "ref": "helios-console@0.4.0|update-browserslist-db@1.4.0",
+      "ref": "helios-console@0.5.0|update-browserslist-db@1.4.0",
       "dependsOn": [
-        "helios-console@0.4.0|browserslist@4.29.6",
-        "helios-console@0.4.0|escalade@3.2.0",
-        "helios-console@0.4.0|picocolors@1.1.1"
+        "helios-console@0.5.0|browserslist@4.29.6",
+        "helios-console@0.5.0|escalade@3.2.0",
+        "helios-console@0.5.0|picocolors@1.1.1"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|uplot@1.6.32"
+      "ref": "helios-console@0.5.0|uplot@1.6.32"
     },
     {
-      "ref": "helios-console@0.4.0|uri-js-replace@1.0.3"
+      "ref": "helios-console@0.5.0|uri-js-replace@1.0.3"
     },
     {
-      "ref": "helios-console@0.4.0|valibot@1.5.0",
+      "ref": "helios-console@0.5.0|valibot@1.5.0",
       "dependsOn": [
-        "helios-console@0.4.0|typescript@5.9.3"
+        "helios-console@0.5.0|typescript@5.9.3"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|vite@8.4.6",
+      "ref": "helios-console@0.5.0|vite@8.4.6",
       "dependsOn": [
-        "helios-console@0.4.0|@types/node@26.6.12",
-        "helios-console@0.4.0|fsevents@2.3.3",
-        "helios-console@0.4.0|jiti@2.7.0",
-        "helios-console@0.4.0|lightningcss@1.33.0",
-        "helios-console@0.4.0|napi-windows-process-start-time@0.1.0",
-        "helios-console@0.4.0|picomatch@4.0.7",
-        "helios-console@0.4.0|postcss@8.5.35",
-        "helios-console@0.4.0|rolldown@1.6.0",
-        "helios-console@0.4.0|tinyglobby@0.2.17"
+        "helios-console@0.5.0|@types/node@26.6.12",
+        "helios-console@0.5.0|fsevents@2.3.3",
+        "helios-console@0.5.0|jiti@2.7.0",
+        "helios-console@0.5.0|lightningcss@1.33.0",
+        "helios-console@0.5.0|napi-windows-process-start-time@0.1.0",
+        "helios-console@0.5.0|picomatch@4.0.7",
+        "helios-console@0.5.0|postcss@8.5.35",
+        "helios-console@0.5.0|rolldown@1.6.0",
+        "helios-console@0.5.0|tinyglobby@0.2.17"
       ]
     },
     {
-      "ref": "helios-console@0.4.0|yallist@3.1.1"
+      "ref": "helios-console@0.5.0|yallist@3.1.1"
     },
     {
-      "ref": "helios-console@0.4.0|yaml-ast-parser@0.0.43"
+      "ref": "helios-console@0.5.0|yaml-ast-parser@0.0.43"
     },
     {
-      "ref": "helios-console@0.4.0|yargs-parser@21.1.1"
+      "ref": "helios-console@0.5.0|yargs-parser@21.1.1"
     }
   ]
 }
