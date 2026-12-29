@@ -28,10 +28,127 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Gets one device: its record, connection, Helios version and modules. */
+        /**
+         * @description Gets one device: its record, connection, Helios version and modules, and for a Synology NAS
+         *     its DSM version and model.
+         */
         get: operations["GetDevice"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/cameras": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Lists the cameras the device controls, as it last reported them (in its `ptz` shadow). */
+        get: operations["ListCameras"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/cameras/{cameraId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * @description Adds a camera for the device to control, or replaces the one with this ID (an AWS IoT
+         *     command execution, helios-ptz-camera-set-v1, Helios's ptz.camera.set). The device keeps up
+         *     to 16 cameras and reports them in its `ptz` shadow. It refuses an address that isn't on a
+         *     local network (private or link-local IPv4, or unique local IPv6): it never sends camera
+         *     commands beyond its LAN. Saving a camera doesn't contact it. The device must be online: if
+         *     it doesn't answer in time, the call fails with DeviceUnreachable and nothing is changed.
+         */
+        put: operations["PutCamera"];
+        post?: never;
+        /**
+         * @description Removes a camera from the device (an AWS IoT command execution, helios-ptz-camera-remove-v1,
+         *     Helios's ptz.camera.remove). Removing one the device doesn't have succeeds. The camera itself
+         *     is left as it is. The device must be online, as for PutCamera.
+         */
+        delete: operations["DeleteCamera"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/cameras/{cameraId}/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Moves a camera to its home position (an AWS IoT command execution, helios-ptz-home-v1,
+         *     Helios's ptz.home; VISCA's pan-tilt home). As RecallCameraPreset: the answer comes once the
+         *     camera has acknowledged it, and clients ask the person first.
+         */
+        post: operations["HomeCamera"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/cameras/{cameraId}/presets/{preset}/recall": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Moves a camera to one of its presets (an AWS IoT command execution,
+         *     helios-ptz-preset-recall-v1, Helios's ptz.preset.recall; VISCA's memory recall). The answer
+         *     comes once the camera has acknowledged the command; the move itself takes a few seconds
+         *     more. The camera may be on air, so clients ask the person first. A camera refuses a preset
+         *     number beyond the ones it has (CameraRefused, camera_error); one it has but never saved may
+         *     move nowhere. The device must be online, as for PutCamera.
+         */
+        post: operations["RecallCameraPreset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/cameras/{cameraId}/presets/{preset}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Saves where a camera points now (pan, tilt, zoom and focus) as one of its presets, replacing
+         *     what that preset held (an AWS IoT command execution, helios-ptz-preset-save-v1, Helios's
+         *     ptz.preset.save; VISCA's memory set). It can't be undone, so clients ask the person first.
+         *     The answer comes once the camera has finished saving. The device must be online, as for
+         *     PutCamera.
+         */
+        post: operations["SaveCameraPreset"];
         delete?: never;
         options?: never;
         head?: never;
@@ -171,6 +288,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/control/devices/{deviceId}/shaping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description The device's uplink shaping rules, as it last reported them (in its `net` shadow), and where
+         *     they come from (LLD 3, section 11). Each shaped uplink sends at most its rule's rate, with
+         *     the device's own control traffic (MQTT, its HTTPS calls) ahead of its streams, so commands
+         *     still get through while a stream fills the link. What each uplink has applied is in
+         *     GetDeviceUplinks.
+         */
+        get: operations["GetUplinkShaping"];
+        /**
+         * @description Replaces the device's uplink shaping rules (an AWS IoT command execution,
+         *     helios-net-shaping-set-v1, Helios's net.shaping.set). The device keeps them across restarts,
+         *     in place of its `helios.toml` ones, until ResetUplinkShaping. An empty list shapes nothing.
+         *     A delay threshold given here is kept with them; one left out means the device's
+         *     `helios.toml` threshold (or its default). The answer comes once the device has saved them; it applies them within seconds, and
+         *     GetDeviceUplinks shows the result. The device must be online: if it doesn't answer in time,
+         *     the call fails with DeviceUnreachable and nothing is changed.
+         */
+        put: operations["PutUplinkShaping"];
+        post?: never;
+        /**
+         * @description Drops the rules and delay threshold set through this API, so the device's `helios.toml`
+         *     ones apply again (the
+         *     same command as PutUplinkShaping). Resetting a device that has none set succeeds. The device
+         *     must be online, as for PutUplinkShaping.
+         */
+        delete: operations["ResetUplinkShaping"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/control/devices/{deviceId}/streams": {
         parameters: {
             query?: never;
@@ -227,6 +382,48 @@ export interface paths {
          *     GetStream can show it to operators.
          */
         put: operations["SetStreamDestination"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/streams/{streamId}/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Gets one metrics session of a stream (the latest by default) and, with `windows`, its
+         *     windows in order. `afterSeq` gives only the windows after that one, for a client that
+         *     follows a live session; `step` merges windows into buckets for a long one. A page holds at
+         *     most 500 windows or buckets.
+         */
+        get: operations["GetStreamMetrics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/control/devices/{deviceId}/streams/{streamId}/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Lists a stream's metrics sessions, newest first. Empty when the stream has none (it hasn't
+         *     been live in the last 28 days, or its device's Helios predates the metrics).
+         */
+        get: operations["ListStreamSessions"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -373,6 +570,8 @@ export interface components {
             manufacturer?: string;
         };
         /** @enum {string} */
+        BitrateCapReason: "shaping";
+        /** @enum {string} */
         BitrateMode: "fixed" | "adaptive";
         /** @description A bitrate override, within the profile's limits, or back to the profile's own bitrate. */
         BitrateSetting: {
@@ -396,6 +595,20 @@ export interface components {
             /** @description What it can capture, if the device has read it (V4L2). */
             formats?: components["schemas"]["VideoFormat"][];
         };
+        /** @description The device has no camera with this ID. */
+        CameraNotFoundResponseContent: {
+            message?: string;
+        };
+        /**
+         * @description Why the device or the camera refused a camera command. Nothing changed.
+         * @enum {string}
+         */
+        CameraRefusalReason: "too_many" | "invalid_address" | "not_local" | "no_answer" | "camera_error" | "unsupported";
+        /** @description The device or the camera refused a camera command, or the camera didn't answer. */
+        CameraRefusedResponseContent: {
+            message?: string;
+            reason: components["schemas"]["CameraRefusalReason"];
+        };
         CameraSource: {
             /**
              * @description `usb:<port>` (for example usb:1-1.3) or `<vid>:<pid>:<serial>` (for example
@@ -404,6 +617,26 @@ export interface components {
             video: string;
             /** @description Its audio: the camera's own (the same selector) or a separate audio device. Absent: none. */
             audio?: string;
+        };
+        /** @description A camera the device controls. */
+        CameraSummary: {
+            /** @description A camera's ID on its device, chosen when it's added: lowercase letters, digits and hyphens. */
+            cameraId: string;
+            /**
+             * @description A camera's name for people, as DeviceName: 1 to 64 characters, no control characters, and no
+             *     spaces at either end.
+             */
+            name?: string;
+            /**
+             * @description An IPv4 or IPv6 address, with no brackets, port, zone or host name. The device refuses one
+             *     that doesn't parse or isn't on a local network.
+             */
+            address: string;
+            port: number;
+        };
+        DeleteCameraResponseContent: {
+            /** @description Whether the device had the camera. */
+            removed: boolean;
         };
         DeleteDeviceNameResponseContent: {
             device: components["schemas"]["DeviceSummary"];
@@ -481,7 +714,19 @@ export interface components {
             /** Format: float */
             speed?: number;
         };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         GetDeviceLocationResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             gpsd: components["schemas"]["GpsdState"];
             /** @description The GPS receivers gpsd has open. */
             receivers: components["schemas"]["GpsReceiver"][];
@@ -503,8 +748,21 @@ export interface components {
         GetDeviceResponseContent: {
             device: components["schemas"]["DeviceSummary"];
             modules?: components["schemas"]["ModuleStateMap"];
+            synology?: components["schemas"]["SynologySystem"];
         };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         GetDeviceUplinksResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             /** @description Every interface the device reported, by name. */
             uplinks: components["schemas"]["Uplink"][];
             /**
@@ -513,13 +771,61 @@ export interface components {
              */
             reportedAt?: string;
         };
+        GetStreamMetricsResponseContent: {
+            session: components["schemas"]["StreamSession"];
+            /**
+             * @description Present when `windows` was asked for. Empty when the session's windows have expired
+             *     (14 days) or none came after `afterSeq`.
+             */
+            windows?: components["schemas"]["MetricsWindowEntry"][];
+            nextToken?: string;
+        };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         GetStreamResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             stream: components["schemas"]["StreamDescription"];
         };
         GetStreamStatusResponseContent: {
             stream: components["schemas"]["StreamReported"];
             /** @description The stream's most recent encoder log lines, oldest first. */
             log?: string[];
+        };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
+        GetUplinkShapingResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
+            rules: components["schemas"]["ShapingRule"][];
+            source: components["schemas"]["ShapingSource"];
+            /**
+             * @description The delay threshold in force for automatic rules, ms (LLD 3, section 11.11.4).
+             *     Absent when the device's Helios doesn't report it.
+             */
+            delayThresholdMs?: number;
+            delayThresholdSource?: components["schemas"]["ShapingSource"];
+            /**
+             * Format: date-time
+             * @description When the device last reported them.
+             */
+            reportedAt?: string;
         };
         GpsConfiguredReceiver: {
             /** @description The path from the device's config (`[modules.gps] device`). */
@@ -611,6 +917,14 @@ export interface components {
         };
         /** @enum {string} */
         GpsdState: "connected" | "unavailable";
+        HomeCameraResponseContent: {
+            /**
+             * Format: date-time
+             * @description When the camera acknowledged the command (recall, home) or finished it (save), by the
+             *     device's clock.
+             */
+            at: string;
+        };
         /** @description Something a device can stream from. */
         Input: {
             camera: components["schemas"]["CameraInput"];
@@ -625,11 +939,43 @@ export interface components {
         InternalErrorResponseContent: {
             message?: string;
         };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
+        ListCamerasResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
+            cameras: components["schemas"]["CameraSummary"][];
+            /**
+             * Format: date-time
+             * @description When the device last reported them.
+             */
+            reportedAt?: string;
+        };
         ListDevicesResponseContent: {
             devices: components["schemas"]["DeviceSummary"][];
             nextToken?: string;
         };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         ListInputsResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             inputs: components["schemas"]["Input"][];
             /**
              * Format: date-time
@@ -637,20 +983,103 @@ export interface components {
              */
             reportedAt?: string;
         };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         ListProfilesResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             profiles: components["schemas"]["ProfileDescription"][];
         };
+        ListStreamSessionsResponseContent: {
+            sessions: components["schemas"]["StreamSession"][];
+            nextToken?: string;
+        };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         ListStreamsResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             streams: components["schemas"]["StreamDescription"][];
             recording?: components["schemas"]["RecordingStorage"];
         };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
         ListWifiNetworksResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
             networks: components["schemas"]["WifiNetwork"][];
             /**
              * Format: date-time
              * @description When the device last reported them.
              */
             reportedAt?: string;
+        };
+        MetricSummary: {
+            /** Format: double */
+            avg: number;
+            /** Format: double */
+            max: number;
+        };
+        /**
+         * @description An output's state (LLD 4, section 5.3). New states may be added.
+         * @enum {string}
+         */
+        MetricsOutputState: "starting" | "up" | "degraded" | "down" | "no_uplinks";
+        /** @enum {string} */
+        MetricsStep: "10s" | "1m" | "5m";
+        /**
+         * @description How an output sends: SRT, or SRTLA (bonded, through srtla_send).
+         * @enum {string}
+         */
+        MetricsTransport: "srt" | "srtla";
+        /**
+         * @description One window as the device sent it, or with `step` a bucket of them: ranges merged (the
+         *     lowest minimum, the highest maximum, averages weighted by samples) and counts added.
+         */
+        MetricsWindowEntry: {
+            /** @description The window's `seq`, or a bucket's first. */
+            seq: number;
+            /** @description Windows in it: 1 without `step`. */
+            windows: number;
+            /**
+             * Format: date-time
+             * @description Timestamp serialized as an RFC 3339 string in UTC.
+             */
+            start: string;
+            durationMs: number;
+            samples: number;
+            final?: boolean;
+            encoder?: components["schemas"]["WindowEncoder"];
+            sourceKbps?: components["schemas"]["WindowRange"];
+            state: components["schemas"]["MetricsOutputState"];
+            negotiatedLatencyMs?: number;
+            activeLinks?: components["schemas"]["WindowLinkCount"];
+            totalLinks?: number;
+            links: components["schemas"]["WindowLink"][];
         };
         ModuleStateMap: {
             [key: string]: string;
@@ -718,6 +1147,40 @@ export interface components {
              */
             failedAt?: string;
         };
+        PutCameraRequestContent: {
+            /** @description A name for people, for example "Stage left". */
+            name?: string;
+            /** @description The camera's IP address on the device's LAN. */
+            address: string;
+            /**
+             * @description Its VISCA over IP port (UDP).
+             * @default 52381
+             */
+            port: number;
+        };
+        PutCameraResponseContent: {
+            camera: components["schemas"]["CameraSummary"];
+        };
+        PutUplinkShapingRequestContent: {
+            /**
+             * @description In order: an uplink takes the first rule that matches it, and one that none matches
+             *     isn't shaped.
+             */
+            rules: components["schemas"]["ShapingRule"][];
+            /**
+             * @description The delay threshold for automatic rules, ms. Left out: the device's `helios.toml`
+             *     one (or its default, 30).
+             */
+            delayThresholdMs?: number;
+        };
+        PutUplinkShapingResponseContent: {
+            /** @description The rules as the device saved them. */
+            rules: components["schemas"]["ShapingRule"][];
+            source: components["schemas"]["ShapingSource"];
+            /** @description The delay threshold now in force, ms. Absent from a device that doesn't report it. */
+            delayThresholdMs?: number;
+            delayThresholdSource?: components["schemas"]["ShapingSource"];
+        };
         /** @description Too many requests. Wait at least retryAfterSeconds before retrying. */
         RateLimitedResponseContent: {
             message?: string;
@@ -734,6 +1197,14 @@ export interface components {
             /**
              * Format: date-time
              * @description When the device goes down, by its clock.
+             */
+            at: string;
+        };
+        RecallCameraPresetResponseContent: {
+            /**
+             * Format: date-time
+             * @description When the camera acknowledged the command (recall, home) or finished it (save), by the
+             *     device's clock.
              */
             at: string;
         };
@@ -778,6 +1249,17 @@ export interface components {
              */
             at: string;
         };
+        ResetUplinkShapingResponseContent: {
+            /** @description The device's `helios.toml` rules, which now apply. */
+            rules: components["schemas"]["ShapingRule"][];
+            source: components["schemas"]["ShapingSource"];
+            /**
+             * @description The `helios.toml` delay threshold (or the default), ms. Absent from a device that
+             *     doesn't report it.
+             */
+            delayThresholdMs?: number;
+            delayThresholdSource?: components["schemas"]["ShapingSource"];
+        };
         /** @description An RTMP ingest key: a camera publishes to it (push), and a stream reads it. */
         RtmpIngestInput: {
             /** @description An RTMP ingest key: `ingest`, or `ingest-<n>` for additional cameras (owner's convention). */
@@ -806,6 +1288,24 @@ export interface components {
         RtmpSource: {
             /** @description An RTMP ingest key: `ingest`, or `ingest-<n>` for additional cameras (owner's convention). */
             key: string;
+        };
+        SaveCameraPresetResponseContent: {
+            /**
+             * Format: date-time
+             * @description When the camera acknowledged the command (recall, home) or finished it (save), by the
+             *     device's clock.
+             */
+            at: string;
+        };
+        SessionLink: {
+            interface: string;
+            kind: string;
+            connectedSeconds: number;
+            weakSeconds?: number;
+            rttMs?: components["schemas"]["MetricSummary"];
+            bitrateKbps?: components["schemas"]["MetricSummary"];
+            naks?: number;
+            txBytes?: number;
         };
         SetDeviceNameRequestContent: {
             /**
@@ -872,6 +1372,74 @@ export interface components {
         SetWifiNetworkResponseContent: {
             network: components["schemas"]["WifiNetwork"];
         };
+        /** @enum {string} */
+        ShapingAutoPhase: "fast_start" | "tracking";
+        /** @enum {string} */
+        ShapingAutoSignal: "srtla" | "none";
+        /** @description A traffic class's counters since the queue was set up. */
+        ShapingClassStats: {
+            sentBytes: number;
+            /**
+             * @description Bytes waiting now. A backlog that stays in the stream class means the streams send more
+             *     than the rate.
+             */
+            backlogBytes: number;
+            drops: number;
+        };
+        /** @enum {string} */
+        ShapingQueue: "cake" | "htb";
+        /** @enum {string} */
+        ShapingRefusalReason: "unsupported" | "invalid_rule";
+        /**
+         * @description The device can't take uplink shaping rules: its Helios is older, or its net module isn't
+         *     running, or it's older than a field the call uses (`unsupported`); or a rule's automatic
+         *     fields don't fit together (`invalid_rule`).
+         */
+        ShapingRefusedResponseContent: {
+            message?: string;
+            reason: components["schemas"]["ShapingRefusalReason"];
+        };
+        /**
+         * @description A rule. The device refuses one with startFromStream, minKbps or maxKbps but not auto, or whose
+         *     bounds aren't minKbps <= rateKbps <= maxKbps; PutUplinkShaping then fails with
+         *     ShapingRefused (`invalid_rule`), and nothing is changed.
+         */
+        ShapingRule: {
+            /**
+             * @description An interface name (for example wwan0), or a prefix ending in `*` (enx*, or * for every
+             *     uplink).
+             */
+            match: string;
+            /**
+             * @description A fixed rule: the most the uplink sends, kbit/s, a little below its real upload rate so
+             *     the queue builds on the device rather than in the modem. An automatic rule: the rate it
+             *     starts from, or with startFromStream, the rate it starts from while no stream uses the
+             *     uplink. Within minKbps and maxKbps.
+             */
+            rateKbps: number;
+            /**
+             * @description Whether the device sets the rate itself from the delay the uplink adds under load, as
+             *     srtla_send measures it (LLD 3, section 11.11). Absent: false, a fixed rate.
+             */
+            auto?: boolean;
+            /**
+             * @description Automatic rules only: start from what the device's streams send over the uplink rather
+             *     than from rateKbps: their bitrate with their audio, divided by 0.85, the rate at which the
+             *     encoder cap (bitrateCapKbps) leaves them their full bitrate. 3092 kbit/s for a 2500 kbit/s
+             *     stream with 128 kbit/s of AAC. A `helios.toml` automatic rule with no rate is reported
+             *     with this set, and its minimum as rateKbps.
+             */
+            startFromStream?: boolean;
+            /** @description Automatic rules only: the lowest rate it sets, kbit/s. Absent: 500, or rateKbps if lower. */
+            minKbps?: number;
+            /**
+             * @description Automatic rules only: the highest rate it sets, kbit/s, a safety bound. Absent: 100,000,
+             *     or rateKbps if higher.
+             */
+            maxKbps?: number;
+        };
+        /** @enum {string} */
+        ShapingSource: "config" | "control";
         /** @description Where a stream's video comes from: one of the inputs the device reports (ListInputs). */
         Source: {
             camera: components["schemas"]["CameraSource"];
@@ -895,6 +1463,9 @@ export interface components {
              *     read for a device on commands (deprecated, as `pending` is).
              */
             shadowVersion: number;
+        };
+        StateSecondsMap: {
+            [key: string]: number;
         };
         StopStreamRequestContent: {
             /** @description Makes a change safe to retry: the same token within an hour returns the first result. */
@@ -1037,6 +1608,14 @@ export interface components {
             bitrateOverrideKbps?: number;
             /** @description An adaptive RTMP stream's ceiling from its camera's bitrate. */
             bitrateCeilingKbps?: number;
+            /**
+             * @description A cap on the encoder's bitrate below bitrateKbps, kbps, while one applies: for an SRTLA
+             *     stream whose uplinks all have shaping, 85% of their current rates less the stream's audio
+             *     (128 kbit/s, none without audio), at least 100 (LLD 3, section 11.11.7). Absent once that
+             *     is at or above bitrateKbps.
+             */
+            bitrateCapKbps?: number;
+            bitrateCapReason?: components["schemas"]["BitrateCapReason"];
             /** @description The camera's video bitrate (RTMP), kbps. */
             sourceKbps?: number;
             encoder?: components["schemas"]["EncoderFigures"];
@@ -1045,11 +1624,90 @@ export interface components {
             lastError?: string;
             recording?: components["schemas"]["StreamRecording"];
         };
+        /** @description A session's summary, kept up to date as its windows arrive. */
+        StreamSession: {
+            /** @description A live session's ID: a ULID the device makes when the stream goes live. */
+            sessionId: string;
+            streamId: string;
+            /** @description The output's name in the device's `helios.toml`. */
+            outputId?: string;
+            transport?: components["schemas"]["MetricsTransport"];
+            /**
+             * Format: date-time
+             * @description When its first window started.
+             */
+            startedAt: string;
+            /**
+             * Format: date-time
+             * @description When its latest window ended.
+             */
+            lastWindowAt: string;
+            /**
+             * Format: date-time
+             * @description When it ended: its final window's end. Absent while it's live, or if the final window
+             *     never came (the device lost power or connection): `lastWindowAt` then is the last known.
+             */
+            endedAt?: string;
+            /** @description Windows received, and windows missing (gaps in `seq` up to the latest). */
+            windowsReceived: number;
+            windowsMissing: number;
+            /** @description Whether its windows are still kept (14 days); the summary is kept 28. */
+            windowsAvailable: boolean;
+            /** @description Seconds the windows received cover. */
+            liveSeconds: number;
+            encoderBitrateKbps?: components["schemas"]["MetricSummary"];
+            droppedFrames?: number;
+            /**
+             * Format: double
+             * @description The highest RTT any link had, ms.
+             */
+            maxLinkRttMs?: number;
+            totalNaks?: number;
+            /** @description Seconds with fewer links connected than the output has. */
+            degradedLinkSeconds?: number;
+            stateSeconds?: components["schemas"]["StateSecondsMap"];
+            /** @description Each link seen during the session. */
+            links: components["schemas"]["SessionLink"][];
+        };
+        /**
+         * @description No metrics session matches: the stream has none in the last 28 days, or `sessionId` isn't
+         *     one of its sessions.
+         */
+        StreamSessionNotFoundResponseContent: {
+            message?: string;
+        };
         /**
          * @description Where a stream is in its life (LLD 4, section 6.4).
          * @enum {string}
          */
         StreamState: "stopped" | "waiting_for_input" | "starting" | "live" | "reconnecting" | "failed";
+        /**
+         * @description A Synology NAS's system, as its Helios synology module last read it from DSM's own files
+         *     (`/etc.defaults/VERSION`, `/etc.defaults/synoinfo.conf`). Helios reads it when it starts and
+         *     every hour, so a DSM update shows within the hour (or at once: DSM restarts packages when it
+         *     updates).
+         *
+         *     The shadow's reported state, snake_case: `{"dsm": {"version": "7.2.2", "build": 72806,
+         *     "update": 11}, "model": "DS220+", "platform": "geminilake", "read_at": <RFC 3339>}`. A
+         *     member Helios couldn't read is left out; without `dsm.version` the shadow isn't reported.
+         */
+        SynologySystem: {
+            /** @description DSM's version, for example 7.2.2. */
+            dsmVersion: string;
+            /** @description DSM's build number, for example 72806. */
+            dsmBuild?: number;
+            /** @description The update installed on that build (DSM's "Update 11"), 0 for none. */
+            dsmUpdate?: number;
+            /** @description The model, for example DS220+. */
+            model?: string;
+            /** @description The platform (DSM's name for the board), for example geminilake or v1000. */
+            platform?: string;
+            /**
+             * Format: date-time
+             * @description When Helios last read it.
+             */
+            readAt?: string;
+        };
         /** @description The generated test pattern (with a tone). */
         TestPatternInput: Record<string, never>;
         TestSource: {
@@ -1116,6 +1774,7 @@ export interface components {
             publicIpv4?: components["schemas"]["PublicAddressCheck"];
             /** @description What each SRTLA bond on the device does with it, while the bond is running. */
             bonding: components["schemas"]["UplinkBonding"][];
+            shaping?: components["schemas"]["UplinkShaping"];
         };
         UplinkBonding: {
             /** @description The device's output name, as a stream's output refers to it (for example bond). */
@@ -1126,6 +1785,40 @@ export interface components {
         };
         /** @enum {string} */
         UplinkBondingState: "bonded" | "standby";
+        /** @description One uplink's shaping, as the device applied it. */
+        UplinkShaping: {
+            /**
+             * @description The rate applied now, kbit/s: the matching rule's, or for an automatic rule, the rate
+             *     it has set.
+             */
+            rateKbps: number;
+            state: components["schemas"]["UplinkShapingState"];
+            auto?: components["schemas"]["UplinkShapingAuto"];
+            queue?: components["schemas"]["ShapingQueue"];
+            control?: components["schemas"]["ShapingClassStats"];
+            stream?: components["schemas"]["ShapingClassStats"];
+            /** @description Why it isn't applied, for people, when it failed. */
+            error?: string;
+        };
+        /** @description An automatic uplink's controller, as the device last reported it (LLD 3, section 11.11). */
+        UplinkShapingAuto: {
+            /** @description The rate it started from, kbit/s. */
+            startKbps: number;
+            /** @description The bounds in force, defaults filled in. */
+            minKbps: number;
+            maxKbps: number;
+            phase: components["schemas"]["ShapingAutoPhase"];
+            signal: components["schemas"]["ShapingAutoSignal"];
+            /**
+             * @description The delay beyond the device under load, ms (the round trip less its baseline and the
+             *     device's own queue), when there is a signal.
+             */
+            delayMs?: number;
+            /** @description The uplink's idle round trip to the ingest server, ms, when there is a signal. */
+            baselineMs?: number;
+        };
+        /** @enum {string} */
+        UplinkShapingState: "applied" | "foreign_qdisc" | "failed";
         UplinkWifi: {
             ssid?: string;
             /** @description Signal strength, dBm. */
@@ -1191,6 +1884,46 @@ export interface components {
         };
         /** @enum {string} */
         WifiSecurity: "open" | "personal";
+        WindowEncoder: {
+            kind: string;
+            fps?: components["schemas"]["WindowRange"];
+            bitrateKbps?: components["schemas"]["WindowRange"];
+            dropFrames?: number;
+            dupFrames?: number;
+            speed?: components["schemas"]["WindowRange"];
+        };
+        WindowLink: {
+            interface: string;
+            kind: string;
+            connectedSeconds: number;
+            weakSeconds?: number;
+            timedOut?: number;
+            rttMs?: components["schemas"]["WindowRange"];
+            rttMinMs?: number;
+            bitrateKbps?: components["schemas"]["WindowRange"];
+            window?: components["schemas"]["WindowRange"];
+            inFlight?: components["schemas"]["WindowRange"];
+            naks?: number;
+            ccLossPermille?: components["schemas"]["WindowRange"];
+            txBytes?: number;
+            txDropped?: number;
+            /** @description A counter went backwards in the window: the counts cover only the time since. */
+            reset?: boolean;
+            wifiSignalDbm?: number;
+            shapingRateKbps?: number;
+        };
+        WindowLinkCount: {
+            min: number;
+            max: number;
+        };
+        WindowRange: {
+            /** Format: double */
+            min: number;
+            /** Format: double */
+            avg: number;
+            /** Format: double */
+            max: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -1307,6 +2040,489 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    ListCameras: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ListCameras 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListCamerasResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description DeviceStateUnavailable 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceStateUnavailableResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    PutCamera: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                /** @description A camera's ID on its device, chosen when it's added: lowercase letters, digits and hyphens. */
+                cameraId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutCameraRequestContent"];
+            };
+        };
+        responses: {
+            /** @description PutCamera 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PutCameraResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description CameraRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    DeleteCamera: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                /** @description A camera's ID on its device, chosen when it's added: lowercase letters, digits and hyphens. */
+                cameraId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DeleteCamera 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteCameraResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description CameraRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    HomeCamera: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                /** @description A camera's ID on its device, chosen when it's added: lowercase letters, digits and hyphens. */
+                cameraId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HomeCamera 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeCameraResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description CameraNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraNotFoundResponseContent"];
+                };
+            };
+            /** @description CameraRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    RecallCameraPreset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                /** @description A camera's ID on its device, chosen when it's added: lowercase letters, digits and hyphens. */
+                cameraId: string;
+                /**
+                 * @description A camera preset. VISCA's numbers go from 0 to 255; how many a camera has depends on the
+                 *     camera.
+                 */
+                preset: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description RecallCameraPreset 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecallCameraPresetResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description CameraNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraNotFoundResponseContent"];
+                };
+            };
+            /** @description CameraRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    SaveCameraPreset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                /** @description A camera's ID on its device, chosen when it's added: lowercase letters, digits and hyphens. */
+                cameraId: string;
+                /**
+                 * @description A camera preset. VISCA's numbers go from 0 to 255; how many a camera has depends on the
+                 *     camera.
+                 */
+                preset: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description SaveCameraPreset 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaveCameraPresetResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description CameraNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraNotFoundResponseContent"];
+                };
+            };
+            /** @description CameraRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CameraRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
                 };
             };
         };
@@ -1806,6 +3022,235 @@ export interface operations {
             };
         };
     };
+    GetUplinkShaping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GetUplinkShaping 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetUplinkShapingResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description DeviceStateUnavailable 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceStateUnavailableResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    PutUplinkShaping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutUplinkShapingRequestContent"];
+            };
+        };
+        responses: {
+            /** @description PutUplinkShaping 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PutUplinkShapingResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description ShapingRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShapingRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    ResetUplinkShaping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ResetUplinkShaping 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResetUplinkShapingResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description ShapingRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShapingRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
     ListStreams: {
         parameters: {
             query?: never;
@@ -2098,6 +3543,142 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    GetStreamMetrics: {
+        parameters: {
+            query?: {
+                /** @description The session; the stream's latest when absent. */
+                sessionId?: string;
+                /** @description Whether to include the session's windows. */
+                windows?: boolean;
+                /** @description Only windows with a higher `seq`. */
+                afterSeq?: number;
+                /** @description Merges windows into buckets of this length. Absent: each window as sent. */
+                step?: components["schemas"]["MetricsStep"];
+                nextToken?: string;
+                maxResults?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                streamId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description GetStreamMetrics 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetStreamMetricsResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description StreamSessionNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StreamSessionNotFoundResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    ListStreamSessions: {
+        parameters: {
+            query?: {
+                nextToken?: string;
+                maxResults?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+                streamId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ListStreamSessions 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListStreamSessionsResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
                 };
             };
         };

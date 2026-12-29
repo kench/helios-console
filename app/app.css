@@ -13,3 +13,31 @@ body {
     color-scheme: dark;
   }
 }
+
+/*
+ * Chart colours (app/components/time_chart.tsx reads them): Tailwind's
+ * palette, a shade lighter in dark mode.
+ */
+:root {
+  --chart-axis: var(--color-gray-600);
+  --chart-grid: var(--color-gray-200);
+  --chart-gap: var(--color-gray-400);
+  --chart-1: var(--color-sky-600);
+  --chart-2: var(--color-amber-600);
+  --chart-3: var(--color-emerald-600);
+  --chart-4: var(--color-fuchsia-600);
+  --chart-5: var(--color-rose-600);
+  --chart-6: var(--color-violet-600);
+
+  @media (prefers-color-scheme: dark) {
+    --chart-axis: var(--color-gray-400);
+    --chart-grid: var(--color-gray-800);
+    --chart-gap: var(--color-gray-600);
+    --chart-1: var(--color-sky-400);
+    --chart-2: var(--color-amber-400);
+    --chart-3: var(--color-emerald-400);
+    --chart-4: var(--color-fuchsia-400);
+    --chart-5: var(--color-rose-400);
+    --chart-6: var(--color-violet-400);
+  }
+}

@@ -24,8 +24,9 @@ It started from the files of
 - **API** (`app/api/client.ts`): the Control API for browsers with the access token. Its types
   (`app/api/schema.d.ts`) are generated from the contract's `api/HeliosControl.openapi.json`
   (helios-contract's release asset) with `npm run api:types`; CI checks they match.
-- **Pages:** devices (`/`), a device's streams (`/devices/<id>`), and the sign-in callback
-  (`/auth/callback`).
+- **Pages:** devices (`/`), a device's streams (`/devices/<id>`), a stream's metrics
+  (`/devices/<id>/streams/<stream>/metrics`, LLD 15: charts drawn with uPlot), and the sign-in
+  callback (`/auth/callback`).
 
 ## Develop
 
