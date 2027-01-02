@@ -1215,8 +1215,8 @@
       "type": "library",
       "name": "openapi-core",
       "group": "@redocly",
-      "version": "1.34.24",
-      "bom-ref": "helios-console@0.5.0|@redocly/openapi-core@1.34.24",
+      "version": "1.34.25",
+      "bom-ref": "helios-console@0.5.0|@redocly/openapi-core@1.34.25",
       "licenses": [
         {
           "license": {
@@ -1225,15 +1225,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40redocly/openapi-core@1.34.24",
+      "purl": "pkg:npm/%40redocly/openapi-core@1.34.25",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@redocly/openapi-core/-/openapi-core-1.34.24.tgz",
+          "url": "https://registry.npmjs.org/@redocly/openapi-core/-/openapi-core-1.34.25.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8c314cbb8ce2ac554e17d9c45824f7d6cececf35619316646f894edf266191d3d700eb292e8d74103f6d855826ea0b48d1d2414cb6be98d3f4218799a5549818"
+              "content": "7f85f4e3962f33e1f6abb0b7cb27b2352c415ed022a6a0343d50f3b55e7f4e005322bbe2d87c07c590785cad7d62e73eaba569931e3b7a314d3831a649deb7d6"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4170,8 +4170,8 @@
     {
       "type": "library",
       "name": "js-yaml",
-      "version": "4.3.2",
-      "bom-ref": "helios-console@0.5.0|js-yaml@4.3.2",
+      "version": "4.3.3",
+      "bom-ref": "helios-console@0.5.0|js-yaml@4.3.3",
       "licenses": [
         {
           "license": {
@@ -4180,15 +4180,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/js-yaml@4.3.2",
+      "purl": "pkg:npm/js-yaml@4.3.3",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.2.tgz",
+          "url": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.3.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "48534ebd227e0e07fff409fdd38631f828129483c2908a5aa38aa8e7596979edb94c845e8dd1f7ae1478119306a0dc77fd33f73bec335ae893165e2ca9b96dcc"
+              "content": "05af2a0ac357c6f7e7189c84c5bab0b2d9f9205c2af170b61e4cd69896acb6d0f2d01fb00cf859e827f0712a5251c8230a189cf1504f406d32ba6161a1f4f4ad"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -6592,14 +6592,14 @@
       "ref": "helios-console@0.5.0|@redocly/config@0.22.0"
     },
     {
-      "ref": "helios-console@0.5.0|@redocly/openapi-core@1.34.24",
+      "ref": "helios-console@0.5.0|@redocly/openapi-core@1.34.25",
       "dependsOn": [
         "helios-console@0.5.0|@redocly/ajv@8.11.2",
         "helios-console@0.5.0|@redocly/config@0.22.0",
         "helios-console@0.5.0|colorette@1.4.0",
         "helios-console@0.5.0|https-proxy-agent@7.0.6",
         "helios-console@0.5.0|js-levenshtein@1.1.6",
-        "helios-console@0.5.0|js-yaml@4.3.2",
+        "helios-console@0.5.0|js-yaml@4.3.3",
         "helios-console@0.5.0|minimatch@5.1.9",
         "helios-console@0.5.0|pluralize@8.0.0",
         "helios-console@0.5.0|yaml-ast-parser@0.0.43"
@@ -6940,7 +6940,7 @@
       "ref": "helios-console@0.5.0|js-tokens@4.0.0"
     },
     {
-      "ref": "helios-console@0.5.0|js-yaml@4.3.2",
+      "ref": "helios-console@0.5.0|js-yaml@4.3.3",
       "dependsOn": [
         "helios-console@0.5.0|argparse@2.0.1"
       ]
@@ -7040,7 +7040,7 @@
     {
       "ref": "helios-console@0.5.0|openapi-typescript@7.13.0",
       "dependsOn": [
-        "helios-console@0.5.0|@redocly/openapi-core@1.34.24",
+        "helios-console@0.5.0|@redocly/openapi-core@1.34.25",
         "helios-console@0.5.0|ansi-colors@4.1.3",
         "helios-console@0.5.0|change-case@5.4.4",
         "helios-console@0.5.0|parse-json@8.3.0",
