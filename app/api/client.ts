@@ -277,10 +277,35 @@ export function deleteWifi(
 export type DeviceLocation =
   components["schemas"]["GetDeviceLocationResponseContent"];
 export type GpsFix = components["schemas"]["GpsFix"];
+export type NetworkLocation = components["schemas"]["NetworkLocation"];
+export type DeviceLocationRecord =
+  components["schemas"]["DeviceLocationRecord"];
+export type ListDeviceLocations =
+  components["schemas"]["ListDeviceLocationsResponseContent"];
 
-/** GetDeviceLocation: the GPS fix the device last reported. */
+/**
+ * GetDeviceLocation: the GPS fix the device last reported, and the position
+ * the cloud last found from its Wi-Fi and Bluetooth scan (LLD 18).
+ */
 export function getLocation(deviceId: string): Promise<DeviceLocation> {
   return call<DeviceLocation>(`${devicePath(deviceId)}/location`);
+}
+
+/**
+ * ListDeviceLocations: one page of the device's past positions (GPS fixes and
+ * network positions), newest first, from its last 30 days (LLD 17).
+ */
+export function listLocations(
+  deviceId: string,
+  nextToken?: string,
+): Promise<ListDeviceLocations> {
+  const search = new URLSearchParams({ maxResults: "100" });
+  if (nextToken !== undefined) {
+    search.set("nextToken", nextToken);
+  }
+  return call<ListDeviceLocations>(
+    `${devicePath(deviceId)}/locations?${search}`,
+  );
 }
 
 /**
