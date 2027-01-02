@@ -16,6 +16,7 @@ import { StreamAction } from "../components/stream_action";
 import { StreamEditor } from "../components/stream_editor";
 import { ago, Location } from "../components/location";
 import { Wifi } from "../components/wifi";
+import { Hotspots } from "../components/hotspots";
 import {
   buttonClass,
   Failure,
@@ -77,6 +78,7 @@ export default function Device({ params }: Route.ComponentProps) {
           />
         ))}
       <Wifi deviceId={params.deviceId} />
+      <Hotspots deviceId={params.deviceId} />
       <Location deviceId={params.deviceId} />
       {/* Power commands go through the cloud: a board's own API has none. */}
       {device !== undefined && settings?.auth.kind === "oauth" && (

@@ -27,6 +27,13 @@ export type Input = components["schemas"]["Input"];
 export type WifiNetwork = components["schemas"]["WifiNetwork"];
 export type ListWifiNetworks =
   components["schemas"]["ListWifiNetworksResponseContent"];
+export type Hotspot = components["schemas"]["Hotspot"];
+export type ListHotspots =
+  components["schemas"]["ListHotspotsResponseContent"];
+export type HotspotVendor = components["schemas"]["HotspotVendor"];
+export type Uplink = components["schemas"]["Uplink"];
+export type ListUplinks =
+  components["schemas"]["GetDeviceUplinksResponseContent"];
 export type DevicePowerAction = components["schemas"]["DevicePowerAction"];
 export type DevicePowerChange =
   components["schemas"]["RebootDeviceResponseContent"];
@@ -274,6 +281,52 @@ export function deleteWifi(
   );
 }
 
+/** ListHotspots: the mobile hotspots the device reads cellular signal from. */
+export function listHotspots(deviceId: string): Promise<ListHotspots> {
+  return call<ListHotspots>(`${devicePath(deviceId)}/cellular/hotspots`);
+}
+
+/**
+ * SetHotspot: adds or replaces a hotspot. The cloud seals the management
+ * secret to the device's key before sending it; the console never keeps it.
+ */
+export function setHotspot(
+  deviceId: string,
+  hotspot: {
+    name: string;
+    vendor: HotspotVendor;
+    interface: string;
+    host?: string;
+    port?: number;
+    credential?: { username?: string; secret: string };
+  },
+): Promise<{ hotspot?: Hotspot }> {
+  return call(`${devicePath(deviceId)}/cellular/hotspots`, {
+    method: "PUT",
+    body: JSON.stringify(hotspot),
+  });
+}
+
+/** DeleteHotspot: whether the device had it. */
+export function deleteHotspot(
+  deviceId: string,
+  name: string,
+): Promise<{ removed: boolean }> {
+  return call(
+    `${devicePath(deviceId)}/cellular/hotspots?${new URLSearchParams({ name })}`,
+    { method: "DELETE" },
+  );
+}
+
+/**
+ * GetDeviceUplinks: the device's network interfaces, each with its IPv4
+ * addresses. The hotspots UI shows these so an operator can tell which
+ * interface reaches a hotspot and infer its management address.
+ */
+export function listUplinks(deviceId: string): Promise<ListUplinks> {
+  return call<ListUplinks>(`${devicePath(deviceId)}/uplinks`);
+}
+
 export type DeviceLocation =
   components["schemas"]["GetDeviceLocationResponseContent"];
 export type GpsFix = components["schemas"]["GpsFix"];
@@ -374,6 +427,8 @@ export function changeFailure(error: unknown): string {
       return "Too many requests: wait a moment and try again.";
     case "WifiNetworkRefused":
       return `The device refused the Wi-Fi change (${wifiReason(error)}).`;
+    case "HotspotRefused":
+      return `The device refused the hotspot change (${hotspotReason(error)}).`;
     case "DeviceStateUnavailable":
       return `The device can't take this: ${error.message}`;
     case "DevicePowerRefused":
@@ -403,6 +458,23 @@ function wifiReason(error: ApiError): string {
     no_secrets_key: "it has no key to seal the passphrase to; nothing was sent",
     unsupported: "its Helios has no Wi-Fi commands",
     apply_failed: "it couldn't apply it",
+  };
+  return typeof reason === "string" ? (words[reason] ?? reason) : error.message;
+}
+
+/** A HotspotRefused error's reason, in words. */
+function hotspotReason(error: ApiError): string {
+  const reason = (error.body as { reason?: unknown } | undefined)?.reason;
+  const words: Record<string, string> = {
+    invalid_name: "the name isn't valid",
+    invalid_interface: "the interface isn't valid",
+    invalid_host: "the management address isn't valid",
+    invalid_port: "the port isn't valid",
+    too_many: "it already keeps the most hotspots it can, 16",
+    secret_unreadable: "it couldn't open the sealed credential",
+    no_secrets_key:
+      "it has no key to seal the credential to; nothing was sent",
+    unsupported: "its Helios has no cellular commands",
   };
   return typeof reason === "string" ? (words[reason] ?? reason) : error.message;
 }

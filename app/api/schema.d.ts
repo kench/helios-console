@@ -155,6 +155,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/control/devices/{deviceId}/cellular/hotspots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Lists the mobile hotspots the device reads cellular signal from, as it last reported them (in
+         *     its `net` shadow): each one's configuration merged with its latest reading. A hotspot is a
+         *     phone or travel router (Netgear, Fujisoft, GL.iNet) bonded as an uplink; the device polls it
+         *     over the LAN for the operator, radio access technology and signal (LLD 3 section 9).
+         *     Management credentials are never reported or returned: `security` says only whether one is set.
+         */
+        get: operations["ListHotspots"];
+        /**
+         * @description Adds a mobile hotspot for the device to read, or replaces the one with the same name. An AWS
+         *     IoT command execution (helios-net-cellular-set, Helios's net.cellular.set), not a shadow
+         *     change, because the management credential is a secret a shadow mustn't hold. As for
+         *     SetWifiNetwork, the service first seals any credential to the device's key (HPKE, RFC 9180, to
+         *     the `secrets_key` in its `helios` shadow, bound to the device and the hotspot's name): AWS only
+         *     ever holds ciphertext, only that device can open it, and the service never stores or logs the
+         *     plaintext. The device keeps it readable only by root. A hotspot that needs no credential (an
+         *     open Fujisoft web interface) is set without one. The device must be online: if it doesn't
+         *     answer in time, the call fails with DeviceUnreachable and nothing is changed. The device saves
+         *     the hotspot; its `net` shadow then carries the hotspot's latest reading, or an error when it
+         *     can't be read. HLD 7.3, LLD 3 section 9.
+         */
+        put: operations["SetHotspot"];
+        post?: never;
+        /**
+         * @description Removes a mobile hotspot from the device (an AWS IoT command execution,
+         *     helios-net-cellular-remove, Helios's net.cellular.remove). Removing one the device doesn't have
+         *     succeeds. The device must be online, as for SetHotspot.
+         */
+        delete: operations["DeleteHotspot"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/control/devices/{deviceId}/inputs": {
         parameters: {
             query?: never;
@@ -662,12 +703,30 @@ export interface components {
             address: string;
             port: number;
         };
+        /**
+         * @description A cellular signal reading. Each metric is absent when the current radio access technology
+         *     doesn't provide it or the device reported a sentinel for it.
+         */
+        CellularSignal: {
+            /** @description Reference Signal Received Power, dBm. */
+            rsrpDbm?: number;
+            /** @description Reference Signal Received Quality, dB. */
+            rsrqDb?: number;
+            /** @description Signal-to-Interference-plus-Noise Ratio, dB. */
+            sinrDb?: number;
+            /** @description Received Signal Strength Indicator, dBm. */
+            rssiDbm?: number;
+        };
         DeleteCameraResponseContent: {
             /** @description Whether the device had the camera. */
             removed: boolean;
         };
         DeleteDeviceNameResponseContent: {
             device: components["schemas"]["DeviceSummary"];
+        };
+        DeleteHotspotResponseContent: {
+            /** @description Whether the device had the hotspot. */
+            removed: boolean;
         };
         DeleteWifiNetworkResponseContent: {
             /** @description Whether the device had the network. */
@@ -705,8 +764,12 @@ export interface components {
             /** @description The live streams, when the reason is streams_live. */
             liveStreams?: string[];
         };
-        /** @enum {string} */
-        DeviceRole: "scanner" | "transcoder";
+        /**
+         * @description What a device is, for operators and audit: it grants nothing. More may be added, so a client
+         *     must accept one it doesn't know.
+         * @enum {string}
+         */
+        DeviceRole: "scanner" | "transcoder" | "router";
         /** @description The device hasn't reported this yet (it may never have connected). */
         DeviceStateUnavailableResponseContent: {
             message?: string;
@@ -977,6 +1040,99 @@ export interface components {
              */
             at: string;
         };
+        /**
+         * @description A mobile hotspot the device reads cellular signal from: its configuration merged with its
+         *     latest reading. The management credential is never included.
+         */
+        Hotspot: {
+            /**
+             * @description A hotspot's operator-given name, which identifies it on the device. 1 to 64 characters, no
+             *     control characters.
+             */
+            name: string;
+            vendor: components["schemas"]["HotspotVendor"];
+            /** @description The uplink interface that currently reaches the hotspot. */
+            interface: string;
+            /**
+             * @description The configured management-address override; absent when the address is auto-detected from
+             *     the interface's default gateway.
+             */
+            host?: string;
+            /**
+             * @description The hotspot's management port (the web interface's TCP port, or the SSH port for a GL.iNet
+             *     device).
+             */
+            port: number;
+            security: components["schemas"]["HotspotSecurity"];
+            /**
+             * @description The address actually polled for the latest reading: the `host` override, or the interface's
+             *     auto-detected IPv4 default gateway. Absent before the first read.
+             */
+            address?: string;
+            /** @description The registered operator's display name. */
+            operator?: string;
+            /** @description The radio access technology, as the device names it (for example `5G` or `LTE`). */
+            technology?: string;
+            /** @description Whether the connection is roaming. */
+            roaming?: boolean;
+            /** @description The serving cell identity, as the device reports it. */
+            cellId?: string;
+            /** @description The operator's PLMN as `MCC-MNC`. */
+            plmn?: string;
+            /** @description The band labels in use (for example `B2`, `n41`). */
+            bands?: string[];
+            lte?: components["schemas"]["CellularSignal"];
+            nr5g?: components["schemas"]["CellularSignal"];
+            /**
+             * @description Why the device couldn't read the hotspot at its last attempt (the interface is absent, has
+             *     no gateway to auto-detect, or the hotspot didn't answer). Absent when the last read
+             *     succeeded.
+             */
+            error?: string;
+        };
+        /**
+         * @description A hotspot's management credential. The secret is sealed to the device in transit; only that
+         *     device can open it, and it is never stored or logged in the clear.
+         */
+        HotspotCredential: {
+            /**
+             * @description The management user, when the hotspot needs one (GL.iNet's is `root`). Left out when the
+             *     secret alone is enough.
+             */
+            username?: string;
+            /**
+             * Format: password
+             * @description A management secret (a password, or an SSH password for GL.iNet). Sealed to the device in
+             *     transit; never reported or returned.
+             */
+            secret: string;
+        };
+        /**
+         * @description The device refused the hotspot change: the name, interface, host or port is invalid, it
+         *     already has the most hotspots it keeps (16), it couldn't open the sealed credential, or it
+         *     can't take the change at all (no key to seal a credential to, or a Helios without cellular
+         *     commands). Nothing changed.
+         */
+        HotspotRefusedResponseContent: {
+            message?: string;
+            /**
+             * @description invalid_name, invalid_interface, invalid_host, invalid_port, too_many, secret_unreadable
+             *     (the device couldn't open the sealed credential), no_secrets_key (the device reports no key
+             *     to seal it to; nothing was sent) or unsupported (its Helios has no cellular commands).
+             */
+            reason?: string;
+        };
+        /**
+         * @description Whether a hotspot has a management credential set. `password` means one is stored (sealed to
+         *     the device); the credential itself is never returned.
+         * @enum {string}
+         */
+        HotspotSecurity: "none" | "password";
+        /**
+         * @description Which adapter the device uses to read a hotspot. New vendors may be added.
+         * @enum {string}
+         */
+        HotspotVendor: "netgear" | "fujisoft" | "glinet";
         /** @description Something a device can stream from. */
         Input: {
             camera: components["schemas"]["CameraInput"];
@@ -1018,6 +1174,26 @@ export interface components {
         ListDevicesResponseContent: {
             devices: components["schemas"]["DeviceSummary"][];
             nextToken?: string;
+        };
+        /**
+         * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
+         *     reported. While it's offline, that report can be old: clients say so, with the report's
+         *     time, rather than show it as current.
+         */
+        ListHotspotsResponseContent: {
+            /** @description Whether the device is connected to AWS IoT now, if known. */
+            connected?: boolean;
+            /**
+             * Format: date-time
+             * @description When it last connected or disconnected.
+             */
+            connectionChangedAt?: string;
+            hotspots: components["schemas"]["Hotspot"][];
+            /**
+             * Format: date-time
+             * @description When the device last reported them.
+             */
+            reportedAt?: string;
         };
         /**
          * @description Whether the device is connected to AWS IoT now, for the reads served from what it last
@@ -1414,6 +1590,32 @@ export interface components {
         };
         SetDeviceNameResponseContent: {
             device: components["schemas"]["DeviceSummary"];
+        };
+        SetHotspotRequestContent: {
+            /**
+             * @description The operator-given name that identifies the hotspot and is its key: setting one with a
+             *     name the device already has replaces it.
+             */
+            name: string;
+            vendor: components["schemas"]["HotspotVendor"];
+            /**
+             * @description The uplink interface that currently reaches the hotspot. A hotspot can be moved between
+             *     interfaces under the same name.
+             */
+            interface: string;
+            /**
+             * @description The hotspot's management address on the LAN. Left out (the usual case) to auto-detect
+             *     it as the interface's current IPv4 default gateway, re-resolved each read so it follows
+             *     DHCP changes and moves. Set it only to override that, for a device whose management
+             *     address isn't its gateway.
+             */
+            host?: string;
+            /** @description The web interface's TCP port, or the SSH port for a GL.iNet device. Defaults to 80. */
+            port?: number;
+            credential?: components["schemas"]["HotspotCredential"];
+        };
+        SetHotspotResponseContent: {
+            hotspot: components["schemas"]["Hotspot"];
         };
         SetStreamDestinationRequestContent: {
             /**
@@ -2664,6 +2866,268 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CameraRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    ListHotspots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ListHotspots 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListHotspotsResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description DeviceStateUnavailable 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceStateUnavailableResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    SetHotspot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetHotspotRequestContent"];
+            };
+        };
+        responses: {
+            /** @description SetHotspot 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetHotspotResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description HotspotRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HotspotRefusedResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+            /** @description DeviceUnreachable 504 response */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceUnreachableResponseContent"];
+                };
+            };
+        };
+    };
+    DeleteHotspot: {
+        parameters: {
+            query: {
+                /**
+                 * @description A hotspot's operator-given name, which identifies it on the device. 1 to 64 characters, no
+                 *     control characters.
+                 */
+                name: string;
+            };
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description DeleteHotspot 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteHotspotResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
+                };
+            };
+            /** @description HotspotRefused 409 response */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HotspotRefusedResponseContent"];
                 };
             };
             /** @description RateLimited 429 response */
