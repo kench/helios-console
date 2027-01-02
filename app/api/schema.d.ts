@@ -199,6 +199,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/control/devices/{deviceId}/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Lists a device's past fixes, newest first, from its last 30 days. Empty when it has none in
+         *     the range (no fix, no gps module, or nothing reported since the history began).
+         *
+         *     **These are the device's exact positions**, as GetDeviceLocation's are: anyone allowed to
+         *     read the device can see where it was. Keep positions out of logs, tickets and anything
+         *     shared.
+         */
+        get: operations["ListDeviceLocations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/control/devices/{deviceId}/name": {
         parameters: {
             query?: never;
@@ -557,6 +581,10 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description The caller's teams may read this device but not change it. */
+        AccessDeniedResponseContent: {
+            message?: string;
+        };
         /** @description An audio-only capture device (a USB microphone), which a camera source can pair with. */
         AudioInput: {
             /**
@@ -647,6 +675,19 @@ export interface components {
         };
         /** @enum {string} */
         DesiredState: "live" | "stopped";
+        /** @description One position the device reported, or the cloud found from its scan. */
+        DeviceLocationRecord: {
+            fix: components["schemas"]["GpsFix"];
+            source?: components["schemas"]["LocationSource"];
+            /** @description Satellites used in the fix, when the device reported them. */
+            satellitesUsed?: number;
+            /**
+             * Format: date-time
+             * @description When AWS IoT received the report (for a network position, the scan). It's kept 30 days
+             *     from then.
+             */
+            receivedAt: string;
+        };
         /** @description No device record has this ID. */
         DeviceNotFoundResponseContent: {
             message?: string;
@@ -744,6 +785,7 @@ export interface components {
              * @description When the device last reported its gps state.
              */
             reportedAt?: string;
+            networkLocation?: components["schemas"]["NetworkLocation"];
         };
         GetDeviceResponseContent: {
             device: components["schemas"]["DeviceSummary"];
@@ -841,6 +883,7 @@ export interface components {
          */
         GpsFix: {
             mode: components["schemas"]["GpsFixMode"];
+            quality?: components["schemas"]["GpsFixQuality"];
             /**
              * Format: date-time
              * @description The fix's time, from the satellites (UTC).
@@ -889,6 +932,15 @@ export interface components {
         };
         /** @enum {string} */
         GpsFixMode: "none" | "2d" | "3d";
+        /**
+         * @description How far a GPS fix can be trusted (LLD 18, section 4), by the satellites behind it: `good`
+         *     needs at least 4 satellites in the fix with a strong signal (25 dB-Hz by default), at least
+         *     half of the fix's satellites that strong, and HDOP at most 2 (the device's settings can
+         *     change these). A receiver behind a window can report confident 3D fixes that wander by
+         *     hundreds of metres; those are `poor`.
+         * @enum {string}
+         */
+        GpsFixQuality: "good" | "poor";
         GpsReceiver: {
             /** @description The receiver's device path on the device, for example /dev/ttyACM0. */
             path: string;
@@ -958,6 +1010,10 @@ export interface components {
              * @description When the device last reported them.
              */
             reportedAt?: string;
+        };
+        ListDeviceLocationsResponseContent: {
+            locations: components["schemas"]["DeviceLocationRecord"][];
+            nextToken?: string;
         };
         ListDevicesResponseContent: {
             devices: components["schemas"]["DeviceSummary"][];
@@ -1038,6 +1094,11 @@ export interface components {
              */
             reportedAt?: string;
         };
+        /**
+         * @description Where a position in the history came from.
+         * @enum {string}
+         */
+        LocationSource: "gps" | "network";
         MetricSummary: {
             /** Format: double */
             avg: number;
@@ -1084,6 +1145,42 @@ export interface components {
         ModuleStateMap: {
             [key: string]: string;
         };
+        /**
+         * @description A position the cloud looked up from a device's scan of nearby Wi-Fi access points and
+         *     Bluetooth beacons (LLD 18, section 5). **This is the device's location**, as a fix is: keep
+         *     it out of logs and anything shared.
+         */
+        NetworkLocation: {
+            result: components["schemas"]["NetworkLocationResult"];
+            /**
+             * Format: double
+             * @description Degrees north (WGS 84), when found.
+             */
+            latitude?: number;
+            /**
+             * Format: double
+             * @description Degrees east (WGS 84), when found.
+             */
+            longitude?: number;
+            /**
+             * Format: double
+             * @description The provider's accuracy radius, metres, when found.
+             */
+            accuracyM?: number;
+            /**
+             * Format: date-time
+             * @description When the device scanned (its clock).
+             */
+            scannedAt: string;
+            /** @description How many Wi-Fi access points the device sent. */
+            wifiAccessPoints: number;
+            /** @description How many Bluetooth beacons the device sent. */
+            bluetoothBeacons: number;
+            /** @description Who answered, for example `beacondb`. */
+            provider: string;
+        };
+        /** @enum {string} */
+        NetworkLocationResult: "found" | "not_found";
         PowerOffDeviceRequestContent: {
             /**
              * @description Go ahead even if streams are live: they stop when the device goes down.
@@ -1963,6 +2060,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description RateLimited 429 response */
             429: {
                 headers: {
@@ -2012,6 +2118,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -2072,6 +2187,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -2147,6 +2271,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -2229,6 +2362,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -2307,6 +2449,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description CameraNotFound 404 response */
@@ -2394,6 +2545,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description CameraNotFound 404 response */
             404: {
                 headers: {
@@ -2479,6 +2639,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description CameraNotFound 404 response */
             404: {
                 headers: {
@@ -2557,6 +2726,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -2626,6 +2804,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -2642,6 +2829,86 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeviceStateUnavailableResponseContent"];
+                };
+            };
+            /** @description RateLimited 429 response */
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateLimitedResponseContent"];
+                };
+            };
+            /** @description InternalError 500 response */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InternalErrorResponseContent"];
+                };
+            };
+        };
+    };
+    ListDeviceLocations: {
+        parameters: {
+            query?: {
+                /** @description Only fixes at or after this time. Absent: 30 days ago. */
+                startTime?: string;
+                /**
+                 * @description Only fixes before this time. Absent: now. Must be after `startTime`
+                 *     (ValidationException otherwise).
+                 */
+                endTime?: string;
+                nextToken?: string;
+                /** @description At most this many fixes in a page; 100 when absent. */
+                maxResults?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Service-generated device ID: "d-" followed by a ULID. */
+                deviceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ListDeviceLocations 200 response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListDeviceLocationsResponseContent"];
+                };
+            };
+            /** @description ValidationException 400 response */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
+            /** @description DeviceNotFound 404 response */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceNotFoundResponseContent"];
                 };
             };
             /** @description RateLimited 429 response */
@@ -2697,6 +2964,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -2757,6 +3033,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -2821,6 +3106,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -2901,6 +3195,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -2972,6 +3275,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -3052,6 +3364,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -3123,6 +3444,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -3203,6 +3533,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -3281,6 +3620,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -3351,6 +3699,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description StreamNotFound 404 response */
             404: {
                 headers: {
@@ -3414,6 +3771,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description StreamNotFound 404 response */
@@ -3497,6 +3863,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description StreamNotFound 404 response */
@@ -3589,6 +3964,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description StreamSessionNotFound 404 response */
             404: {
                 headers: {
@@ -3651,6 +4035,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -3716,6 +4109,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description StreamNotFound 404 response */
@@ -3786,6 +4188,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description StreamNotFound 404 response */
@@ -3862,6 +4273,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description StreamNotFound 404 response */
             404: {
                 headers: {
@@ -3934,6 +4354,15 @@ export interface operations {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
                 };
             };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
+                };
+            };
             /** @description DeviceNotFound 404 response */
             404: {
                 headers: {
@@ -4001,6 +4430,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -4074,6 +4512,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
@@ -4155,6 +4602,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationExceptionResponseContent"];
+                };
+            };
+            /** @description AccessDenied 403 response */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDeniedResponseContent"];
                 };
             };
             /** @description DeviceNotFound 404 response */
